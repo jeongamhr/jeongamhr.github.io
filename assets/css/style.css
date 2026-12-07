@@ -59,7 +59,7 @@ nav.main a.call{font-family:var(--mono);font-weight:600;color:var(--accent)}
 /* metrics */
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
 .metrics > div{background:var(--ground);padding:22px 4px 24px}
-.metrics .num{font-family:var(--mono);font-size:29px;font-weight:600;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
+.metrics .num{font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
 .metrics .num small{font-size:.58em;font-weight:500}
 .metrics .lab{font-size:13px;color:var(--ink-2);margin-top:5px}
 .metrics .sub{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:2px}

@@ -21,7 +21,7 @@ primary_keyword: 부산 노무법인
 <div class="wrap">
   <div class="metrics">
     {%- for s in firm.stats %}
-    <div><div class="num">{{ s.value }}<small>{{ s.unit }}</small></div><div class="lab">{{ s.label }}</div><div class="sub">{{ s.note }}</div></div>
+    <div><div class="num">{{ s.value }}{{ s.unit }}</div><div class="lab">{{ s.label }}</div><div class="sub">{{ s.note }}</div></div>
     {%- endfor %}
   </div>
 </div>
