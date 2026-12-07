@@ -1,0 +1,75 @@
+title: 노무법인 정암
+tagline: 부산·경남 기업 노무자문
+description: 2006년 설립, 부산·경남 기업의 노무자문·직장 내 괴롭힘 외부조사·노동위원회 사건·급여 아웃소싱을 수행하는 노무법인 정암입니다.
+url: https://jeongamhr.kr
+baseurl: ""
+lang: ko_KR
+locale: ko_KR
+timezone: Asia/Seoul
+
+author:
+  name: 노무법인 정암
+
+social:
+  name: 노무법인 정암
+  links:
+    - https://blog.naver.com/kimmusa92
+    - https://pf.kakao.com/_EDKxoG
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-redirect-from
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+collections:
+  services:
+    output: true
+    permalink: /services/:name/
+  industries:
+    output: true
+    permalink: /industries/:name/
+  people:
+    output: true
+    permalink: /people/:name/
+
+permalink: /insights/:slug/
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+feed:
+  path: feed.xml
+  excerpt_only: false
+
+include:
+  - googleaf093d06029104ae.html
+  - BingSiteAuth.xml
+  - navere8ad49f73548eb2e414290c22c3a2adf.html
+
+exclude:
+  - _docs
+  - tests
+  - tools
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .github
+  - build.log
+  # 이관 전 구 페이지 — 새 페이지로 옮기는 작업에서 파일을 지운다
+  - index.html
+  - faq.html
+  - services.html
+  - people.html
+  - kim-dongyu.html
+  - style.css
+  - sitemap.xml

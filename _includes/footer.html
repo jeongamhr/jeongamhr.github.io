@@ -1,0 +1,31 @@
+{%- assign firm = site.data.firm -%}
+<footer class="site">
+  <div class="wrap">
+    <dl class="fgrid">
+      <div>
+        <dt>상호</dt><dd>{{ firm.name }}</dd>
+        <dt>대표</dt><dd>{{ firm.representative }}</dd>
+        <dt>사업자등록번호</dt><dd>{{ firm.biz_no }}</dd>
+      </div>
+      <div>
+        <dt>주소</dt><dd>{{ firm.address }}<br>({{ firm.address_note }})</dd>
+      </div>
+      <div>
+        <dt>대표전화</dt><dd><a href="{{ firm.tel_href }}">{{ firm.tel }}</a></dd>
+        <dt>팩스</dt><dd>{{ firm.fax }}</dd>
+        <dt>이메일</dt><dd><a href="mailto:{{ firm.email }}">{{ firm.email }}</a></dd>
+      </div>
+    </dl>
+    <nav class="fnav" aria-label="바닥글 메뉴">
+      <a href="/faq/">자주 묻는 질문</a>
+      <a href="/consult/individual/">개인(근로자) 상담 안내</a>
+      <a href="/privacy/"><b>개인정보 처리방침</b></a>
+      <a href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 채널</a>
+    </nav>
+    <p class="disc">본 사이트의 법령 해설은 일반적인 정보 제공을 목적으로 하며, 개별 사안에 대한 법률 자문이 아닙니다. 구체적 사실관계에 따라 결론이 달라질 수 있으므로 개별 사안은 별도의 상담이 필요합니다. 각 글의 인용 법령은 글에 표시한 기준일의 현행 법령입니다.</p>
+    <div class="meta">
+      <span>© {{ firm.name }}</span>
+      <span>최종 갱신 {{ site.time | date: "%Y-%m-%d" }}</span>
+    </div>
+  </div>
+</footer>

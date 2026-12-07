@@ -1,0 +1,24 @@
+{%- assign firm = site.data.firm -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": "{{ site.url }}/#organization",
+  "name": {{ firm.name | jsonify }},
+  "url": "{{ site.url }}/",
+  "telephone": {{ firm.tel | jsonify }},
+  "faxNumber": {{ firm.fax | jsonify }},
+  "email": {{ firm.email | jsonify }},
+  "foundingDate": {{ firm.founded | jsonify }},
+  "taxID": {{ firm.biz_no | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "동래구 명륜로 69 경보이리스힐 상가동 1201호",
+    "addressLocality": "부산광역시",
+    "addressCountry": "KR"
+  },
+  "areaServed": ["부산광역시", "경상남도"],
+  "sameAs": ["https://blog.naver.com/kimmusa92", {{ firm.kakao_url | jsonify }}],
+  "knowsAbout": ["기업 노무자문", "직장 내 괴롭힘 외부조사", "노동위원회 사건 대리", "취업규칙·인사제도", "근로시간·임금체계", "급여·사회보험 아웃소싱", "산재·중대재해 대응"]
+}
+</script>
