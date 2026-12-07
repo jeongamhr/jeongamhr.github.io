@@ -1,0 +1,16 @@
+{%- assign firm = site.data.firm -%}
+<div class="tablewrap">
+  <table class="fees">
+    <caption class="sr">노동 법률 자문 월 자문료 ({{ firm.fees_note }})</caption>
+    <thead><tr><th scope="col">상시근로자 수</th><th scope="col">월 자문료 ({{ firm.fees_note }})</th></tr></thead>
+    <tbody>
+    {%- for f in firm.fees %}
+      <tr>
+        <td>{{ f.range }}</td>
+        <td class="k">{% if f.amount %}{% assign won = f.amount | divided_by: 1000 %}{{ won }},000원{% else %}{{ f.label }}{% endif %}</td>
+      </tr>
+    {%- endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="note">표의 금액은 월 정액이며 부가세 별도입니다. 상시근로자 수는 근로기준법 시행령 제7조의2의 산정 방식에 따릅니다.</p>

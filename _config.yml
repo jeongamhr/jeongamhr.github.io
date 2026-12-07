@@ -66,8 +66,6 @@ exclude:
   - .github
   - build.log
   # 이관 전 구 페이지 — 새 페이지로 옮기는 작업에서 파일을 지운다
-  - index.html
-  - faq.html
   - services.html
   - people.html
   - kim-dongyu.html
