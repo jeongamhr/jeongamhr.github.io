@@ -1,0 +1,20 @@
+name: indexnow
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for GitHub Pages deployment
+        run: sleep 120
+      - name: Notify IndexNow (Naver, Bing)
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE=$(git rev-list --max-parents=0 HEAD); fi
+          python3 tools/indexnow.py "$BEFORE" "${{ github.sha }}"

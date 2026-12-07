@@ -1,5 +1,5 @@
 title: 노무법인 정암
-tagline: 부산·경남 기업 노무자문
+tagline: 부산 노무법인 · 기업 노무자문·외부조사
 description: 2006년 설립, 부산·경남 기업의 노무자문·직장 내 괴롭힘 외부조사·노동위원회 사건·급여 아웃소싱을 수행하는 노무법인 정암입니다.
 url: https://jeongamhr.kr
 baseurl: ""
@@ -70,5 +70,3 @@ exclude:
   - .github
   - build.log
   # 이관 전 구 페이지 — 새 페이지로 옮기는 작업에서 파일을 지운다
-  - style.css
-  - sitemap.xml

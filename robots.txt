@@ -1,4 +1,4 @@
-# 노무법인 정암 (jeongamhr.kr)
+# 노무법인 정암 (https://jeongamhr.kr)
 # 모든 검색엔진·AI 답변엔진 크롤러의 접근을 명시적으로 허용합니다.
 
 User-agent: *
@@ -60,4 +60,4 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://jeongamhr.github.io/sitemap.xml
+Sitemap: https://jeongamhr.kr/sitemap.xml
