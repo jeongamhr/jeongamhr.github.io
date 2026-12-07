@@ -1,0 +1,28 @@
+name: check
+
+on:
+  push:
+    branches: [v2, main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Jekyll build
+        run: |
+          set -o pipefail
+          bundle exec jekyll build --trace 2>&1 | tee build.log
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test deps
+        run: pip install pytest beautifulsoup4 pyyaml pytest-github-actions-annotate-failures
+      - name: Site tests
+        env:
+          STRICT: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
+        run: pytest -q tests -p no:cacheprovider

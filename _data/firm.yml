@@ -1,0 +1,47 @@
+name: 노무법인 정암
+name_en: JEONGAM
+representative: 공인노무사 이현욱
+biz_no: 605-81-78812
+address: 부산광역시 동래구 명륜로 69 경보이리스힐 상가동 1201호
+address_note: 수안역 4번 출구
+postal_code: ""
+tel: 051-558-5522
+tel_href: tel:0515585522
+fax: 051-558-5511
+email: ja6058178812@gmail.com
+founded: "2006-09-20"
+kakao_url: https://pf.kakao.com/_EDKxoG
+ga4_id: ""
+region: 부산·경남
+stats:
+  - value: "2006"
+    unit: 년 설립
+    label: 부산 동래에서 설립
+    note: 2006년 9월
+  - value: "250"
+    unit: 여 개소
+    label: 노동 법률 자문 사업장
+    note: 누적 수행
+  - value: "150"
+    unit: 여 개소
+    label: 급여·사회보험 아웃소싱
+    note: 누적 수행
+  - value: "200"
+    unit: 개 사업장
+    label: 현장클리닉 노무 컨설팅
+    note: 2008년 ~ 현재
+fees_note: 월 정액, 부가세 별도
+fees:
+  - range: 10인 미만
+    amount: 110000
+  - range: 10~15인
+    amount: 150000
+  - range: 16~20인
+    amount: 200000
+  - range: 21~25인
+    amount: 250000
+  - range: 26~30인
+    amount: 300000
+  - range: 31인 이상
+    amount: null
+    label: 별도 협의
