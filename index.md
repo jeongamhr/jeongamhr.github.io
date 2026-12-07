@@ -45,7 +45,7 @@ primary_keyword: 부산 노무법인
   <div class="cards">
     {%- assign svcs = site.services | sort: "order" %}
     {%- for s in svcs %}
-    <a class="card link" href="{{ s.url }}"><h3>{{ s.title }}</h3><p>{{ s.summary | strip_html | truncate: 90 }}</p></a>
+    <a class="card link" href="{{ s.url }}"><h3>{{ s.heading }}</h3><p>{{ s.summary | strip_html | truncate: 90 }}</p></a>
     {%- endfor %}
   </div>
   <p class="more"><a href="/services/">업무분야 전체 보기 →</a></p>
