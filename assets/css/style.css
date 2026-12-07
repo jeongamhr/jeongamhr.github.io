@@ -163,6 +163,18 @@ th[scope="row"]{font-weight:600;white-space:nowrap}
 .person-facts{margin-top:4px}
 .person h3 a{color:var(--ink);text-decoration:none}
 
+/* insights */
+.postmeta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px}
+.postmeta dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.postmeta dd{margin:0;color:var(--ink-2)}
+.answer{background:var(--accent-soft);border-left:4px solid var(--accent);padding:16px 20px;margin-top:8px}
+.answer p{margin:0;color:var(--ink)}
+ul.postlist.big{list-style:none;padding:0}
+ul.postlist.big li{padding:16px 0;border-top:1px solid var(--line-soft)}
+ul.postlist.big li p{margin-top:4px;font-size:14px;color:var(--ink-2)}
+ol.proc li{margin-bottom:8px}
+ul.basis{font-family:var(--mono);font-size:13px}
+
 /* prose */
 .prose{padding-block:34px 46px}
 .prose h2{font-family:var(--serif);font-size:22px;margin-top:34px}

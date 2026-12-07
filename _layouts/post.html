@@ -1,0 +1,67 @@
+---
+layout: default
+---
+{%- assign firm = site.data.firm -%}
+{%- assign author = site.people | where_exp: "p", "p.slug == page.author" | first -%}
+<article class="post">
+<div class="wrap">
+  <header class="phead">
+    {%- assign areas = site.services | concat: site.industries -%}
+    <div class="eyebrow">인사이트{% for t in page.tags limit: 2 %}{% assign a = areas | where: "tag", t | first %}{% if a %} · {{ a.heading }}{% endif %}{% endfor %}</div>
+    <h1>{{ page.title }}</h1>
+    <dl class="postmeta">
+      <div><dt>작성</dt><dd data-author>{% if author %}<a href="{{ author.url }}">{{ author.name }} {{ author.role }}</a>{% else %}{{ page.author }}{% endif %}</dd></div>
+      <div><dt>작성일</dt><dd>{{ page.date | date: "%Y-%m-%d" }}</dd></div>
+      <div><dt>최종 검토일</dt><dd data-last-reviewed>{{ page.last_reviewed | date: "%Y-%m-%d" }}</dd></div>
+      <div><dt>기준 법령일</dt><dd data-law-basis-date>{{ page.law_basis_date | date: "%Y-%m-%d" }}</dd></div>
+    </dl>
+  </header>
+</div>
+
+<div class="wrap prose">
+  {{ content }}
+
+  {%- if page.laws or page.cases %}
+  <h2>근거</h2>
+  <ul class="basis">
+    {%- for l in page.laws %}<li>{{ l.name }} {{ l.article }}</li>{% endfor %}
+    {%- for c in page.cases %}<li>{{ c.court }} {{ c.date }} 선고 {{ c.number }} 판결</li>{% endfor %}
+  </ul>
+  {%- endif %}
+
+  {%- if page.tags.size > 0 %}
+  <h2>관련 업무</h2>
+  <ul>
+  {%- for r in page.tags %}
+    {%- assign rel = site.services | concat: site.industries | where: "tag", r | first %}
+    {%- if rel %}<li><a href="{{ rel.url }}">{{ rel.heading }}</a></li>{% endif %}
+  {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  <p class="note">이 글은 {{ page.law_basis_date | date: "%Y년 %-m월 %-d일" }} 현행 법령을 기준으로 작성한 일반적인 정보입니다. 개별 사안은 사실관계에 따라 결론이 달라질 수 있으며, 결과를 약속하지 않습니다.</p>
+
+  <div class="cta">
+    <h3>우리 사업장에 맞는 답이 필요하시면</h3>
+    <p>상시근로자 수와 상황을 알려주시면 담당 노무사가 검토해 드립니다.</p>
+    <p class="hero-cta">
+      <a class="btn kakao" href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="btn call" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
+    </p>
+  </div>
+</div>
+</article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_reviewed | date: '%Y-%m-%d' }}",
+  "inLanguage": "ko-KR",
+  "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+  "author": {% if author %}{ "@type": "Person", "@id": "{{ site.url }}{{ author.url }}#person", "name": {{ author.name | jsonify }}, "url": "{{ site.url }}{{ author.url }}" }{% else %}{ "@type": "Organization", "name": {{ firm.name | jsonify }} }{% endif %},
+  "publisher": { "@id": "{{ site.url }}/#organization" }
+}
+</script>
