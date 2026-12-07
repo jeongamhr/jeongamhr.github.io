@@ -159,6 +159,10 @@ table.fees td.k{font-size:15px}
 .prose .tablewrap table{min-width:540px}
 th[scope="row"]{font-weight:600;white-space:nowrap}
 
+.phead h1 small.role{font-family:var(--sans);font-size:.4em;font-weight:500;color:var(--ink-2);margin-left:10px}
+.person-facts{margin-top:4px}
+.person h3 a{color:var(--ink);text-decoration:none}
+
 /* prose */
 .prose{padding-block:34px 46px}
 .prose h2{font-family:var(--serif);font-size:22px;margin-top:34px}

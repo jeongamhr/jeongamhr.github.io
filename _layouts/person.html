@@ -1,0 +1,84 @@
+---
+layout: default
+---
+{%- assign firm = site.data.firm -%}
+<div class="wrap">
+  <header class="phead">
+    <div class="eyebrow">{{ firm.name }} · {{ page.role }}</div>
+    <h1>{{ page.name }} <small class="role">{{ page.role }}</small></h1>
+    {% if page.intro %}<p class="lede">{{ page.intro }}</p>{% endif %}
+  </header>
+</div>
+
+<div class="wrap prose">
+  {%- if page.facts %}
+  <div class="metrics person-facts">
+    {%- for f in page.facts %}
+    <div><div class="num">{{ f.value }}</div><div class="lab">{{ f.label }}</div></div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  {%- if page.specialties %}
+  <h2>전문분야</h2>
+  <ul>{% for s in page.specialties %}<li>{{ s }}</li>{% endfor %}</ul>
+  {%- endif %}
+
+  {%- if page.clients %}
+  <h2>주요 고객군</h2>
+  <ul>{% for s in page.clients %}<li>{{ s }}</li>{% endfor %}</ul>
+  {%- endif %}
+
+  {{ content }}
+
+  {%- if page.appointments %}
+  <h2>위촉 및 경력</h2>
+  <ul>{% for s in page.appointments %}<li>{{ s }}</li>{% endfor %}</ul>
+  {%- endif %}
+
+  {%- if page.media %}
+  <h2>강의·방송</h2>
+  <ul>{% for s in page.media %}<li>{{ s }}</li>{% endfor %}</ul>
+  {%- endif %}
+
+  {%- if page.education %}
+  <h2>학력</h2>
+  <ul>{% for s in page.education %}<li>{{ s }}</li>{% endfor %}</ul>
+  {%- endif %}
+
+  {%- assign owned = site.services | concat: site.industries | where: "owner", page.slug %}
+  {%- if owned.size > 0 %}
+  <h2>담당 업무</h2>
+  <ul>{% for s in owned %}<li><a href="{{ s.url }}">{{ s.heading }}</a></li>{% endfor %}</ul>
+  {%- endif %}
+
+  {%- assign mine = site.posts | where: "author", page.slug %}
+  {%- if mine.size > 0 %}
+  <h2>작성한 인사이트</h2>
+  <ul class="postlist">{% for p in mine %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+  {%- endif %}
+
+  <div class="cta">
+    <h3>{{ page.name }} {{ page.role }}에게 상담하기</h3>
+    <p>카카오톡이나 전화로 문의하시면서 담당 노무사를 말씀해 주십시오.</p>
+    <p class="hero-cta">
+      <a class="btn kakao" href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="btn call" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
+      {% if page.blog %}<a class="btn ghost" href="{{ page.blog }}" target="_blank" rel="noopener">블로그</a>{% endif %}
+    </p>
+  </div>
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ site.url }}{{ page.url }}#person",
+  "name": {{ page.name | jsonify }},
+  "jobTitle": {{ page.role | jsonify }},
+  "url": "{{ site.url }}{{ page.url }}",
+  "worksFor": { "@id": "{{ site.url }}/#organization" },
+  "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "공인노무사"{% if page.qualified_year %}, "dateCreated": {{ page.qualified_year | jsonify }}{% endif %} }{% if page.specialties %},
+  "knowsAbout": {{ page.specialties | jsonify }}{% endif %}{% if page.blog %},
+  "sameAs": [{{ page.blog | jsonify }}]{% endif %}
+}
+</script>
