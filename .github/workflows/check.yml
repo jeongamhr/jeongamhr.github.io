@@ -17,6 +17,11 @@ jobs:
         run: |
           set -o pipefail
           bundle exec jekyll build --trace 2>&1 | tee build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
