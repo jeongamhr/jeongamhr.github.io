@@ -1,0 +1,69 @@
+---
+layout: default
+---
+{%- assign firm = site.data.firm -%}
+{%- assign owner = site.people | where_exp: "p", "p.slug == page.owner" | first -%}
+<div class="wrap">
+  <header class="phead">
+    <div class="eyebrow">{% if page.collection == "industries" %}업종별 자문{% else %}업무분야{% endif %}</div>
+    <h1>{{ page.heading | default: page.title }}</h1>
+    <p class="lede" data-summary>{{ page.summary }}</p>
+  </header>
+</div>
+
+<div class="wrap prose">
+  {%- if page.audience %}
+  <h2>이런 사업장에 필요합니다</h2>
+  <ul>{% for a in page.audience %}<li>{{ a }}</li>{% endfor %}</ul>
+  {%- endif %}
+
+  {{ content }}
+
+  {%- if page.steps %}
+  <h2>진행 절차</h2>
+  <ol class="proc">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+  {%- endif %}
+
+  {%- if page.deliverables %}
+  <h2>산출물</h2>
+  <ul>{% for d in page.deliverables %}<li>{{ d }}</li>{% endfor %}</ul>
+  {%- endif %}
+
+  {%- if page.duration %}
+  <h2>소요 기간</h2>
+  <p>{{ page.duration }}</p>
+  {%- endif %}
+
+  {%- if page.faqs %}
+  <h2>자주 묻는 질문</h2>
+  {% include faq-block.html faqs=page.faqs %}
+  {%- endif %}
+
+  <h2>담당 노무사</h2>
+  <p data-owner>{% if owner %}<a href="{{ owner.url }}">{{ owner.name }} {{ owner.role }}</a>{% else %}<a href="/people/">구성원 보기</a>{% endif %}</p>
+
+  {%- if page.related %}
+  <h2>관련 업무</h2>
+  <ul>
+  {%- for r in page.related %}
+    {%- assign rel = site.services | concat: site.industries | where_exp: "x", "x.tag == r" | first %}
+    {%- if rel %}<li><a href="{{ rel.url }}">{{ rel.title }}</a></li>{% endif %}
+  {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  {%- assign posts = site.posts | where_exp: "p", "p.tags contains page.tag" %}
+  {%- if posts.size > 0 %}
+  <h2>관련 인사이트</h2>
+  <ul class="postlist">{% for p in posts limit: 6 %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+  {%- endif %}
+
+  <div class="cta">
+    <h3>{{ page.cta_title | default: "사업장 상황을 알려주시면 검토 범위를 안내해 드립니다" }}</h3>
+    <p>상시근로자 수, 업종, 현재 상황을 카카오톡이나 전화로 알려주십시오. 월 자문료는 <a href="/consult/">상담·자문료</a>에서 확인하실 수 있습니다.</p>
+    <p class="hero-cta">
+      <a class="btn kakao" href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="btn call" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
+    </p>
+  </div>
+</div>
