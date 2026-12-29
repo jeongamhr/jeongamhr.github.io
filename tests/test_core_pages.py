@@ -14,7 +14,7 @@ def test_fee_table_values(site_dir):
 
 def test_home_stats(site_dir):
     t = page_text(site_dir / "index.html")
-    for s in ["2006", "250여 개소", "150여 개소", "200개 사업장"]:
+    for s in ["2006", "290여 개소", "170여 개소", "200개 사업장"]:
         assert s in t, s
 
 
