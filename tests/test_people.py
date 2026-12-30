@@ -35,9 +35,9 @@ def test_lee_hyunwook_profile_from_brochure(site_dir):
     assert "[확인 필요]" not in t
 
 
-def test_team_size_six(site_dir):
+def test_team_size_seven(site_dir):
     t = page_text(site_dir / "people/index.html")
-    assert "총 6인" in t and "7인" not in t
+    assert "총 7인" in t and "6인" not in t
 
 
 PROFILE = {

@@ -69,7 +69,7 @@ primary_keyword: 부산 노무법인
   <div class="wrap">
     <div class="sec-head left">
       <h2>구성원</h2>
-      <p>공인노무사 3인과 급여·아웃소싱팀 6인이 함께 일합니다. <br>자문 계약을 하시면 담당 노무사가 지정되어 1:1로 회신합니다.</p>
+      <p>공인노무사 3인과 급여·아웃소싱팀 7인이 함께 일합니다. <br>자문 계약을 하시면 담당 노무사가 지정되어 1:1로 회신합니다.</p>
       <a class="more-btn" href="/people/">구성원 더보기<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="team">

@@ -29,9 +29,9 @@ def test_legacy_page_uses_current_numbers_and_links(site_dir, path):
     soup = soup_of(site_dir / path)
     html = str(soup)
     t = soup.get_text(" ", strip=True)
-    for old in ["250여", "150여", "jeongamhr.github.io", "아웃소싱팀 7인", 'href="/services.html', 'href="/people.html', 'href="/faq.html']:
+    for old in ["250여", "150여", "jeongamhr.github.io", "아웃소싱팀 6인", 'href="/services.html', 'href="/people.html', 'href="/faq.html']:
         assert old not in html, old
-    assert "290여" in t
+    assert "급여·아웃소싱팀 7인" in t and "290여" not in t   # 구성원 7인, 실적 칸 삭제
 
 
 def test_legacy_pages_in_sitemap(site_dir):
