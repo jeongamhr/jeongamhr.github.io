@@ -9,8 +9,6 @@ def test_service_pages_structure(site_dir):
     for s in SERVICES:
         soup = soup_of(site_dir / f"services/{s}/index.html")
         assert soup.select_one("[data-summary]").get_text(strip=True), s
-        text = soup.get_text(" ")
-        assert "담당 노무사" not in text and "산출물" not in text, s   # 업종별 자문에는 두 목차를 두지 않음
         assert len(soup.select("[data-faq-item]")) >= 3, s
         assert soup.select_one("[data-owner] a[href^='/people/']"), s
 
@@ -19,6 +17,8 @@ def test_industry_pages_exist(site_dir):
     for s in INDUSTRIES:
         soup = soup_of(site_dir / f"industries/{s}/index.html")
         assert soup.select_one("[data-summary]").get_text(strip=True), s
+        text = soup.get_text(" ")
+        assert "담당 노무사" not in text and "산출물" not in text, s   # 업종별 자문에는 두 목차를 두지 않음
 
 
 def test_primary_keyword_in_title_or_h1(site_dir):
