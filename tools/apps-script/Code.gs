@@ -2,8 +2,8 @@
  * 노무법인 정암 홈페이지 상담 신청서 수신기 (Google Apps Script 웹 앱)
  *
  * 설치
- *  1. 법인 구글 계정으로 새 구글 스프레드시트를 만들고 [확장 프로그램 → Apps Script]를 연다.
- *  2. 이 파일 내용을 Code.gs에 붙여 넣고 저장한다.
+ *  1. 법인 구글 계정으로 접수용 구글 스프레드시트를 만들고 그 ID를 SHEET_ID에 넣는다.
+ *  2. script.google.com에서 새 프로젝트를 만들어 이 파일 내용을 Code.gs에 붙여 넣고 저장한다.
  *  3. [배포 → 새 배포 → 유형: 웹 앱]
  *       실행 사용자: 나(법인 계정) / 액세스 권한: 모든 사용자
  *  4. 권한 승인 후 나오는 웹 앱 URL(https://script.google.com/macros/s/…/exec)을
@@ -17,6 +17,8 @@
 
 var TO = "ja6058178812@gmail.com,bk5585522@gmail.com";
 var MAX_LEN = 1500;
+// 접수 기록 시트(법인 계정 ja6058178812 소유 「홈페이지 상담 신청서 접수」)
+var SHEET_ID = "1N-zGYkr4LBdqumCY99FMLyPBInt63Yi0Ny_2r_G70kE";
 
 var LABELS = {
   worker: [
@@ -69,7 +71,7 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = SpreadsheetApp.openById(SHEET_ID);
     var sh = ss.getSheetByName(title) || ss.insertSheet(title);
     if (sh.getLastRow() === 0) {
       sh.appendRow(["접수 일시"].concat(LABELS[kind].map(function (x) { return x[1]; }))
