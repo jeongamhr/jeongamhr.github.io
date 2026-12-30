@@ -50,7 +50,7 @@ faqs:
 - **동부산(해운대·수영·기장)**: 호텔·서비스업의 단시간 근로, 휴게시간, 주휴수당
 - **도심(부산진·동래·연제)**: 병원·의원, 사무직의 포괄임금과 연차유급휴가
 
-업종별 쟁점은 [병원·요양시설](/industries/hospital/), [제조·건설](/industries/manufacturing/), [스타트업·서비스업](/industries/startup-sme/)에 정리했습니다.
+업종별 쟁점은 [병원·요양시설](/industries/hospital/), [제조업](/industries/manufacturing/), [건설업](/industries/construction/), [스타트업·서비스업](/industries/startup-sme/)에 정리했습니다.
 
 ## 자주 묻는 질문
 

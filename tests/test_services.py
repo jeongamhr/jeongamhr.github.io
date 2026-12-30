@@ -2,7 +2,7 @@ from conftest import soup_of
 
 SERVICES = ["advisory", "harassment-investigation", "labor-commission", "work-rules",
             "working-hours-wages", "payroll-outsourcing", "industrial-accident"]
-INDUSTRIES = ["hospital", "manufacturing", "startup-sme"]
+INDUSTRIES = ["hospital", "manufacturing", "construction", "startup-sme"]
 
 
 def test_service_pages_structure(site_dir):

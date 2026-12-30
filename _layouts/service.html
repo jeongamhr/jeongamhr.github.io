@@ -24,7 +24,7 @@ layout: default
   <ol class="proc">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
   {%- endif %}
 
-  {%- if page.deliverables %}
+  {%- if page.deliverables and page.collection != "industries" %}
   <h2>산출물</h2>
   <ul>{% for d in page.deliverables %}<li>{{ d }}</li>{% endfor %}</ul>
   {%- endif %}

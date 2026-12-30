@@ -45,7 +45,7 @@ faqs:
 - **산업재해와 안전보건**: 산재 신청과 함께 중대재해처벌법 대응 체계가 문제됩니다. [산재·중대재해 대응](/services/industrial-accident/)을 참고해 주십시오.
 - **급여·4대보험 사무**: 일용직·외국인 근로자의 취득·상실 신고 누락이 자주 생깁니다. [급여·사회보험 아웃소싱](/services/payroll-outsourcing/)을 참고해 주십시오.
 
-제조업 쟁점은 [제조·건설 업종 자문](/industries/manufacturing/)에 따로 정리했습니다.
+제조업 쟁점은 [제조업](/industries/manufacturing/)·[건설업](/industries/construction/) 업종 자문에 따로 정리했습니다.
 
 ## 자주 묻는 질문
 

@@ -29,6 +29,7 @@ duration: 매월 정해진 일정에 따라 처리합니다. 처음 맡기실 �
 related:
 - advisory
 - working-hours-wages
+- construction
 faqs:
 - q: 노무 자문과 함께 맡길 수 있습니까?
   a: 함께 맡기실 수 있습니다. 노동 법률 자문과 급여·사회보험 아웃소싱을 함께 계약하는 형태(Option B)로 운영하며, 비용은 인원과 업무량에 따라 별도로 안내합니다.

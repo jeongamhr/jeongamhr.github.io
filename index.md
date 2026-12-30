@@ -135,7 +135,8 @@ primary_keyword: 부산 노무법인
         <li><a href="/region/gimhae/">김해 노무사 — 양산지청·경남지방노동위원회</a><span>김해</span></li>
         <li><a href="/region/yangsan/">양산 노무사 — 양산지청·경남지방노동위원회</a><span>양산</span></li>
         <li><a href="/industries/hospital/">병원·요양시설 노무자문</a><span>업종</span></li>
-        <li><a href="/industries/manufacturing/">제조·건설 노무자문</a><span>업종</span></li>
+        <li><a href="/industries/manufacturing/">제조업 노무자문</a><span>업종</span></li>
+        <li><a href="/industries/construction/">건설업 노무자문</a><span>업종</span></li>
       </ul>
     </div>
   </div>
