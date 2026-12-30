@@ -2,7 +2,6 @@
 layout: default
 ---
 {%- assign firm = site.data.firm -%}
-{%- assign owner = site.people | where_exp: "p", "p.slug == page.owner" | first -%}
 <div class="wrap">
   <header class="phead">
     <div class="eyebrow">{% if page.collection == "industries" %}업종별 자문{% else %}업무분야{% endif %}</div>
@@ -24,25 +23,13 @@ layout: default
   <ol class="proc">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
   {%- endif %}
 
-  {%- if page.deliverables and page.collection != "industries" %}
-  <h2>산출물</h2>
-  <ul>{% for d in page.deliverables %}<li>{{ d }}</li>{% endfor %}</ul>
-  {%- endif %}
 
-  {%- if page.duration %}
-  <h2>소요 기간</h2>
-  <p>{{ page.duration }}</p>
-  {%- endif %}
 
   {%- if page.faqs %}
   <h2>자주 묻는 질문</h2>
   {% include faq-block.html faqs=page.faqs %}
   {%- endif %}
 
-  {%- if page.collection != "industries" %}
-  <h2>담당 노무사</h2>
-  <p data-owner>{% if owner %}<a href="{{ owner.url }}">{{ owner.name }} {{ owner.role }}</a>{% else %}<a href="/people/">구성원 보기</a>{% endif %}</p>
-  {%- endif %}
 
   {%- if page.related %}
   <h2>관련 업무</h2>

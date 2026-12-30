@@ -23,11 +23,6 @@ def test_kim_dongyu_facts(site_dir):
         assert s in t, s
 
 
-def test_service_owner_links_resolve(site_dir):
-    soup = soup_of(site_dir / "services/harassment-investigation/index.html")
-    assert soup.select_one("[data-owner] a[href='/people/kim-dongyu/']")
-
-
 def test_lee_hyunwook_profile_from_brochure(site_dir):
     t = page_text(site_dir / "people/lee-hyunwook/index.html")
     for s in ["부산고등법원 민사조정위원", "이현욱 꼭 필요한 노무이야기", "부산·울산·경남지회 지회장"]:

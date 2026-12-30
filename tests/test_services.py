@@ -10,7 +10,10 @@ def test_service_pages_structure(site_dir):
         soup = soup_of(site_dir / f"services/{s}/index.html")
         assert soup.select_one("[data-summary]").get_text(strip=True), s
         assert len(soup.select("[data-faq-item]")) >= 3, s
-        assert soup.select_one("[data-owner] a[href^='/people/']"), s
+        text = soup.get_text(" ")
+        for h in ["산출물", "소요 기간", "담당 노무사"]:
+            assert h not in text, (s, h)   # 주요업무에서도 세 목차 삭제
+        assert len(soup.select(".prose ul")[0].select("li")) >= 6 and len(soup.select("ol.proc li")) >= 6, s
 
 
 def test_industry_pages_exist(site_dir):
