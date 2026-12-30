@@ -136,3 +136,13 @@ def test_privacy_covers_forms(site_dir):
     for item in ("홈페이지 상담 신청서", "Google LLC", "위탁", "국외 이전",
                  "googlekrsupport@google.com", "2026년 12월 31일"):
         assert item in text, item
+
+
+def test_form_css_mobile_safe():
+    """휴대폰 입력란 글자 16px 이상(아이폰 자동 확대 방지), 표 가로 넘침 방지."""
+    from conftest import ROOT
+    css = (ROOT / "assets/css/style.css").read_text(encoding="utf-8")
+    m = re.search(r"\.cform input\[type=text\][^{]*\{([^}]*)\}", css)
+    size = re.search(r"font-size:([\d.]+)px", m.group(1))
+    assert size and float(size.group(1)) >= 16
+    assert re.search(r"\.prose table\{[^}]*overflow-x:auto", css)
