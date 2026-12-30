@@ -21,7 +21,7 @@ last_modified_at: '2026-12-07'
   <li data-post-item>
     <a href="{{ p.url }}"><b>{{ p.title }}</b></a>
     <p>{{ p.description }}</p>
-    <span class="yr">{{ p.date | date: "%Y-%m-%d" }}{% if who %} · {{ who.name }} {{ who.role }}{% endif %}</span>
+    <span class="yr">{{ p.date | date: "%Y-%m-%d" }}{% if who %} · 공인노무사 {{ who.name }}{% endif %}</span>
   </li>
 {%- endfor %}
 </ul>
