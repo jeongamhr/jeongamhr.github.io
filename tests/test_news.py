@@ -30,7 +30,8 @@ def test_news_page_lists_items(site_dir):
     assert len(links) == min(len(data["items"]), 60)
     for a in links:
         assert a.get("target") == "_blank" and "noopener" in a.get("rel", [])
-    assert "원문" in soup.get_text(" ")
+    text = soup.get_text(" ")
+    assert "첫 브리핑은" not in text and "AI 도구를 활용해" not in text   # 사용자 요청: 안내 문구 없이 목록만
 
 
 def test_news_in_menu(site_dir):
