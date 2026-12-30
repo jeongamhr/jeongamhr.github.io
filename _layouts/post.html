@@ -22,30 +22,23 @@ layout: default
   {{ content }}
 
   {%- if page.laws or page.cases %}
-  <h2>근거</h2>
-  <ul class="basis">
-    {%- for l in page.laws %}<li>{{ l.name }} {{ l.article }}</li>{% endfor %}
-    {%- for c in page.cases %}<li>{{ c.court }} {{ c.date }} 선고 {{ c.number }} 판결</li>{% endfor %}
-  </ul>
+  <p class="note">근거: {% for l in page.laws %}{{ l.name }} {{ l.article }}{% unless forloop.last %} · {% endunless %}{% endfor %}{% if page.laws and page.cases %} · {% endif %}{% for c in page.cases %}{{ c.court }} {{ c.date }} 선고 {{ c.number }} 판결{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
   {%- endif %}
 
+  {%- assign areas2 = site.services | concat: site.industries -%}
+  {%- assign svc = site.services | where: "tag", page.tags[0] | first -%}
+  {%- if svc == nil %}{% for t2 in page.tags %}{% if svc == nil %}{% assign svc = site.services | where: "tag", t2 | first %}{% endif %}{% endfor %}{% endif -%}
   {%- if page.tags.size > 0 %}
-  <h2>관련 업무</h2>
-  <ul>
-  {%- for r in page.tags %}
-    {%- assign rel = site.services | concat: site.industries | where: "tag", r | first %}
-    {%- if rel %}<li><a href="{{ rel.url }}">{{ rel.heading }}</a></li>{% endif %}
-  {%- endfor %}
-  </ul>
+  <p class="note">관련 업무: {% for r in page.tags %}{% assign rel = areas2 | where: "tag", r | first %}{% if rel %}{% unless forloop.first %} · {% endunless %}<a href="{{ rel.url }}">{{ rel.heading }}</a>{% endif %}{% endfor %}</p>
   {%- endif %}
 
   <p class="note">이 글은 {{ page.law_basis_date | date: "%Y년 %-m월 %-d일" }} 현행 법령을 기준으로 작성한 일반적인 정보입니다. 개별 사안은 사실관계에 따라 결론이 달라질 수 있으며, 결과를 약속하지 않습니다.</p>
 
   <div class="cta">
-    <h3>우리 사업장에 맞는 답이 필요하시면</h3>
-    <p>상시근로자 수와 상황을 알려주시면 담당 노무사가 검토해 드립니다.</p>
+    <h3>{{ page.cta_title | default: "우리 사업장에 맞는 답이 필요하시면" }}</h3>
+    <p>{{ page.cta_text | default: "상시근로자 수와 상황을 알려주시면 담당 노무사가 검토해 드립니다." }}</p>
     <p class="hero-cta">
-      <a class="btn primary" href="/consult/apply/"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>상담 신청서 작성</a>
+      <a class="btn primary" href="/consult/apply/{% if svc %}?e={{ svc.apply_e | url_encode }}&amp;w={{ svc.apply_w | url_encode }}&amp;t={{ svc.apply_t | url_encode }}{% endif %}"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>상담 신청서 작성</a>
       <a class="btn kakao" href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 상담</a>
       <a class="btn call" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
     </p>
