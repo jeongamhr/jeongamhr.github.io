@@ -31,7 +31,7 @@ def test_legacy_page_uses_current_numbers_and_links(site_dir, path):
     t = soup.get_text(" ", strip=True)
     for old in ["250여", "150여", "jeongamhr.github.io", "아웃소싱팀 7인", 'href="/services.html', 'href="/people.html', 'href="/faq.html']:
         assert old not in html, old
-    assert "290여" in t or path == "busan-labor-attorney-guide.html" and "290여" in html
+    assert "290여" in t
 
 
 def test_legacy_pages_in_sitemap(site_dir):
