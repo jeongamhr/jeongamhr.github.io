@@ -8,6 +8,6 @@
 <input type="hidden" name="page" value="{{ page.url }}">
 <div class="f-submit">
   <button class="btn primary" type="submit">상담 신청서 제출하기</button>
-  <p class="f-note">신청서는 매일 실시간으로 확인하며, 상담 가능 시간({{ firm.hours }})에 담당 노무사가 연락드립니다. 급한 사안은 상담 가능 시간에 전화({{ firm.tel }})로 연락해 주십시오.</p>
+  <p class="f-note">신청서는 매일 공인노무사가 실시간으로 확인하며 {{ firm.hours }} 연락드립니다. 급한 사안은 문자메시지({{ firm.sms }})를 주시면 회신드릴 수 있도록 하겠습니다.</p>
 </div>
 <div class="f-status" data-form-status role="status" aria-live="polite" hidden></div>
