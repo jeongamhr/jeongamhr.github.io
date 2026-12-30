@@ -38,6 +38,8 @@ apply_ind: IT·서비스업
 tag: startup-sme
 redirect_from:
 - /industries/startup-sme/
+date: '2026-12-07'
+last_modified_at: '2026-12-30'
 ---
 
 ## IT 기업에서 자주 생기는 문제
