@@ -317,6 +317,8 @@ footer.site .fgrid dd{margin:2px 0 12px;font-size:14.5px;color:#e4e9f0}
 footer.site .base a{color:#e4e9f0}
 footer.site .disc{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);color:#8e9cb0;font-size:13px;line-height:1.8}
 footer.site .meta{margin-top:10px;font-size:13px;color:#8e9cb0;display:flex;gap:18px;flex-wrap:wrap}
+footer.site .meta .visit{margin-left:auto;font-size:12px;color:#7d8ba0;letter-spacing:0}
+footer.site .meta .visit b{font-weight:600;color:#a9b5c6}
 .fnav{display:none}
 
 /* 오른쪽 빠른 상담 */

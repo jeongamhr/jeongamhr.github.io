@@ -104,8 +104,37 @@ function doPost(e) {
   return reply_("ok");
 }
 
-function doGet() {
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.counter) return counter_(p.hit === "1");
   return ContentService.createTextOutput("노무법인 정암 상담 신청서 수신기");
+}
+
+// 홈페이지 방문자 수: 스크립트 속성에 날짜·오늘·누적 값만 저장한다(방문자 정보는 저장하지 않음)
+function counter_(hit) {
+  var props = PropertiesService.getScriptProperties();
+  var day = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd");
+  var lock = LockService.getScriptLock();
+  var today = 0, total = 0;
+  if (lock.tryLock(5000)) {
+    try {
+      var v = props.getProperties();
+      today = v.visit_day === day ? Number(v.visit_today || 0) : 0;
+      total = Number(v.visit_total || 0);
+      if (hit) {
+        today += 1; total += 1;
+        props.setProperties({ visit_day: day, visit_today: String(today), visit_total: String(total) });
+      }
+    } finally {
+      lock.releaseLock();
+    }
+  } else {
+    var w = props.getProperties();
+    today = w.visit_day === day ? Number(w.visit_today || 0) : 0;
+    total = Number(w.visit_total || 0);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ today: today, total: total }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 function reply_(status) {
