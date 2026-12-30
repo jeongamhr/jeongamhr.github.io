@@ -431,7 +431,7 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 .f-count{float:right;margin-left:10px}
 .f-consent{background:var(--bg-2)!important}
 .consent-box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;max-height:230px;overflow:auto;font-size:14px;line-height:1.7;color:var(--ink-2)}
-.consent-box h3{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.consent-box h3,.prose .consent-box h3{font-size:15px;font-weight:800;color:var(--ink);margin:0 0 8px}
 .consent-box dl{margin:8px 0 0}
 .consent-box dt{font-weight:700;color:var(--ink);margin-top:8px}
 .consent-box dd{margin:2px 0 0}
