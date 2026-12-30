@@ -26,23 +26,25 @@ jobs:
           python-version: "3.12"
       - name: Fetch Naver blog RSS
         run: python3 tools/fetch_blog.py
+      - name: Fetch labor news briefing (사무실 PC 노동브리핑 봇이 보낸 중요 사안)
+        run: python3 tools/fetch_briefing.py || echo "briefing fetch skipped"
       - name: Commit to main and v2, then rebuild Pages
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet -- _data/naver_blog.json; then echo "no change"; exit 0; fi
+          if git diff --quiet -- _data/naver_blog.json _data/news_briefing.json; then echo "no change"; exit 0; fi
           git config user.name "github-actions"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp _data/naver_blog.json /tmp/naver_blog.json
-          git add _data/naver_blog.json
-          git commit -q -m "blog: 네이버 블로그 최신 글 목록 갱신"
+          cp _data/naver_blog.json /tmp/naver_blog.json; cp _data/news_briefing.json /tmp/news_briefing.json
+          git add _data/naver_blog.json _data/news_briefing.json
+          git commit -q -m "sync: 블로그 새 글·노동 뉴스 브리핑 갱신"
           git push -q origin HEAD:main
           # 작업 브랜치(v2)에도 같은 데이터를 넣어 다음 공개 때 목록이 되돌아가지 않게 한다
           git fetch -q origin v2 && git checkout -q -B v2 origin/v2
-          cp /tmp/naver_blog.json _data/naver_blog.json
-          if ! git diff --quiet -- _data/naver_blog.json; then
-            git add _data/naver_blog.json
-            git commit -q -m "blog: 네이버 블로그 최신 글 목록 갱신"
+          cp /tmp/naver_blog.json _data/naver_blog.json; cp /tmp/news_briefing.json _data/news_briefing.json
+          if ! git diff --quiet -- _data/naver_blog.json _data/news_briefing.json; then
+            git add _data/naver_blog.json _data/news_briefing.json
+            git commit -q -m "sync: 블로그 새 글·노동 뉴스 브리핑 갱신"
             git push -q origin v2 || echo "v2 push skipped"
           fi
           # GITHUB_TOKEN 으로 한 push 는 Pages 빌드를 시작하지 않으므로 직접 요청한다

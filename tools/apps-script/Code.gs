@@ -49,6 +49,7 @@ var REQUIRED = {
 function doPost(e) {
   var p = e.parameter || {};
   var ps = e.parameters || {};
+  if (p.form_type === "briefing") return briefingPost_(p);
   var kind = LABELS[p.form_type] ? p.form_type : "";
   if (!kind) return reply_("invalid");
 
@@ -119,6 +120,7 @@ function doPost(e) {
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.counter) return counter_(p.hit === "1");
+  if (p.briefing) return briefingGet_();
   return ContentService.createTextOutput("노무법인 정암 상담 신청서 수신기");
 }
 
@@ -162,4 +164,60 @@ function esc_(s) {
 function safeCell_(s) {
   s = String(s || "");
   return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+// ── 노동 뉴스 브리핑 ──────────────────────────────────────────────
+// 사무실 PC의 노동브리핑 봇이 월·수·금 카카오톡 발송 내용 중 중요 사안을 보내면
+// 「뉴스브리핑」 탭에 쌓고, 홈페이지(/news/)는 briefing=1 로 최근 목록을 가져간다.
+// 보내는 쪽 확인용 토큰은 [프로젝트 설정 → 스크립트 속성] BRIEFING_TOKEN 에 둔다(코드에 적지 않음).
+var BRIEFING_SHEET = "뉴스브리핑";
+var BRIEFING_COLS = ["등록 일시", "기사 날짜", "제목", "출처", "주소", "요약", "사업주 체크 포인트"];
+
+function briefingPost_(p) {
+  var token = PropertiesService.getScriptProperties().getProperty("BRIEFING_TOKEN");
+  if (!token || p.token !== token) return reply_("forbidden");
+  var items;
+  try { items = JSON.parse(p.items || "[]"); } catch (err) { return reply_("invalid"); }
+  if (!Array.isArray(items) || !items.length) return reply_("invalid");
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  var added = 0;
+  try {
+    var ss = SpreadsheetApp.openById(SHEET_ID);
+    var sh = ss.getSheetByName(BRIEFING_SHEET) || ss.insertSheet(BRIEFING_SHEET);
+    if (sh.getLastRow() === 0) { sh.appendRow(BRIEFING_COLS); sh.setFrozenRows(1); }
+    var seen = {};
+    if (sh.getLastRow() > 1) {
+      sh.getRange(2, 5, sh.getLastRow() - 1, 1).getValues().forEach(function (r) { seen[r[0]] = true; });
+    }
+    var stamp = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm");
+    items.slice(0, 20).forEach(function (it) {
+      var url = String(it.url || "").trim();
+      var title = String(it.title || "").trim().slice(0, 200);
+      if (!/^https?:\/\//.test(url) || !title || seen[url]) return;
+      sh.appendRow([stamp, String(it.date || "").slice(0, 10), safeCell_(title), safeCell_(String(it.source || "").slice(0, 50)),
+        url, safeCell_(String(it.summary || "").slice(0, 400)), safeCell_(String(it.point || "").slice(0, 300))]);
+      seen[url] = true; added++;
+    });
+  } finally {
+    lock.releaseLock();
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok", added: added }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function briefingGet_() {
+  var out = [];
+  var sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(BRIEFING_SHEET);
+  if (sh && sh.getLastRow() > 1) {
+    var n = Math.min(sh.getLastRow() - 1, 300);
+    var rows = sh.getRange(sh.getLastRow() - n + 1, 1, n, BRIEFING_COLS.length).getDisplayValues();
+    rows.reverse().forEach(function (r) {
+      out.push({ posted: r[0], date: r[1] || r[0].slice(0, 10), title: r[2].replace(/^'/, ""), source: r[3].replace(/^'/, ""),
+        url: r[4], summary: r[5].replace(/^'/, ""), point: r[6].replace(/^'/, "") });
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ items: out }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
