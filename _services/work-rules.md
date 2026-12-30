@@ -42,5 +42,7 @@ apply_e: 취업규칙·인사제도
 apply_w: ''
 apply_t: 노무자문·인사제도
 tag: work-rules
+date: '2026-12-07'
+last_modified_at: '2026-12-30'
 ---
 

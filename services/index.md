@@ -7,6 +7,7 @@ lede: 사건이 생긴 뒤의 대응보다 생기기 전의 정비가 비용과 
 permalink: /services/
 redirect_from:
   - /services.html
+last_modified_at: '2026-12-30'
 ---
 <div class="cards">
 {%- assign svcs = site.services | sort: "order" %}

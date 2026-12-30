@@ -42,5 +42,7 @@ apply_e: 급여·4대보험 아웃소싱
 apply_w: ''
 apply_t: 급여·4대보험 아웃소싱
 tag: payroll-outsourcing
+date: '2026-12-07'
+last_modified_at: '2026-12-30'
 ---
 

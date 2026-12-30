@@ -15,6 +15,8 @@ education:
 - { year: '2017', text: 부경대학교 경제학부 졸업 }
 - { year: '2024', text: 부경대학교 법학과 노동법 전공 수료 }
 blog: https://blog.naver.com/kimmusa92
+same_as:
+- https://kmong.com/@%EA%B3%B5%EC%9D%B8%EB%85%B8%EB%AC%B4%EC%82%AC%EA%B9%80%EB%8F%99%EC%9C%A0
 redirect_from:
 - /kim-dongyu.html
 intro: 병원·요양시설과 스타트업·중소기업의 노무 구조를 설계하고, 직장 내 괴롭힘 사건을 외부조사관으로 조사합니다.
@@ -47,5 +49,7 @@ appointments:
 - 前 여성가족부 양성평등 조직문화 조성 컨설턴트
 - 前 부산시 일터혁신 워라밸 컨설턴트
 - 前 고용노동부 위촉 노동시간 단축 컨설턴트
+date: '2026-12-07'
+last_modified_at: '2026-12-30'
 ---
 직장 내 괴롭힘 외부조사는 신고인과 피신고인 어느 쪽도 대리하지 않는 조사인의 위치에서 조사문답서와 결과보고서를 작성합니다.

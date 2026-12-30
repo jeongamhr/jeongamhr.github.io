@@ -23,5 +23,7 @@ specialties:
 - 직장 내 괴롭힘·성희롱 사건 조사
 education:
 - { year: '2022', text: 부산교육대학교 초등교육과 졸업 }
+date: '2026-12-07'
+last_modified_at: '2026-12-30'
 ---
 

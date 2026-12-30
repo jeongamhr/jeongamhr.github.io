@@ -5,6 +5,8 @@
   "@type": "LegalService",
   "@id": "{{ site.url }}/#organization",
   "name": {{ firm.name | jsonify }},
+  "alternateName": {{ firm.alternate_names | jsonify }},
+  "description": {{ site.description | jsonify }},
   "url": "{{ site.url }}/",
   "logo": "{{ site.url }}/assets/img/brand/emblem-512.png",
   "image": "{{ site.url }}/assets/img/brand/og.png",
@@ -19,7 +21,25 @@
     "addressLocality": "부산광역시",
     "addressCountry": "KR"
   },
-  "areaServed": ["부산광역시", "경상남도"],
+  "areaServed": ["부산광역시", "김해시", "양산시", "경상남도"],
+  "hasMap": {{ firm.map_url | jsonify }},
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
+  "priceRange": "월 자문료 {{ firm.fees[0].range }} {{ firm.fees[0].amount }}원부터(부가세 별도)",
+  "contactPoint": [
+    { "@type": "ContactPoint", "contactType": "노무 상담", "telephone": "+82-51-558-5522", "areaServed": "KR", "availableLanguage": "ko" },
+    { "@type": "ContactPoint", "contactType": "온라인 상담 신청", "url": "{{ site.url }}/consult/apply/", "availableLanguage": "ko" }
+  ],
+  "employee": [
+    {%- assign ppl = site.people | sort: "order" -%}
+    {%- for p in ppl %}
+    { "@type": "Person", "@id": "{{ site.url }}{{ p.url }}#person", "name": {{ p.name | jsonify }}, "jobTitle": {{ p.role | jsonify }}, "url": "{{ site.url }}{{ p.url }}" }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
   "sameAs": ["https://blog.naver.com/kimmusa92", {{ firm.kakao_url | jsonify }}],
   "knowsAbout": ["기업 노무자문", "직장 내 괴롭힘 외부조사", "노동위원회 사건 대리", "취업규칙·인사제도", "근로시간·임금체계", "급여·사회보험 아웃소싱", "산재·중대재해 대응"]
 }

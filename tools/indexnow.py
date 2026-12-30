@@ -17,7 +17,9 @@ ENDPOINTS = ["https://api.indexnow.org/indexnow", "https://searchadvisor.naver.c
 
 PAGES = {
     "index.md": "/", "about.md": "/about/", "faq.md": "/faq/", "privacy.md": "/privacy/",
-    "consult/index.md": "/consult/",
+    "consult/index.md": "/consult/", "blog.html": "/blog/", "news.html": "/news/",
+    "consult/apply/index.html": "/consult/apply/", "consult/apply/employer.html": "/consult/apply/employer/",
+    "consult/apply/worker.html": "/consult/apply/worker/", "llms.txt": "/llms.txt",
     "services/index.md": "/services/", "industries/index.md": "/industries/",
     "people/index.md": "/people/", "insights/index.md": "/insights/",
 }

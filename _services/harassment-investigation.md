@@ -42,6 +42,8 @@ apply_e: 직장 내 괴롭힘 외부조사
 apply_w: 직장 내 괴롭힘·성희롱
 apply_t: 직장 내 괴롭힘·성희롱
 tag: harassment-investigation
+date: '2026-12-07'
+last_modified_at: '2026-12-30'
 ---
 ## 노무법인 정암의 조사 경력
 

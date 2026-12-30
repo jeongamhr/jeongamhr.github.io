@@ -6,6 +6,7 @@ description: 노무법인 정암의 노동 법률 자문 월 자문료(근로자
 primary_keyword: 노무사 자문료
 lede: 자문료를 미리 확인하실 수 있도록 근로자 수 구간별 월 자문료와 사건·컨설팅 보수 기준을 공개합니다. 상담은 홈페이지 상담 신청서, 카카오톡, 전화로 받습니다.
 permalink: /consult/
+last_modified_at: '2026-12-30'
 ---
 {%- assign firm = site.data.firm -%}
 

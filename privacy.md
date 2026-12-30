@@ -6,6 +6,7 @@ description: 노무법인 정암 홈페이지 상담 신청서와 카카오톡 �
 permalink: /privacy/
 effective_date: 2026-12-31
 previous_date: 2026-12-18
+last_modified_at: '2026-12-30'
 ---
 {%- assign firm = site.data.firm -%}
 

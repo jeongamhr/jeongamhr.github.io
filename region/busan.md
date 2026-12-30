@@ -20,6 +20,7 @@ faqs:
   cite: 근로기준법 제11조, 같은 법 시행령 별표 1
 - q: 월 자문료는 얼마입니까?
   a: 근로자 19인 이하 월 100,000원부터이며 부가세 별도입니다. 구간별 금액과 사건·컨설팅 보수는 <a href="/services/#fees">보수 기준</a>에 공개되어 있습니다.
+last_modified_at: '2026-12-30'
 ---
 {%- assign firm = site.data.firm -%}
 

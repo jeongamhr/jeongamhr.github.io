@@ -2,6 +2,7 @@
 layout: default
 description: 노무법인 정암 — 부산·김해·양산 사업장의 공인노무사. 2006년 부산에서 설립, 기업 노무자문, 직장 내 괴롭힘 외부조사, 노동위원회 사건, 급여·사회보험 아웃소싱을 수행합니다.
 primary_keyword: 부산 노무법인
+last_modified_at: '2026-12-30'
 ---
 {%- assign firm = site.data.firm -%}
 <section class="hero" data-hero style="--hero-img:url('https://images.unsplash.com/photo-1704544993415-9c6b80c359ed?auto=format&fit=crop&w=2200&q=72')">

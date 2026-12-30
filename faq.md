@@ -7,6 +7,7 @@ permalink: /faq/
 redirect_from:
   - /faq.html
 lede: 사업주와 인사담당자가 자주 묻는 질문에 근거 조문과 함께 답합니다. 개별 사안은 사실관계에 따라 결론이 달라질 수 있습니다.
+last_modified_at: '2026-12-30'
 ---
 
 {% include faq-block.html faqs=site.data.faq %}

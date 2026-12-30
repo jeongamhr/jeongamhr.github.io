@@ -15,7 +15,7 @@ SERVICES = ["advisory", "harassment-investigation", "labor-commission", "work-ru
 
 def test_home_title_format(site_dir):
     soup = soup_of(site_dir / "index.html")
-    assert soup.title.get_text(strip=True) == "노무법인 정암 | 부산·김해·양산 공인노무사"
+    assert soup.title.get_text(strip=True) == "노무법인 정암 | 부산 노무사·노무법인, 김해·양산 기업 노무자문"
 
 
 def test_home_hero_photo_and_credit(site_dir):

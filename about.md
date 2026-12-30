@@ -5,6 +5,7 @@ eyebrow: About
 description: 노무법인 정암은 2006년 부산에서 설립되어 부산·경남 기업의 노무자문과 공공기관 위탁 컨설팅을 수행해 왔습니다. 연혁, 주요 수행 실적, 오시는 길.
 lede: 2006년 부산에서 설립되어 부산·경남 기업의 노무 문제를 다뤄 왔습니다. 사건이 생긴 뒤의 대응보다 생기기 전의 정비를 중시합니다.
 permalink: /about/
+last_modified_at: '2026-12-30'
 ---
 {%- assign firm = site.data.firm -%}
 

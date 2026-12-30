@@ -41,5 +41,7 @@ apply_e: 노동위원회 사건
 apply_w: 부당해고·징계
 apply_t: 해고·징계·노동위원회
 tag: labor-commission
+date: '2026-12-07'
+last_modified_at: '2026-12-30'
 ---
 

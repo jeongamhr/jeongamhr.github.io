@@ -1,0 +1,48 @@
+---
+layout: none
+permalink: /llms.txt
+sitemap: false
+---
+{%- assign firm = site.data.firm -%}
+# {{ firm.name }} ({{ firm.name_en }})
+
+> {{ site.description }}
+
+- 대표: {{ firm.representative }}
+- 설립: 2006년 9월(부산), 2021년 9월 동래구 수안동으로 이전
+- 구성: 공인노무사 3인, 급여·아웃소싱팀 7인
+- 업무 지역: 부산광역시, 김해시, 양산시 등 경상남도
+- 주소: {{ firm.address }} ({{ firm.address_note }})
+- 전화: {{ firm.tel }} / 상담 가능 시간: {{ firm.hours }}
+- 온라인 상담 신청: {{ site.url }}/consult/apply/
+- 카카오톡 채널: {{ firm.kakao_url }}
+- 월 자문료({{ firm.fees_note }}): {% for f in firm.fees %}{{ f.range }} {% if f.amount %}{{ f.amount }}원{% else %}{{ f.label }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+
+## 공인노무사
+{% assign ppl = site.people | sort: "order" %}{% for p in ppl %}
+- [{{ p.name }} {{ p.role }}]({{ site.url }}{{ p.url }}): {{ p.description }}{% endfor %}
+
+## 업무분야
+{% assign svcs = site.services | sort: "order" %}{% for s in svcs %}
+- [{{ s.heading }}]({{ site.url }}{{ s.url }}): {{ s.description }}{% endfor %}
+
+## 업종별 자문
+{% assign inds = site.industries | sort: "order" %}{% for s in inds %}
+- [{{ s.heading }}]({{ site.url }}{{ s.url }}): {{ s.description }}{% endfor %}
+
+## 지역 안내
+{% for p in site.pages %}{% if p.url contains "/region/" and p.description and p.title != "Redirecting&hellip;" %}
+- [{{ p.heading }}]({{ site.url }}{{ p.url }}): {{ p.description }}{% endif %}{% endfor %}
+- [부산 노무사 선택 가이드]({{ site.url }}/busan-labor-attorney-guide.html): 부산 노무사·노무법인을 고를 때 확인할 기준과 업무별 절차
+
+## 노무 인사이트
+{% for p in site.posts %}
+- [{{ p.title }}]({{ site.url }}{{ p.url }}): {{ p.description }}{% endfor %}
+
+## 기타
+- [보수 기준]({{ site.url }}/services/#fees): 사건·컨설팅 보수
+- [상담·자문료]({{ site.url }}/consult/)
+- [자주 묻는 질문]({{ site.url }}/faq/)
+- [김동유 노무사 블로그](https://blog.naver.com/kimmusa92)
+
+법령 해설은 각 글의 기준 법령일 현재의 일반 정보이며 개별 사안에 대한 법률 자문이 아닙니다.

@@ -21,6 +21,7 @@ faqs:
   cite: 근로기준법 제6조, 제43조
 - q: 김해·양산 사업장도 월 자문 계약이 됩니까?
   a: 됩니다. 질의 회신은 메일·카카오톡·전화로 하고, 필요할 때 사업장을 방문합니다. 월 자문료는 <a href="/services/#fees">보수 기준</a>에 공개되어 있습니다.
+last_modified_at: '2026-12-30'
 ---
 {%- assign firm = site.data.firm -%}
 

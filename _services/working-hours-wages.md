@@ -42,5 +42,7 @@ apply_e: 근로시간·임금체계
 apply_w: 근로계약·근로시간
 apply_t: 근로시간·임금
 tag: working-hours-wages
+date: '2026-12-07'
+last_modified_at: '2026-12-30'
 ---
 

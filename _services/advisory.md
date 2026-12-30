@@ -42,5 +42,7 @@ apply_e: 정기 노무자문
 apply_w: ''
 apply_t: 노무자문·인사제도
 tag: advisory
+date: '2026-12-07'
+last_modified_at: '2026-12-30'
 ---
 

@@ -1,0 +1,65 @@
+{%- assign abs = site.url | append: page.url | replace: "/index.html", "/" -%}
+{%- assign pname = page.heading | default: page.name_title | default: page.title | default: site.data.firm.name -%}
+{%- assign seg = page.url | split: "/" -%}
+{%- assign parent = "" -%}
+{%- case seg[1] -%}
+  {%- when "services" -%}{%- assign parent = "업무분야" -%}
+  {%- when "industries" -%}{%- assign parent = "업종별 자문" -%}
+  {%- when "people" -%}{%- assign parent = "구성원" -%}
+  {%- when "insights" -%}{%- assign parent = "노무 인사이트" -%}
+  {%- when "consult" -%}{%- assign parent = "상담·자문료" -%}
+{%- endcase -%}
+{%- assign root = "/" | append: seg[1] | append: "/" -%}
+{%- if page.url == root -%}{%- assign parent = "" -%}{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": {{ site.data.firm.name | jsonify }},
+      "alternateName": {{ site.data.firm.alternate_names | jsonify }},
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "{% if page.collection == 'people' %}ProfilePage{% elsif page.url == '/about/' %}AboutPage{% elsif page.url contains '/consult/' %}ContactPage{% else %}WebPage{% endif %}",
+      "@id": "{{ abs }}#webpage",
+      "url": "{{ abs }}",
+      "name": {{ page.title | default: site.data.firm.name | jsonify }},
+      "description": {{ page.description | default: site.description | jsonify }},
+      "inLanguage": "ko-KR"{% if page.last_modified_at %},
+      "dateModified": "{{ page.last_modified_at | date: '%Y-%m-%d' }}"{% endif %}{% if page.collection == 'people' %},
+      "mainEntity": { "@id": "{{ abs }}#person" }{% elsif page.collection == 'services' %},
+      "mainEntity": { "@id": "{{ abs }}#service" }{% else %},
+      "about": { "@id": "{{ site.url }}/#organization" }{% endif %},
+      "isPartOf": { "@id": "{{ site.url }}/#website" }
+    }{% if page.url != "/" %},
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ abs }}#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "{{ site.url }}/" },
+        {%- if parent != "" %}
+        { "@type": "ListItem", "position": 2, "name": {{ parent | jsonify }}, "item": "{{ site.url }}{{ root }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ pname | jsonify }}, "item": "{{ abs }}" }
+        {%- else %}
+        { "@type": "ListItem", "position": 2, "name": {{ pname | jsonify }}, "item": "{{ abs }}" }
+        {%- endif %}
+      ]
+    }{% endif %}{% if page.collection == 'services' %},
+    {
+      "@type": "Service",
+      "@id": "{{ abs }}#service",
+      "name": {{ page.heading | jsonify }},
+      "serviceType": {{ page.primary_keyword | default: page.heading | jsonify }},
+      "description": {{ page.summary | strip_html | jsonify }},
+      "url": "{{ abs }}",
+      "provider": { "@id": "{{ site.url }}/#organization" },
+      "areaServed": ["부산광역시", "김해시", "양산시", "경상남도"]
+    }{% endif %}
+  ]
+}
+</script>

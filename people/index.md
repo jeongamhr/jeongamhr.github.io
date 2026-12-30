@@ -7,6 +7,7 @@ lede: 공인노무사 3인과 급여·아웃소싱 전담 인력 7인이 함께 
 permalink: /people/
 redirect_from:
   - /people.html
+last_modified_at: '2026-12-30'
 ---
 <div class="people">
 {%- assign ppl = site.people | sort: "order" %}

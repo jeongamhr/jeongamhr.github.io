@@ -42,5 +42,7 @@ apply_e: 산재·중대재해
 apply_w: 산업재해
 apply_t: 산업재해·중대재해
 tag: industrial-accident
+date: '2026-12-07'
+last_modified_at: '2026-12-30'
 ---
 

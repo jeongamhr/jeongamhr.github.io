@@ -1,5 +1,7 @@
 name: 노무법인 정암
 name_en: JEONGAM
+alternate_names: [노무법인정암, JEONGAM LABOR LAW FIRM]
+map_url: https://map.naver.com/p/search/%EB%85%B8%EB%AC%B4%EB%B2%95%EC%9D%B8%20%EC%A0%95%EC%95%94
 representative: 공인노무사 이현욱
 biz_no: 605-81-78812
 address: 부산광역시 동래구 명륜로 69 경보이리스힐 상가동 1201호
@@ -21,7 +23,7 @@ region: 부산·경남
 stats:
   - value: "2006"
     unit: 년 설립
-    label: 부산 동래에서 설립
+    label: 부산에서 설립
     note: 2006년 9월
   - value: "290"
     unit: 여 개소

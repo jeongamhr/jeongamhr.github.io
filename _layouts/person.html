@@ -97,9 +97,12 @@ layout: default
   "name": {{ page.name | jsonify }},
   "jobTitle": {{ page.role | jsonify }},
   "url": "{{ site.url }}{{ page.url }}",
+  "description": {{ page.description | jsonify }},
+  "image": "{{ site.url }}{{ page.photo }}",{% if page.education %}
+  "alumniOf": [{% for e in page.education %}{ "@type": "CollegeOrUniversity", "name": {{ e.text | split: " " | first | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],{% endif %}
   "worksFor": { "@id": "{{ site.url }}/#organization" },
   "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "공인노무사"{% if page.qualified_year %}, "dateCreated": {{ page.qualified_year | jsonify }}{% endif %} }{% if page.specialties %},
   "knowsAbout": {{ page.specialties | jsonify }}{% endif %}{% if page.blog %},
-  "sameAs": [{{ page.blog | jsonify }}]{% endif %}
+  "sameAs": [{{ page.blog | jsonify }}{% for u in page.same_as %}, {{ u | jsonify }}{% endfor %}]{% endif %}
 }
 </script>
