@@ -5,7 +5,6 @@ import pytest
 from conftest import soup_of
 
 LEGACY = {
-    "dongnae-labor-attorney.html": "부산 동래 노무사",
     "busan-labor-attorney-guide.html": "부산 노무사·노무법인을 고를 때 확인할 것",
 }
 
@@ -43,3 +42,13 @@ def test_legacy_pages_in_sitemap(site_dir):
 def test_google_verification_file_kept(site_dir):
     f = site_dir / "google8a6c7c763bc01317.html"
     assert f.read_text(encoding="utf-8").strip() == "google-site-verification: google8a6c7c763bc01317.html"
+
+
+@pytest.mark.parametrize("old,new", [
+    ("dongnae-labor-attorney.html", "/region/busan/"),        # 부산 동래 → 부산으로 통합
+    ("region/gimhae/index.html", "/region/gimhae-yangsan/"),  # 김해·양산 통합
+    ("region/yangsan/index.html", "/region/gimhae-yangsan/"),
+])
+def test_merged_pages_redirect(site_dir, old, new):
+    html = (site_dir / old).read_text(encoding="utf-8")
+    assert 'http-equiv="refresh"' in html and f"https://jeongamhr.kr{new}" in html

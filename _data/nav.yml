@@ -31,9 +31,7 @@
   match: /region/
   items:
     - { label: 부산 노무사, url: /region/busan/ }
-    - { label: 김해 노무사, url: /region/gimhae/ }
-    - { label: 양산 노무사, url: /region/yangsan/ }
-    - { label: 부산 동래 노무사, url: /dongnae-labor-attorney.html }
+    - { label: 김해·양산 노무사, url: /region/gimhae-yangsan/ }
     - { label: 노무사 선택 가이드, url: /busan-labor-attorney-guide.html }
 - label: 정보센터
   url: /insights/

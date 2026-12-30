@@ -24,5 +24,5 @@ def test_changed_urls_pages_and_people():
 
 
 def test_changed_urls_region_and_root_pages():
-    urls = changed_urls(["region/gimhae.md", "dongnae-labor-attorney.html", "assets/img/people/kim-dongyu.jpg"])
-    assert urls == ["https://jeongamhr.kr/region/gimhae/", "https://jeongamhr.kr/dongnae-labor-attorney.html"]
+    urls = changed_urls(["region/gimhae-yangsan.md", "busan-labor-attorney-guide.html", "assets/img/people/kim-dongyu.jpg"])
+    assert urls == ["https://jeongamhr.kr/region/gimhae-yangsan/", "https://jeongamhr.kr/busan-labor-attorney-guide.html"]

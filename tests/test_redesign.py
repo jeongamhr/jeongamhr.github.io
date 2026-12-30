@@ -7,8 +7,7 @@ from conftest import page_text, soup_of
 HERO_PHOTO = "photo-1704544993415-9c6b80c359ed"
 REGIONS = {
     "busan": ("부산 노무사", ["부산지방고용노동청", "부산동부지청", "부산북부지청", "부산지방노동위원회"]),
-    "gimhae": ("김해 노무사", ["양산지청", "경남지방노동위원회", "김해시"]),
-    "yangsan": ("양산 노무사", ["양산지청", "경남지방노동위원회", "양산시"]),
+    "gimhae-yangsan": ("김해·양산 노무사", ["양산지청", "경남지방노동위원회", "김해시", "양산시", "김해고용센터", "양산고용센터"]),
 }
 SERVICES = ["advisory", "harassment-investigation", "labor-commission", "work-rules",
             "working-hours-wages", "payroll-outsourcing", "industrial-accident"]
@@ -78,7 +77,7 @@ def test_footer_guide_rows(content_pages):
         for label in ["업무별 안내", "지역별 안내", "바로가기"]:
             assert label in t, (path, label)
         hrefs = [a["href"] for a in f.find_all("a")]
-        assert "/region/gimhae/" in hrefs, path
+        assert "/region/gimhae-yangsan/" in hrefs, path
 
 
 def test_quickbar_on_every_page(content_pages):
