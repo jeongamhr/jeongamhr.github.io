@@ -56,7 +56,7 @@ def test_home_team_cards_with_photos(site_dir):
 def test_home_audience_split(site_dir):
     soup = soup_of(site_dir / "index.html")
     hrefs = [a["href"] for a in soup.select("[data-audience] a")]
-    assert "/consult/" in hrefs and "/consult/individual/" in hrefs
+    assert "/consult/" in hrefs and "/consult/apply/worker/" in hrefs
 
 
 def test_header_dropdown_menu(site_dir):

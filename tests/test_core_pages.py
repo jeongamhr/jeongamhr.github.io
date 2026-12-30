@@ -26,9 +26,13 @@ def test_faq_has_15_plus_and_jsonld(site_dir):
     assert '"FAQPage"' in str(soup)
 
 
-def test_individual_page_scope(site_dir):
-    t = page_text(site_dir / "consult/individual/index.html")
-    assert "노동청 진정 대리" in t and "구제신청" in t
+def test_worker_form_carries_individual_guide(site_dir):
+    # 근로자 개인 상담 안내는 근로자 신청서로 합침. 옛 주소는 신청서로 연결
+    t = page_text(site_dir / "consult/apply/worker/index.html")
+    for s in ["노동청 진정 대리", "구제신청 대리", "3개월 이내", "제49조", "제112조", "이해관계가 충돌"]:
+        assert s in t, s
+    old = (site_dir / "consult/individual/index.html").read_text(encoding="utf-8")
+    assert "https://jeongamhr.kr/consult/apply/worker/" in old and 'http-equiv="refresh"' in old
 
 
 def test_privacy_mentions_kakao_and_analytics(site_dir):

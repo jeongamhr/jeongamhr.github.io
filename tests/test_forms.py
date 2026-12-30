@@ -121,7 +121,6 @@ def test_chooser_links_both_forms(site_dir):
 
 def test_apply_pages_linked(site_dir):
     for rel, target in [("consult/index.html", "/consult/apply/employer/"),
-                        ("consult/individual/index.html", "/consult/apply/worker/"),
                         ("index.html", "/consult/apply/")]:
         hrefs = {a.get("href") for a in soup_of(site_dir / rel).find_all("a")}
         assert target in hrefs, (rel, target)

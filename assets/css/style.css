@@ -512,3 +512,15 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 .jur-addr{font-size:14.5px;color:var(--muted);margin-top:12px!important}
 .jur-note{margin-top:16px;padding:14px 18px;background:var(--bg-2);border-radius:8px;font-size:16px}
 @media (max-width:900px){.jur{grid-template-columns:minmax(0,1fr)}.jur-office{font-size:21px}}
+
+/* 근로자 신청서 상단 안내 */
+.apply-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 14px;max-width:860px}
+.ag-card{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--r);padding:18px 20px;background:#fff}
+.ag-card h2{font-size:17px;font-weight:800;color:var(--accent);margin:0 0 10px;padding:0;border:0}
+.ag-card h2::before{content:none}
+.ag-card ul{margin:0;padding-left:18px}
+.ag-card li{font-size:15px;line-height:1.65;margin-bottom:7px}
+.ag-cite{display:block;font-size:13px;color:var(--muted)}
+.ag-note{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.ag-conflict{max-width:860px;font-size:14px;color:var(--muted);margin:0 0 26px}
+@media (max-width:900px){.apply-guide{grid-template-columns:minmax(0,1fr)}}

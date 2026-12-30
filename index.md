@@ -114,11 +114,11 @@ primary_keyword: 부산 노무법인
         <p>정기 노무자문, 근로감독·진정 대응, 노동위원회 사건의 회사 측 대리, 취업규칙·임금체계 정비, 급여·4대보험 아웃소싱을 수행합니다.</p>
         <span class="go">기업 상담·자문료 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="aud-card emp" href="/consult/individual/">
+      <a class="aud-card emp" href="/consult/apply/worker/">
         <span class="tag">개인 고객</span>
         <h3>근로자 개인</h3>
         <p>임금·퇴직금 체불 진정, 부당해고 구제신청, 산재 신청과 불승인 심사청구를 대리하고 직장 내 괴롭힘 대응을 상담합니다. 이해관계가 충돌하는 사건은 맡지 않을 수 있습니다.</p>
-        <span class="go">개인 상담 안내 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <span class="go">근로자 상담 신청하기<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
     </div>
   </div>
