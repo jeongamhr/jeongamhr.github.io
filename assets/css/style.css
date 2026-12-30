@@ -387,3 +387,22 @@ footer.site .meta{margin-top:10px;font-size:13px;color:#8e9cb0;display:flex;gap:
 .phead:not(.person-head)::after{content:"";position:absolute;right:max(24px,calc(50vw - 600px));bottom:-28px;width:190px;height:214px;background:url('/assets/img/brand/emblem-white.svg') center/contain no-repeat;opacity:.09;pointer-events:none}
 .phead > *{position:relative;z-index:1}
 @media (max-width:760px){.statband::after{width:220px;height:248px;right:-50px}.phead:not(.person-head)::after{width:120px;height:135px;right:12px}}
+
+/* 구성원 프로필 */
+.profile{margin-top:48px;border-top:2px solid var(--ink);padding:0}
+main section.profile{padding:0;border-bottom:0}
+.profile .pf-title{font-size:26px;font-weight:800;margin:28px 0 6px;padding-left:14px;border-left:4px solid var(--accent)}
+.pf-row{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pf-row h3{font-size:16.5px;font-weight:800;color:var(--accent);margin:0}
+.pf-row ul{margin:0;padding:0;list-style:none}
+ul.tl li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:4px 0;color:var(--ink)}
+ul.tl .y{font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+ul.dots{columns:2;column-gap:36px}
+ul.dots li{break-inside:avoid;padding:4px 0 4px 14px;position:relative;color:var(--ink-2)}
+ul.dots li::before{content:"";position:absolute;left:0;top:14px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+dl.pmeta{margin:14px 0 0;display:grid;gap:8px}
+dl.pmeta > div{display:grid;grid-template-columns:84px 1fr;gap:12px;font-size:15px}
+dl.pmeta dt{font-weight:700;color:var(--accent)}
+dl.pmeta dd{margin:0;color:var(--ink-2)}
+.member .mq{margin-top:4px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+@media (max-width:760px){.pf-row{grid-template-columns:1fr;gap:10px}ul.dots{columns:1}ul.tl li{grid-template-columns:96px 1fr}}

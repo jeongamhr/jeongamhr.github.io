@@ -16,6 +16,13 @@ redirect_from:
     <div>
       <h3><a href="{{ p.url }}">{{ p.name }}</a> <small>{{ p.role }}</small></h3>
       <p>{{ p.intro }}</p>
+      <dl class="pmeta">
+        {%- if p.qualification %}<div><dt>자격</dt><dd>{{ p.qualification }}</dd></div>{% endif %}
+        {%- if p.education %}<div><dt>학력</dt><dd>{% for e in p.education %}{{ e.text }} ({{ e.year }}){% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>{% endif %}
+        {%- assign cur = p.appointments | where_exp: "a", "a contains '現'" %}
+        {%- if cur.size > 0 %}<div><dt>현재 위촉</dt><dd>{% for a in cur limit:4 %}{{ a | remove_first: '現 ' }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}{% if cur.size > 4 %}<br>외 {{ cur.size | minus: 4 }}건{% endif %}</dd></div>{% endif %}
+      </dl>
+      <p class="more"><a href="{{ p.url }}">전체 프로필 보기</a></p>
     </div>
   </div>
 {%- endfor %}

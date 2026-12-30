@@ -79,6 +79,7 @@ primary_keyword: 부산 노무법인
         <span class="photo"><img src="{{ p.photo }}" alt="{{ p.photo_alt }}" width="300" height="400" loading="lazy"></span>
         <span class="role">{{ p.role }}</span>
         <h3>{{ p.name }}</h3>
+        <p class="mq">{{ p.qualification }}</p>
         <ul>{% for s in p.specialties limit:2 %}<li>{{ s }}</li>{% endfor %}</ul>
       </a>
       {%- endfor %}
