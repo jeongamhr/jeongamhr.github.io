@@ -10,6 +10,7 @@ subtopics:
 icon: labor-commission
 order: 3
 owner: lee-hyunwook
+card_line: 답변서 작성부터 심문회의 출석·화해까지 회사 측을 대리합니다
 summary: 근로자가 부당해고·부당징계 구제신청을 하면 노동위원회는 회사에 답변서 제출을 요구하고 심문회의를 엽니다. 회사 측 답변서 작성, 증거 정리, 심문회의 출석, 화해 협상을 대리합니다.
 audience:
 - 노동위원회에서 구제신청서 부본과 답변서 제출 요구를 받은 회사

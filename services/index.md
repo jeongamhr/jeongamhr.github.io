@@ -9,10 +9,17 @@ redirect_from:
   - /services.html
 last_modified_at: '2026-12-30'
 ---
-<div class="cards">
+<div class="svc-cards" data-svc-cards>
 {%- assign svcs = site.services | sort: "order" %}
 {%- for s in svcs %}
-  <a class="card link" href="{{ s.url }}"><h3>{{ s.heading }}</h3><p>{{ s.summary | strip_html | truncate: 110 }}</p></a>
+  <a class="svc-card" href="{{ s.url }}">
+    <img src="/assets/img/services/{{ s.slug }}.svg" alt="" width="320" height="160" loading="lazy">
+    <div class="svc-card-body">
+      <h3>{{ s.heading }}</h3>
+      <p>{{ s.card_line }}</p>
+      <span class="go">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </div>
+  </a>
 {%- endfor %}
 </div>
 

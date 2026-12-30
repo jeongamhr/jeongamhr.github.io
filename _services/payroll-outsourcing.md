@@ -10,6 +10,7 @@ subtopics:
 icon: payroll-outsourcing
 order: 6
 owner: lee-hyunwook
+card_line: 급여 계산과 4대보험 신고를 전담 인력 7인이 처리합니다
 summary: 급여 계산부터 4대보험 신고까지 급여·아웃소싱팀 전담 인력 7인이 처리합니다. 노무사가 함께 있어 연장근로수당, 연차수당, 퇴직금처럼 법률 판단이 필요한 수당 계산을 같은 자리에서 검토합니다.
 audience:
 - 급여 담당자가 없거나 자주 바뀌는 사업장

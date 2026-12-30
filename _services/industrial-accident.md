@@ -10,6 +10,7 @@ subtopics:
 icon: industrial-accident
 order: 7
 owner: lee-hyunwook
+card_line: 산재 의견서 작성과 중대재해 대응 체계 수립을 지원합니다
 summary: 직원이 산재를 신청하면 근로복지공단이 회사에 사실 확인과 의견을 요구합니다. 사실관계를 정리해 의견서를 작성하고, 중대재해처벌법 적용 사업장(상시근로자 5명 이상)에는 안전보건관리체계 수립을 지원합니다.
 audience:
 - 직원의 산재 신청으로 근로복지공단에서 문서를 받은 회사
