@@ -7,7 +7,7 @@ primary_keyword: 부산 노무법인
 <section class="hero" data-hero style="--hero-img:url('https://images.unsplash.com/photo-1704544993415-9c6b80c359ed?auto=format&fit=crop&w=2200&q=72')">
   <div class="wrap hero-inner">
     <p class="hero-kicker">부산 · 김해 · 양산 공인노무사</p>
-    <h1>사업장의 노무 문제,<br>부산 노무법인 정암이 함께합니다</h1>
+    <h1>사내 인사노무이슈 <br>노무법인 정암이 함께합니다.</h1>
     <p class="hero-lede">2006년 부산 동래에서 시작해 부산·경남 기업의 자문과 사건을 맡아 왔습니다. <br>담당 공인노무사가 상담부터 결과까지 직접 수행합니다.</p>
     <p class="hero-cta">
       <a class="btn primary" href="/consult/">상담 안내 보기</a>
