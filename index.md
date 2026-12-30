@@ -126,7 +126,7 @@ last_modified_at: '2026-12-30'
 
 <section class="statband">
   <div class="wrap">
-    <p class="stat-head">숫자로 보는 노무법인 정암</p>
+    <p class="stat-head">노무법인 정암 업무 현황</p>
     <div class="stats">
       {%- for s in firm.stats %}
       <div class="stat"><div class="num">{{ s.value }}<small>{{ s.unit }}</small></div><div class="lab">{{ s.label }}</div><div class="sub">{{ s.note }}</div></div>

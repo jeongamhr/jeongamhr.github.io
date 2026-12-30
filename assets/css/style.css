@@ -103,7 +103,7 @@ nav.main a.top[aria-current="page"]{color:var(--accent);border-bottom-color:var(
 
 /* ── 홈: 숫자 ── */
 .statband{position:relative;overflow:hidden;background:var(--deep) linear-gradient(120deg,#16222f 0%,#273950 100%);color:#fff;padding:70px 0}
-.stat-head{text-align:center;font-size:15px;font-weight:600;color:var(--sand)}
+.stat-head{text-align:center;font-size:30px;font-weight:800;color:var(--sand)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px}
 .stat{text-align:center;padding:6px 10px;border-left:1px solid rgba(255,255,255,.16)}
 .stat:first-child{border-left:0}
