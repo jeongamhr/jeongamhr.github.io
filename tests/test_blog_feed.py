@@ -45,7 +45,7 @@ def test_data_file_shape():
 
 
 def test_blog_page_lists_posts_and_links_out(site_dir):
-    soup = soup_of(site_dir / "insights/blog/index.html")
+    soup = soup_of(site_dir / "blog/index.html")
     data = json.loads((ROOT / "_data/naver_blog.json").read_text(encoding="utf-8"))
     links = soup.select("[data-blog-list] a")
     assert len(links) == min(len(data["items"]), 30)
@@ -59,7 +59,7 @@ def test_blog_page_lists_posts_and_links_out(site_dir):
 
 def test_blog_page_in_menu(site_dir):
     soup = soup_of(site_dir / "index.html")
-    assert soup.select_one("header a[href='/insights/blog/']")
+    assert soup.select_one("header a[href='/blog/']")
 
 
 def test_sync_workflow_exists():
