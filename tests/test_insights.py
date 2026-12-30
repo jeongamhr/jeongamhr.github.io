@@ -23,3 +23,18 @@ def test_feed_full_content(site_dir):
 def test_insights_index_lists_posts(site_dir):
     soup = soup_of(site_dir / "insights/index.html")
     assert soup.select("[data-post-item]")
+
+
+def test_rss2_for_naver(site_dir):
+    """네이버 서치어드바이저는 Atom(feed.xml)을 받지 않아 RSS 2.0을 따로 둔다."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring((site_dir / "rss.xml").read_bytes())
+    assert root.tag == "rss" and root.get("version") == "2.0"
+    items = root.findall("channel/item")
+    assert items
+    for it in items:
+        assert it.findtext("link").startswith("https://jeongamhr.kr/")
+        assert it.findtext("title") and it.findtext("pubDate") and it.findtext("description")
+        assert "{%" not in it.findtext("description")
+        assert 'href="/' not in it.findtext("description")
+    assert "rss.xml" not in (site_dir / "sitemap.xml").read_text(encoding="utf-8")

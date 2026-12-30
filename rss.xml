@@ -1,0 +1,26 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{{ site.title | xml_escape }}</title>
+<link>{{ site.url }}/</link>
+<description>{{ site.description | strip_newlines | xml_escape }}</description>
+<language>ko</language>
+<lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+<atom:link href="{{ site.url }}/rss.xml" rel="self" type="application/rss+xml" />
+{%- assign rel = 'href="' | append: site.url | append: '/' %}
+{%- assign src = 'src="' | append: site.url | append: '/' %}
+{%- for p in site.posts limit: 50 %}
+<item>
+<title>{{ p.title | xml_escape }}</title>
+<link>{{ site.url }}{{ p.url }}</link>
+<guid isPermaLink="true">{{ site.url }}{{ p.url }}</guid>
+<pubDate>{{ p.date | date_to_rfc822 }}</pubDate>
+<description>{{ p.content | replace: 'href="/', rel | replace: 'src="/', src | xml_escape }}</description>
+</item>
+{%- endfor %}
+</channel>
+</rss>
