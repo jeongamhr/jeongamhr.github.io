@@ -28,6 +28,7 @@ primary_keyword: 부산 노무법인
 
 <section class="intro">
   <div class="wrap">
+    <img class="intro-emblem" src="/assets/img/brand/emblem.svg" alt="" width="92" height="104">
     <h2 class="intro-title">노무법인 정암<small>JEONGAM LABOR LAW FIRM</small></h2>
     <p>임금·퇴직금 체불, 해고·징계, 직장 내 괴롭힘, 산업재해 사건부터 <br>취업규칙·임금체계 정비와 급여·4대보험 아웃소싱까지 맡습니다. <br><b>상담한 노무사가 사건을 직접 맡아 마무리합니다.</b></p>
   </div>
