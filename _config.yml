@@ -58,6 +58,8 @@ defaults:
     values: { sitemap: false }
   - scope: { path: navere8ad49f73548eb2e414290c22c3a2adf.html }
     values: { sitemap: false }
+  - scope: { path: naver2b95ae6f4a08ee7799d58e67cc3eedf2.html }
+    values: { sitemap: false }
 
 feed:
   path: feed.xml
@@ -68,6 +70,7 @@ include:
   - google8a6c7c763bc01317.html
   - BingSiteAuth.xml
   - navere8ad49f73548eb2e414290c22c3a2adf.html
+  - naver2b95ae6f4a08ee7799d58e67cc3eedf2.html
 
 exclude:
   - _docs
