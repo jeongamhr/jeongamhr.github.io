@@ -53,6 +53,7 @@ faqs:
 ## 상담 안내
 
 <dl class="cta-rows">
+  <div><dt>온라인 신청</dt><dd><a href="/consult/apply/">상담 신청서 작성</a></dd></div>
   <div><dt>사무소</dt><dd>{{ firm.address }} ({{ firm.address_note }})</dd></div>
   <div><dt>전화</dt><dd><a href="{{ firm.tel_href }}">{{ firm.tel }}</a></dd></div>
   <div><dt>카카오톡</dt><dd><a href="{{ firm.kakao_url }}" target="_blank" rel="noopener">채널 상담</a></dd></div>

@@ -140,7 +140,8 @@ primary_keyword: 부산 노무법인
       <a class="big-tel" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
       <p>상시근로자 수와 업종, 지금 고민하시는 사항을 알려주시면 <br>담당 노무사가 진단 범위와 자문료를 안내해 드립니다.</p>
       <p class="hero-cta">
-        <a class="btn primary" href="{{ firm.kakao_url }}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 상담</a>
+        <a class="btn primary" href="/consult/apply/"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>상담 신청서 작성</a>
+        <a class="btn line dark" href="{{ firm.kakao_url }}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 상담</a>
         <a class="btn line dark" href="/consult/">자문료 보기</a>
       </p>
     </div>

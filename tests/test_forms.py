@@ -146,3 +146,15 @@ def test_form_css_mobile_safe():
     size = re.search(r"font-size:([\d.]+)px", m.group(1))
     assert size and float(size.group(1)) >= 16
     assert re.search(r"\.prose table\{[^}]*overflow-x:auto", css)
+
+
+def test_every_contact_block_offers_application(content_pages):
+    """카카오톡·전화 버튼이 있는 하단 안내 칸에는 상담 신청서 버튼도 있어야 한다."""
+    kakao = "pf.kakao.com"
+    for path, soup in content_pages:
+        if path.startswith("consult/apply/"):
+            continue
+        blocks = soup.select(".cta, .hero-cta, .cta-rows, .contact-main, .mobile-bar")
+        for b in blocks:
+            if b.find("a", href=re.compile(kakao)):
+                assert b.find("a", href=re.compile(r"^/consult/apply/")), (path, b.get("class"))
