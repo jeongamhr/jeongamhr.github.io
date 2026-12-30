@@ -39,8 +39,10 @@ layout: default
   {% include faq-block.html faqs=page.faqs %}
   {%- endif %}
 
+  {%- if page.collection != "industries" %}
   <h2>담당 노무사</h2>
   <p data-owner>{% if owner %}<a href="{{ owner.url }}">{{ owner.name }} {{ owner.role }}</a>{% else %}<a href="/people/">구성원 보기</a>{% endif %}</p>
+  {%- endif %}
 
   {%- if page.related %}
   <h2>관련 업무</h2>
