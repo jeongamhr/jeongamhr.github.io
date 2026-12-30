@@ -54,7 +54,7 @@ last_modified_at: '2026-12-30'
 - **[직장 내 괴롭힘 외부조사](/services/harassment-investigation/)**: 신고를 접수하면 지체 없이 객관적으로 조사해야 합니다(근로기준법 제76조의3).
 - **[취업규칙](/services/work-rules/)과 노사협의회**: 상시 10명 이상은 취업규칙 신고, 30명 이상은 노사협의회 설치 대상입니다.
 
-업종별 쟁점은 [병원·요양시설](/industries/hospital/), [제조업](/industries/manufacturing/), [건설업](/industries/construction/), [스타트업·서비스업](/industries/startup-sme/)에 정리했습니다.
+업종별 쟁점은 [병원·요양시설](/industries/hospital/), [제조업](/industries/manufacturing/), [건설업](/industries/construction/), [IT·서비스업](/industries/it-service/), [미용업](/industries/beauty/)에 정리했습니다.
 
 ## 자주 묻는 질문
 

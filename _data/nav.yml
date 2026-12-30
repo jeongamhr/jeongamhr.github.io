@@ -25,7 +25,8 @@
     - { label: 병원·요양시설, url: /industries/hospital/ }
     - { label: 제조업, url: /industries/manufacturing/ }
     - { label: 건설업, url: /industries/construction/ }
-    - { label: 스타트업·서비스업, url: /industries/startup-sme/ }
+    - { label: IT·서비스업, url: /industries/it-service/ }
+    - { label: 미용업, url: /industries/beauty/ }
 - label: 지역별 안내
   url: /region/busan/
   match: /region/

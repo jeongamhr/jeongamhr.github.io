@@ -574,3 +574,8 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
   .fee-schedule tbody td:first-child{font-size:17px}
   .fee-schedule tbody tr:hover td{background:none}
 }
+
+/* 업종별 자문 카드: 첫 줄 3개, 둘째 줄 2개(같은 전체 폭) */
+.ind-cards > .svc-card{grid-column:span 4}
+.ind-cards > .svc-card:nth-child(n+4){grid-column:span 6}
+@media (max-width:900px){.ind-cards > .svc-card,.ind-cards > .svc-card:nth-child(n+4){grid-column:auto}}
