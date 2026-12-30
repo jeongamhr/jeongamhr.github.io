@@ -1,3 +1,4 @@
+import re
 from conftest import soup_of
 
 KAKAO = "https://pf.kakao.com/_EDKxoG"
@@ -31,6 +32,8 @@ def test_no_forbidden_phrases(site_pages):
     for path, soup in site_pages:
         text = soup.get_text(" ") + " ".join(
             m.get("content", "") for m in soup.find_all("meta"))
+        # 법령 이름(근로자퇴직급여 보장법 등)은 광고 표현이 아니므로 뺀다
+        text = re.sub(r"[가-힣·]*보장법", "", text)
         for word in BANNED:
             assert word not in text, (path, word)
 
