@@ -7,7 +7,7 @@
 {% seo %}
 {% feed_meta %}
 <link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css">
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 {% include analytics.html %}
 </head>
 <body{% if page.primary_keyword %} data-keyword="{{ page.primary_keyword }}"{% endif %}>
