@@ -8,7 +8,7 @@ primary_keyword: 부산 노무법인
   <div class="wrap hero-inner">
     <p class="hero-kicker">부산 · 김해 · 양산 공인노무사</p>
     <h1>사업장의 노무 문제,<br>부산 노무법인 정암이 함께합니다</h1>
-    <p class="hero-lede">2006년 부산 동래에서 시작해 부산·경남 기업의 자문과 사건을 맡아 왔습니다.<br>담당 공인노무사가 상담부터 결과까지 직접 수행합니다.</p>
+    <p class="hero-lede">2006년 부산 동래에서 시작해 부산·경남 기업의 자문과 사건을 맡아 왔습니다. <br>담당 공인노무사가 상담부터 결과까지 직접 수행합니다.</p>
     <p class="hero-cta">
       <a class="btn primary" href="/consult/">상담 안내 보기</a>
       <a class="btn line" href="{{ firm.tel_href }}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>{{ firm.tel }}</a>
@@ -29,7 +29,7 @@ primary_keyword: 부산 노무법인
 <section class="intro">
   <div class="wrap">
     <h2 class="intro-title">노무법인 정암<small>JEONGAM LABOR LAW FIRM</small></h2>
-    <p>임금·퇴직금 체불, 해고·징계, 직장 내 괴롭힘, 산업재해 사건부터<br>취업규칙·임금체계 정비와 급여·4대보험 아웃소싱까지 맡습니다.<br><b>상담한 노무사가 사건을 직접 맡아 마무리합니다.</b></p>
+    <p>임금·퇴직금 체불, 해고·징계, 직장 내 괴롭힘, 산업재해 사건부터 <br>취업규칙·임금체계 정비와 급여·4대보험 아웃소싱까지 맡습니다. <br><b>상담한 노무사가 사건을 직접 맡아 마무리합니다.</b></p>
   </div>
 </section>
 
@@ -68,7 +68,7 @@ primary_keyword: 부산 노무법인
   <div class="wrap">
     <div class="sec-head left">
       <h2>구성원</h2>
-      <p>공인노무사 3인과 급여·아웃소싱팀 6인이 함께 일합니다.<br>자문 계약을 하시면 담당 노무사가 지정되어 1:1로 회신합니다.</p>
+      <p>공인노무사 3인과 급여·아웃소싱팀 6인이 함께 일합니다. <br>자문 계약을 하시면 담당 노무사가 지정되어 1:1로 회신합니다.</p>
       <a class="more-btn" href="/people/">구성원 더보기<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="team">
@@ -136,7 +136,7 @@ primary_keyword: 부산 노무법인
     <div class="contact-main">
       <p class="label">상담 안내</p>
       <a class="big-tel" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
-      <p>상시근로자 수와 업종, 지금 고민하시는 사항을 알려주시면<br>담당 노무사가 진단 범위와 자문료를 안내해 드립니다.</p>
+      <p>상시근로자 수와 업종, 지금 고민하시는 사항을 알려주시면 <br>담당 노무사가 진단 범위와 자문료를 안내해 드립니다.</p>
       <p class="hero-cta">
         <a class="btn primary" href="{{ firm.kakao_url }}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 상담</a>
         <a class="btn line dark" href="/consult/">자문료 보기</a>
