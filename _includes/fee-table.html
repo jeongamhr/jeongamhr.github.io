@@ -2,7 +2,7 @@
 <div class="tablewrap">
   <table class="fees">
     <caption class="sr">노동 법률 자문 월 자문료 ({{ firm.fees_note }})</caption>
-    <thead><tr><th scope="col">상시근로자 수</th><th scope="col">월 자문료 ({{ firm.fees_note }})</th></tr></thead>
+    <thead><tr><th scope="col">근로자 수</th><th scope="col">월 자문료 ({{ firm.fees_note }})</th></tr></thead>
     <tbody>
     {%- for f in firm.fees %}
       <tr>
@@ -13,4 +13,4 @@
     </tbody>
   </table>
 </div>
-<p class="note">표의 금액은 월 정액이며 부가세 별도입니다. 상시근로자 수는 근로기준법 시행령 제7조의2의 산정 방식에 따릅니다.</p>
+<p class="note">표의 금액은 월 정액이며 부가세(10%) 별도입니다. {{ firm.fees_union_note }} 급여·4대보험 아웃소싱과 사건·컨설팅 보수는 <a href="/services/#fees">업무분야의 보수 기준</a>에서 확인하실 수 있습니다.</p>

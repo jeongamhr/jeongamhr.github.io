@@ -32,16 +32,15 @@ stats:
     note: 2008년 ~ 현재
 fees_note: 월 정액, 부가세 별도
 fees:
-  - range: 10인 미만
-    amount: 110000
-  - range: 10~15인
+  - range: 19인 이하
+    amount: 100000
+  - range: 20~29인
     amount: 150000
-  - range: 16~20인
+  - range: 30~49인
     amount: 200000
-  - range: 21~25인
+  - range: 50~99인
     amount: 250000
-  - range: 26~30인
-    amount: 300000
-  - range: 31인 이상
+  - range: 100인 이상
     amount: null
     label: 별도 협의
+fees_union_note: 노동조합이 있는 사업장은 법률자문료를 50% 증액해 책정합니다.
