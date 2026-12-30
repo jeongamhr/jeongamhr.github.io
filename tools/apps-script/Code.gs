@@ -21,21 +21,27 @@ var MAX_LEN = 1500;
 var SHEET_ID = "1N-zGYkr4LBdqumCY99FMLyPBInt63Yi0Ny_2r_G70kE";
 
 var LABELS = {
+  quick: [
+    ["kind", "신청하시는 분"], ["name", "성명"], ["phone", "연락처"], ["company", "회사명"],
+    ["region", "사업장 지역"], ["topic", "상담 분야"], ["message", "상담 내용"], ["source", "유입 경로"]
+  ],
   worker: [
     ["name", "성명"], ["phone", "휴대전화"], ["email", "이메일"], ["reply", "회신 방법"],
     ["contact_time", "연락 가능한 시간"], ["region", "근무지 지역"], ["industry", "회사 업종"],
     ["size", "회사 직원 수"], ["status", "재직 상태"], ["retire_date", "퇴직일"],
     ["topics", "상담 분야"], ["notice_date", "해고·징계 통보일"], ["procedure", "진행 중인 절차"],
-    ["message", "상담 내용"]
+    ["message", "상담 내용"], ["source", "유입 경로"]
   ],
   employer: [
     ["company", "회사명"], ["name", "담당자 성명"], ["title", "직책"], ["phone", "연락처"],
     ["email", "이메일"], ["reply", "회신 방법"], ["location", "사업장 소재지"], ["industry", "업종"],
     ["size", "근로자 수"], ["union", "노동조합"], ["topics", "상담 분야"], ["method", "희망 상담 방식"],
-    ["deadline", "처리 기한"], ["message", "상담 내용"]
+    ["deadline", "처리 기한"], ["message", "상담 내용"], ["source", "유입 경로"]
   ]
 };
+var TITLES = { quick: "간편", worker: "근로자", employer: "사업주" };
 var REQUIRED = {
+  quick: ["kind", "name", "phone", "region", "topic", "message"],
   worker: ["name", "phone", "reply", "region", "status", "topics", "message"],
   employer: ["company", "name", "phone", "email", "reply", "location", "industry", "size", "topics", "message"]
 };
@@ -43,7 +49,7 @@ var REQUIRED = {
 function doPost(e) {
   var p = e.parameter || {};
   var ps = e.parameters || {};
-  var kind = p.form_type === "employer" ? "employer" : (p.form_type === "worker" ? "worker" : "");
+  var kind = LABELS[p.form_type] ? p.form_type : "";
   if (!kind) return reply_("invalid");
 
   // 스팸 방지
@@ -65,7 +71,7 @@ function doPost(e) {
 
   var now = new Date();
   var stamp = Utilities.formatDate(now, "Asia/Seoul", "yyyy-MM-dd HH:mm");
-  var title = kind === "worker" ? "근로자" : "사업주";
+  var title = TITLES[kind];
 
   // 1) 시트 기록 — 메일이 실패해도 접수 기록은 남긴다
   var lock = LockService.getScriptLock();
@@ -73,20 +79,26 @@ function doPost(e) {
   try {
     var ss = SpreadsheetApp.openById(SHEET_ID);
     var sh = ss.getSheetByName(title) || ss.insertSheet(title);
+    // 기존 시트(유입 경로 칸이 없던 때)와 열이 어긋나지 않도록 유입 경로는 맨 뒤 열에 둔다
+    var cols = LABELS[kind].filter(function (x) { return x[0] !== "source"; });
+    var header = ["접수 일시"].concat(cols.map(function (x) { return x[1]; }))
+      .concat(["수집·이용 동의", "국외 이전 동의", "신청 페이지", "유입 경로"]);
     if (sh.getLastRow() === 0) {
-      sh.appendRow(["접수 일시"].concat(LABELS[kind].map(function (x) { return x[1]; }))
-        .concat(["수집·이용 동의", "국외 이전 동의", "신청 페이지"]));
+      sh.appendRow(header);
       sh.setFrozenRows(1);
+    } else if (sh.getRange(1, header.length).getValue() !== "유입 경로") {
+      sh.getRange(1, 1, 1, header.length).setValues([header]);
     }
-    sh.appendRow([stamp].concat(LABELS[kind].map(function (x) { return safeCell_(v[x[0]]); }))
-      .concat(["동의", "동의", p.page || ""]));
+    sh.appendRow([stamp].concat(cols.map(function (x) { return safeCell_(v[x[0]]); }))
+      .concat(["동의", "동의", p.page || "", safeCell_(v.source)]));
   } finally {
     lock.releaseLock();
   }
 
   // 2) 법인 메일 발송
-  var who = kind === "worker" ? v.name : v.company + " " + v.name;
-  var subject = "[홈페이지 상담 신청·" + title + "] " + who + " — " + v.topics;
+  var who = kind === "employer" ? v.company + " " + v.name : (v.company ? v.company + " " + v.name : v.name);
+  if (kind === "quick") who = "(" + v.kind + ") " + who;
+  var subject = "[홈페이지 상담 신청·" + title + "] " + who + " — " + (v.topics || v.topic);
   var rows = LABELS[kind].map(function (x) {
     var val = esc_(v[x[0]] || "-").replace(/\n/g, "<br>");
     return "<tr><th style=\"text-align:left;vertical-align:top;background:#f2f4f7;padding:8px 12px;border:1px solid #dde3e2;white-space:nowrap\">" +
