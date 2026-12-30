@@ -25,11 +25,24 @@ faqs:
 
 ## 부산 16개 구·군의 관할 기관
 
-| 사업장 소재지 | 노동청(진정·근로감독) | 노동위원회(구제신청) |
-| --- | --- | --- |
-| 중구·동구·서구·영도구·남구·부산진구·연제구·사하구 | 부산지방고용노동청 | 부산지방노동위원회 |
-| 동래구·금정구·수영구·해운대구·기장군 | 부산동부지청 | 부산지방노동위원회 |
-| 북구·사상구·강서구 | 부산북부지청 | 부산지방노동위원회 |
+<div class="jur" data-jurisdiction>
+  <div class="jur-card">
+    <p class="jur-label">노동청 (진정·근로감독)</p>
+    <p class="jur-office">부산지방고용노동청</p>
+    <ul class="jur-areas"><li>중구</li><li>동구</li><li>서구</li><li>영도구</li><li>남구</li><li>부산진구</li><li>연제구</li><li>사하구</li></ul>
+  </div>
+  <div class="jur-card">
+    <p class="jur-label">노동청 (진정·근로감독)</p>
+    <p class="jur-office">부산동부지청</p>
+    <ul class="jur-areas"><li>동래구</li><li>금정구</li><li>수영구</li><li>해운대구</li><li>기장군</li></ul>
+  </div>
+  <div class="jur-card">
+    <p class="jur-label">노동청 (진정·근로감독)</p>
+    <p class="jur-office">부산북부지청</p>
+    <ul class="jur-areas"><li>북구</li><li>사상구</li><li>강서구</li></ul>
+  </div>
+</div>
+<p class="jur-note"><b>부당해고 등 구제신청</b>은 부산 16개 구·군 모두 <b>부산지방노동위원회</b>가 담당합니다.</p>
 
 노동청 관할은 고용노동부 관할관서 안내를, 노동위원회 관할은 노동위원회법 시행령 별표 1(부산지방노동위원회 관할구역: 부산광역시)을 기준으로 적었습니다. 직제 개편으로 관할이 바뀔 수 있습니다.
 
