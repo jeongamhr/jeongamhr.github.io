@@ -18,21 +18,21 @@ last_modified_at: '2026-12-30'
     </div>
     <div class="doors" data-audience>
       <div class="door corp">
-        <span class="tag">기업 · 사업주 · 인사담당자</span>
+        <p class="door-label">기업 · 사업주 · 인사담당자</p>
         <h2>회사의 노무 문제</h2>
-        <p>정기 노무자문, 근로감독·진정 대응, 노동위원회 사건의 회사 측 대리, 취업규칙·임금체계 정비, 급여·4대보험 아웃소싱을 수행합니다.</p>
-        <div class="chips">
-          <a href="/services/advisory/">노무자문</a><a href="/services/harassment-investigation/">괴롭힘 외부조사</a><a href="/services/labor-commission/">노동위원회 사건</a><a href="/services/payroll-outsourcing/">급여·4대보험</a>
-        </div>
-        <div class="door-cta"><a class="btn primary" href="/consult/apply/employer/">기업 상담 신청</a><a class="door-link" href="/consult/">자문료 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <p class="door-text">정기 노무자문, 근로감독·진정 대응, 노동위원회 사건의 회사 측 대리, 취업규칙·임금체계 정비, 급여·4대보험 아웃소싱을 수행합니다.</p>
+        <ul class="door-links">
+          <li><a href="/services/advisory/">노무자문</a></li><li><a href="/services/harassment-investigation/">괴롭힘 외부조사</a></li><li><a href="/services/labor-commission/">노동위원회 사건</a></li><li><a href="/services/payroll-outsourcing/">급여·4대보험</a></li>
+        </ul>
+        <div class="door-cta"><a class="btn primary" href="/consult/apply/employer/">기업 상담 신청</a><a class="door-link" href="/consult/">자문료 보기</a></div>
       </div>
       <div class="door emp">
-        <span class="tag">근로자 · 직장인</span>
+        <p class="door-label">근로자 · 직장인</p>
         <h2>근로자 개인 사건</h2>
-        <p>임금·퇴직금 체불 진정, 부당해고 구제신청, 산재 신청과 불승인 심사청구를 대리하고 직장 내 괴롭힘 대응을 상담합니다.</p>
-        <div class="chips">
-          <a href="/consult/apply/worker/?w=임금·퇴직금 체불">임금·퇴직금 체불</a><a href="/consult/apply/worker/?w=부당해고·징계">부당해고</a><a href="/consult/apply/worker/?w=산업재해">산재 신청</a><a href="/consult/apply/worker/?w=직장 내 괴롭힘·성희롱">직장 내 괴롭힘</a>
-        </div>
+        <p class="door-text">임금·퇴직금 체불 진정, 부당해고 구제신청, 산재 신청과 불승인 심사청구를 대리하고 직장 내 괴롭힘 대응을 상담합니다.</p>
+        <ul class="door-links">
+          <li><a href="/consult/apply/worker/?w=임금·퇴직금 체불">임금·퇴직금 체불</a></li><li><a href="/consult/apply/worker/?w=부당해고·징계">부당해고</a></li><li><a href="/consult/apply/worker/?w=산업재해">산재 신청</a></li><li><a href="/consult/apply/worker/?w=직장 내 괴롭힘·성희롱">직장 내 괴롭힘</a></li>
+        </ul>
         <div class="door-cta"><a class="btn primary" href="/consult/apply/worker/">근로자 상담 신청</a></div>
       </div>
     </div>
@@ -41,66 +41,36 @@ last_modified_at: '2026-12-30'
 
 <section class="finder-sec" data-finder>
   <div class="wrap">
-    <div class="finder">
-      <div class="finder-head">
-        <h2>어떤 상담이 필요하신지 고민되십니까?</h2>
-        <p>두 가지만 고르시면 맞는 안내와 상담 신청서를 바로 보여 드립니다.</p>
-      </div>
-      <div class="finder-step">
-        <span class="step-no">1</span><span class="step-q">상담하시는 분</span>
-        <div class="finder-opts" data-finder-who>
-          <button type="button" data-who="사업주·인사담당자">기업·사업주·인사담당자</button>
-          <button type="button" data-who="근로자">근로자</button>
-        </div>
-      </div>
-      <div class="finder-step" data-finder-topics hidden>
-        <span class="step-no">2</span><span class="step-q">고민하시는 문제</span>
-        <div class="finder-opts" data-for="사업주·인사담당자">
-          <button type="button" data-t="노무자문·인사제도" data-go="/services/advisory/">정기 노무자문</button>
-          <button type="button" data-t="직장 내 괴롭힘·성희롱" data-go="/services/harassment-investigation/">괴롭힘 신고·조사</button>
-          <button type="button" data-t="해고·징계·노동위원회" data-go="/services/labor-commission/">해고·징계·노동위원회</button>
-          <button type="button" data-t="노동청 진정·근로감독" data-go="/services/advisory/">노동청 진정·근로감독</button>
-          <button type="button" data-t="근로시간·임금" data-go="/services/working-hours-wages/">근로시간·임금체계</button>
-          <button type="button" data-t="급여·4대보험 아웃소싱" data-go="/services/payroll-outsourcing/">급여·4대보험 아웃소싱</button>
-          <button type="button" data-t="산업재해·중대재해" data-go="/services/industrial-accident/">산재·중대재해</button>
-          <button type="button" data-t="노무자문·인사제도" data-go="/services/work-rules/">취업규칙·인사제도</button>
-        </div>
-        <div class="finder-opts" data-for="근로자">
-          <button type="button" data-t="임금·퇴직금 체불" data-go="/consult/apply/worker/">임금·퇴직금 체불</button>
-          <button type="button" data-t="해고·징계·노동위원회" data-go="/consult/apply/worker/">부당해고·징계</button>
-          <button type="button" data-t="직장 내 괴롭힘·성희롱" data-go="/consult/apply/worker/">직장 내 괴롭힘</button>
-          <button type="button" data-t="산업재해·중대재해" data-go="/consult/apply/worker/">산재 신청·불승인</button>
-          <button type="button" data-t="기타" data-go="/consult/apply/worker/">기타</button>
-        </div>
-      </div>
-      <div class="finder-result" data-finder-result hidden>
-        <p><b data-finder-summary></b> 상담은 아래에서 바로 신청하실 수 있습니다.</p>
-        <div class="finder-actions">
-          <a class="btn primary" data-finder-apply href="/consult/apply/">이 내용으로 상담 신청</a>
-          <a class="btn line" data-finder-info href="/services/">업무 안내 보기</a>
-        </div>
-      </div>
-    </div>
+    <form class="finder" onsubmit="return false">
+      <p class="finder-title">상담 분야 바로 찾기</p>
+      <label class="finder-field"><span>상담하시는 분</span>
+        <select data-finder-who>
+          <option value="">선택</option>
+          <option value="사업주·인사담당자">기업·사업주·인사담당자</option>
+          <option value="근로자">근로자</option>
+        </select></label>
+      <label class="finder-field"><span>고민하시는 문제</span>
+        <select data-finder-topic disabled><option value="">먼저 상담하시는 분을 선택</option></select></label>
+      <a class="btn primary finder-go" data-finder-apply href="/consult/apply/" aria-disabled="true">상담 신청서 열기</a>
+      <a class="finder-info" data-finder-info href="/services/" hidden>업무 안내 보기</a>
+    </form>
   </div>
 </section>
 <script>
 (function(){
+  var T={"사업주·인사담당자":[["노무자문·인사제도","정기 노무자문","/services/advisory/"],["직장 내 괴롭힘·성희롱","괴롭힘 신고·외부조사","/services/harassment-investigation/"],["해고·징계·노동위원회","해고·징계·노동위원회","/services/labor-commission/"],["노동청 진정·근로감독","노동청 진정·근로감독","/services/advisory/"],["근로시간·임금","근로시간·임금체계","/services/working-hours-wages/"],["급여·4대보험 아웃소싱","급여·4대보험 아웃소싱","/services/payroll-outsourcing/"],["산업재해·중대재해","산재·중대재해","/services/industrial-accident/"],["노무자문·인사제도","취업규칙·인사제도","/services/work-rules/"]],
+         "근로자":[["임금·퇴직금 체불","임금·퇴직금 체불","/consult/apply/worker/"],["해고·징계·노동위원회","부당해고·징계","/consult/apply/worker/"],["직장 내 괴롭힘·성희롱","직장 내 괴롭힘","/consult/apply/worker/"],["산업재해·중대재해","산재 신청·불승인","/consult/apply/worker/"],["기타","기타","/consult/apply/worker/"]]};
   var box=document.querySelector('[data-finder]'); if(!box) return;
-  var who=null, topics=box.querySelector('[data-finder-topics]'), result=box.querySelector('[data-finder-result]');
-  function on(group,btn){Array.prototype.forEach.call(group.querySelectorAll('button'),function(b){b.classList.toggle('on',b===btn)})}
-  Array.prototype.forEach.call(box.querySelectorAll('[data-who]'),function(b){b.addEventListener('click',function(){
-    who=b.getAttribute('data-who'); on(b.parentNode,b); topics.hidden=false; result.hidden=true;
-    Array.prototype.forEach.call(topics.querySelectorAll('[data-for]'),function(g){g.hidden=g.getAttribute('data-for')!==who; on(g,null)});
-  })});
-  Array.prototype.forEach.call(box.querySelectorAll('[data-t]'),function(b){b.addEventListener('click',function(){
-    on(b.parentNode,b);
-    var t=b.getAttribute('data-t');
-    box.querySelector('[data-finder-summary]').textContent=(who==='근로자'?'근로자':'기업')+' · '+b.textContent;
-    box.querySelector('[data-finder-apply]').href='/consult/apply/?k='+encodeURIComponent(who)+'&t='+encodeURIComponent(t)+'#quick-form';
-    var info=box.querySelector('[data-finder-info]'); info.href=b.getAttribute('data-go');
-    info.textContent=(who==='근로자')?'근로자 상담 안내 보기':'업무 안내 보기';
-    result.hidden=false;
-  })});
+  var who=box.querySelector('[data-finder-who]'), topic=box.querySelector('[data-finder-topic]'), go=box.querySelector('[data-finder-apply]'), info=box.querySelector('[data-finder-info]');
+  who.addEventListener('change',function(){
+    topic.innerHTML='<option value="">선택</option>'; topic.disabled=!who.value; info.hidden=true; go.setAttribute('aria-disabled','true'); go.href='/consult/apply/';
+    (T[who.value]||[]).forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent=r[1];topic.appendChild(o)});
+  });
+  topic.addEventListener('change',function(){
+    var r=(T[who.value]||[])[topic.value]; if(!r){go.setAttribute('aria-disabled','true');info.hidden=true;return}
+    go.href='/consult/apply/?k='+encodeURIComponent(who.value)+'&t='+encodeURIComponent(r[0])+'#quick-form'; go.removeAttribute('aria-disabled');
+    info.href=r[2]; info.textContent=who.value==='근로자'?'근로자 상담 안내':'업무 안내 보기'; info.hidden=false;
+  });
 })();
 </script>
 

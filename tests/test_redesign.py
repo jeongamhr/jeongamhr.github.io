@@ -35,7 +35,7 @@ def test_home_doors_and_finder(site_dir):
     hrefs = [a["href"] for a in soup.select("[data-hero] [data-audience] a")]
     assert "/consult/apply/employer/" in hrefs and "/consult/apply/worker/" in hrefs and "/consult/" in hrefs
     f = soup.select_one("[data-finder]")
-    assert f and len(f.select("[data-who]")) == 2 and len(f.select("[data-t]")) >= 10
+    assert f and len(f.select("[data-finder-who] option")) == 3 and f.select_one("[data-finder-topic]")
 
 
 def test_home_service_cards_with_subtopics(site_dir):
