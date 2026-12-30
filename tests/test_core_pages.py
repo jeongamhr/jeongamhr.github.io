@@ -58,7 +58,7 @@ def test_services_fee_schedule(site_dir):
     assert sec is not None
     t = sec.get_text(" ", strip=True)
     for s in ["19인 이하", "4대보험 아웃소싱", "1인당 월 1만 원", "300만 원부터", "200만 원부터",
-              "50% 감액", "체당금", "50만~100만 원", "최초요양신청", "유족보상", "고용유지지원금"]:
+              "30~50% 감액", "유연근무제 설계", "체당금", "50만~100만 원", "최초요양신청", "유족보상", "고용유지지원금"]:
         assert s in t, s
 
 
