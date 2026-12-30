@@ -1,0 +1,50 @@
+name: blog-sync
+
+# 김동유 노무사 네이버 블로그 새 글을 홈페이지 정보센터(/insights/blog/)에 반영한다.
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # 3시간마다
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: blog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch Naver blog RSS
+        run: python3 tools/fetch_blog.py
+      - name: Commit to main and v2, then rebuild Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- _data/naver_blog.json; then echo "no change"; exit 0; fi
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp _data/naver_blog.json /tmp/naver_blog.json
+          git add _data/naver_blog.json
+          git commit -q -m "blog: 네이버 블로그 최신 글 목록 갱신"
+          git push -q origin HEAD:main
+          # 작업 브랜치(v2)에도 같은 데이터를 넣어 다음 공개 때 목록이 되돌아가지 않게 한다
+          git fetch -q origin v2 && git checkout -q -B v2 origin/v2
+          cp /tmp/naver_blog.json _data/naver_blog.json
+          if ! git diff --quiet -- _data/naver_blog.json; then
+            git add _data/naver_blog.json
+            git commit -q -m "blog: 네이버 블로그 최신 글 목록 갱신"
+            git push -q origin v2 || echo "v2 push skipped"
+          fi
+          # GITHUB_TOKEN 으로 한 push 는 Pages 빌드를 시작하지 않으므로 직접 요청한다
+          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds" || true

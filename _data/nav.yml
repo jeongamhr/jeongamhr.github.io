@@ -39,6 +39,7 @@
   match: /insights/
   items:
     - { label: 노무 인사이트, url: /insights/ }
+    - { label: 노무사 블로그, url: /insights/blog/ }
     - { label: 자주 묻는 질문, url: /faq/ }
 - label: 상담신청
   url: /consult/
