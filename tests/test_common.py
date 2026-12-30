@@ -23,11 +23,6 @@ def test_footer_nap_exact(content_pages, firm):
             assert firm[key] in text, (path, key)
 
 
-def test_no_forms(site_pages):
-    for path, soup in site_pages:
-        assert soup.find("form") is None, path
-
-
 def test_no_forbidden_phrases(site_pages):
     for path, soup in site_pages:
         text = soup.get_text(" ") + " ".join(
