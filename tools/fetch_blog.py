@@ -3,6 +3,7 @@
 사용: python3 tools/fetch_blog.py   (GitHub Actions blog-sync 워크플로가 주기적으로 실행)
 글 제목·주소·날짜·분류만 저장하고 본문은 가져오지 않는다.
 """
+import html
 import json
 import sys
 import urllib.request
@@ -21,7 +22,7 @@ def parse(xml_text):
     root = ET.fromstring(xml_text)
     items = []
     for it in root.iter("item"):
-        title = (it.findtext("title") or "").strip()
+        title = html.unescape(it.findtext("title") or "").strip()
         link = (it.findtext("link") or "").strip().split("?")[0]
         if not title or not link.startswith(BLOG_URL + "/"):
             continue
@@ -30,7 +31,7 @@ def parse(xml_text):
             "title": title,
             "url": link,
             "date": when.strftime("%Y-%m-%d"),
-            "category": (it.findtext("category") or "").strip(),
+            "category": html.unescape(it.findtext("category") or "").strip(),
             "_ts": when.timestamp(),
         })
     items.sort(key=lambda x: x["_ts"], reverse=True)
