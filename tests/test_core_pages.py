@@ -1,7 +1,7 @@
 from conftest import page_text, soup_of
 
 FEES = ["19인 이하", "100,000원", "20~29인", "150,000원", "30~49인", "200,000원",
-        "50~99인", "250,000원", "100인 이상", "별도 협의", "부가세", "노동조합", "50% 증액"]
+        "50~99인", "250,000원", "100인 이상", "별도 협의", "부가세"]
 OLD_FEES = ["110,000원", "11만 원", "10~15인", "16~20인", "21~25인", "26~30인", "31인 이상"]
 
 
@@ -60,3 +60,15 @@ def test_services_fee_schedule(site_dir):
     for s in ["19인 이하", "4대보험 아웃소싱", "1인당 월 1만 원", "300만 원부터", "200만 원부터",
               "50% 감액", "체당금", "50만~100만 원", "최초요양신청", "유족보상", "고용유지지원금"]:
         assert s in t, s
+
+
+def test_fee_schedule_layout_requests(site_dir):
+    soup = soup_of(site_dir / "services/index.html")
+    t = soup.get_text(" ", strip=True)
+    assert "상시근로자 수에 따라 달라지는 의무" not in t
+    assert "50% 증액" not in t and "노동조합이 있는 사업장" not in t
+    h2 = soup.find(id="fees").find("h2")
+    assert h2.find("small") and "10% VAT 별도" in h2.get_text()
+    assert "사전 미팅 간 금액을 안내해 드립니다" in t
+    rows = soup.select("[data-outsourcing-fee] tbody tr")
+    assert len(rows) == 3 and "법률자문료 + 27만 원" in t

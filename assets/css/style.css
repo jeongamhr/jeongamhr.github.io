@@ -537,3 +537,17 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 .svc-card .go .ico{width:16px;height:16px}
 @media (max-width:900px){.svc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.svc-cards{grid-template-columns:minmax(0,1fr)}.svc-card h3{font-size:20px}.svc-card img{aspect-ratio:5/2;object-fit:cover}}
+
+/* 보수 기준: VAT 표기, 4대보험 아웃소싱 추가 금액 */
+.fee-schedule h2 small.vat{font-size:15px;font-weight:600;color:var(--muted);margin-left:6px;vertical-align:middle}
+.outsrc{margin-top:22px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2)}
+.outsrc-title{margin:0;font-size:16px;color:var(--ink)}
+.outsrc .tablewrap{margin-top:12px}
+.outsrc-table{background:#fff}
+.outsrc-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.outsrc-ex div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--sand);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.outsrc-ex span{font-size:13.5px;color:var(--muted);font-weight:600}
+.outsrc-ex b{font-size:16.5px;color:var(--accent)}
+.outsrc-ex em{font-style:normal;font-size:13px;color:var(--ink-2)}
+.outsrc .note{margin-top:12px}
+@media (max-width:720px){.outsrc{padding:16px}.outsrc-ex{grid-template-columns:minmax(0,1fr)}}

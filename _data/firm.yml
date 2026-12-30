@@ -50,4 +50,3 @@ fees:
   - range: 100인 이상
     amount: null
     label: 별도 협의
-fees_union_note: 노동조합이 있는 사업장은 법률자문료를 50% 증액해 책정합니다.
