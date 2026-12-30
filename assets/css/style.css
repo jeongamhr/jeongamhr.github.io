@@ -556,7 +556,7 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 @media (max-width:720px){.outsrc{padding:16px}.outsrc-ex{grid-template-columns:minmax(0,1fr)}}
 
 /* 보수 기준 표: 글씨 확대, 금액 강조, 휴대폰에서는 행을 카드로 */
-.fee-schedule table{min-width:0}
+.prose .fee-schedule .tablewrap table,.fee-schedule table{min-width:0}
 .fee-schedule th,.fee-schedule td{font-size:16.5px;padding:15px 18px;line-height:1.55}
 .fee-schedule thead th{font-size:15px;color:var(--ink-2)}
 .fee-schedule tbody td:first-child{font-weight:700;color:var(--ink)}
