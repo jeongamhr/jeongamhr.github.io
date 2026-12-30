@@ -279,6 +279,7 @@ img.thumb{width:120px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radiu
 .postmeta{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;font-size:14px}
 .postmeta dt{font-size:12px;color:var(--sand)}
 .postmeta dd{margin:0;color:#fff}
+.postmeta dd a{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
 .answer{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:20px 24px;margin-top:8px}
 .answer p{margin:0;color:var(--ink)}
 ul.postlist{margin:18px 0 0;padding-left:18px}
