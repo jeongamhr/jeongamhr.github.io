@@ -10,7 +10,7 @@ layout: default
     <div class="eyebrow">인사이트{% for t in page.tags limit: 2 %}{% assign a = areas | where: "tag", t | first %}{% if a %} · {{ a.heading }}{% endif %}{% endfor %}</div>
     <h1>{{ page.title }}</h1>
     <dl class="postmeta">
-      <div><dt>작성</dt><dd data-author>{% if author %}<a href="{{ author.url }}">{{ author.name }} {{ author.role }}</a>{% else %}{{ page.author }}{% endif %}</dd></div>
+      <div><dt>작성</dt><dd data-author>{% if author %}<a href="{{ author.url }}">공인노무사 {{ author.name }}</a>{% else %}{{ page.author }}{% endif %}</dd></div>
       <div><dt>작성일</dt><dd>{{ page.date | date: "%Y-%m-%d" }}</dd></div>
       <div><dt>최종 검토일</dt><dd data-last-reviewed>{{ page.last_reviewed | date: "%Y-%m-%d" }}</dd></div>
       <div><dt>기준 법령일</dt><dd data-law-basis-date>{{ page.law_basis_date | date: "%Y-%m-%d" }}</dd></div>
