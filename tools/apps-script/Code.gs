@@ -15,7 +15,7 @@
  *  - 신청인의 이메일이 있으면 회신 주소(Reply-To)로 지정한다. 신청인에게 자동 메일은 보내지 않는다.
  */
 
-var TO = "ja6058178812@gmail.com";
+var TO = "ja6058178812@gmail.com,bk5585522@gmail.com";
 var MAX_LEN = 1500;
 
 var LABELS = {
