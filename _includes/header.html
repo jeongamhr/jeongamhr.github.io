@@ -1,9 +1,22 @@
 {%- assign firm = site.data.firm -%}
 {%- assign here = page.url -%}
 <a class="skip" href="#main">본문 바로가기</a>
-<div class="topbar">
+<div class="utilbar">
   <div class="wrap">
-    <a class="brand" href="/">{{ firm.name }}<span>{{ firm.name_en }}</span></a>
+    <span class="util-left">부산 · 김해 · 양산 공인노무사</span>
+    <span class="util-right">
+      <a href="/consult/individual/">근로자 개인 상담</a>
+      <a href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="util-tel" href="{{ firm.tel_href }}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>상담전화 {{ firm.tel }}</a>
+    </span>
+  </div>
+</div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="{{ firm.name }} 홈">
+      <span class="mark" aria-hidden="true">정암</span>
+      <span class="bname">{{ firm.name }}<small>JEONGAM LABOR LAW FIRM</small></span>
+    </a>
     <nav class="main" aria-label="주 메뉴">
       {%- for g in site.data.nav %}
       <div class="nav-group">
@@ -16,12 +29,8 @@
       </div>
       {%- endfor %}
     </nav>
-    <div class="actions">
-      <a class="btn kakao" href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 상담</a>
-      <a class="btn call" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
-    </div>
     <details class="mmenu">
-      <summary aria-label="전체 메뉴 열기">메뉴</summary>
+      <summary aria-label="전체 메뉴 열기"><span></span><span></span><span></span></summary>
       <div class="mmenu-body">
         {%- for g in site.data.nav %}
         <div class="mgroup"><b>{{ g.label }}</b>
@@ -31,4 +40,4 @@
       </div>
     </details>
   </div>
-</div>
+</header>

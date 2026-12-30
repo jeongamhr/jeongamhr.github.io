@@ -18,7 +18,7 @@
   </div>
   <div class="base">
     <div class="wrap">
-      <div class="fbrand">{{ firm.name }}<span>{{ firm.name_en }}</span></div>
+      <div class="fbrand">{{ firm.name }}<span>JEONGAM LABOR LAW FIRM</span></div>
       <dl class="fgrid">
         <div>
           <dt>상호</dt><dd>{{ firm.name }}</dd>
@@ -45,8 +45,9 @@
   </div>
 </footer>
 <aside class="quickbar" data-quickbar aria-label="빠른 상담">
-  <a href="{{ firm.tel_href }}"><span class="ic" aria-hidden="true">☎</span>전화 상담</a>
-  <a href="{{ firm.kakao_url }}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>카카오톡</a>
-  <a href="/consult/"><span class="ic" aria-hidden="true">₩</span>자문료</a>
-  <a href="#main"><span class="ic" aria-hidden="true">↑</span>맨 위로</a>
+  <a class="qb-tel" href="{{ firm.tel_href }}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전화 상담</a>
+  <a href="{{ firm.kakao_url }}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡</a>
+  <a href="/consult/"><svg class="ico" aria-hidden="true"><use href="#i-fees"/></svg>자문료</a>
+  <a href="/about/#오시는-길"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>오시는 길</a>
+  <a href="#main"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>TOP</a>
 </aside>

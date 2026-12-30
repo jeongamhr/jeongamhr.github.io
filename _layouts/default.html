@@ -6,13 +6,12 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 {% seo %}
 {% feed_meta %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 {% include analytics.html %}
 </head>
 <body{% if page.primary_keyword %} data-keyword="{{ page.primary_keyword }}"{% endif %}>
+{% include icons.html %}
 {% include header.html %}
 <main id="main">
 {{ content }}
