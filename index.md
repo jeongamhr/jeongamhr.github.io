@@ -91,7 +91,6 @@ primary_keyword: 부산 노무법인
   <div class="wrap">
     <div class="sec-head">
       <h2>상담 대상별 안내</h2>
-      <p>사업주와 근로자 모두 상담할 수 있습니다. 상황에 맞는 안내를 확인해 주십시오.</p>
     </div>
     <div class="aud">
       <a class="aud-card corp" href="/consult/">
