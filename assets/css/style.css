@@ -554,3 +554,23 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 .outsrc-ex em{font-style:normal;font-size:13px;color:var(--ink-2)}
 .outsrc .note{margin-top:12px}
 @media (max-width:720px){.outsrc{padding:16px}.outsrc-ex{grid-template-columns:minmax(0,1fr)}}
+
+/* 보수 기준 표: 글씨 확대, 금액 강조, 휴대폰에서는 행을 카드로 */
+.fee-schedule table{min-width:0}
+.fee-schedule th,.fee-schedule td{font-size:16.5px;padding:15px 18px;line-height:1.55}
+.fee-schedule thead th{font-size:15px;color:var(--ink-2)}
+.fee-schedule tbody td:first-child{font-weight:700;color:var(--ink)}
+.fee-schedule td.k{font-weight:800;color:var(--accent);white-space:normal}
+.fee-schedule tbody tr:hover td{background:var(--bg-2)}
+@media (max-width:720px){
+  .fee-schedule .tablewrap{overflow:visible}
+  .fee-schedule table,.fee-schedule tbody,.fee-schedule tr,.fee-schedule td{display:block;width:100%}
+  .fee-schedule thead{display:none}
+  .fee-schedule tr{border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:6px 0;background:#fff}
+  .fee-schedule td{border-bottom:1px dashed var(--line-soft);padding:9px 16px;display:flex;gap:12px;justify-content:space-between;font-size:16px}
+  .fee-schedule td:last-child{border-bottom:0}
+  .fee-schedule td::before{content:attr(data-label);flex:0 0 auto;font-size:13.5px;font-weight:600;color:var(--muted);padding-top:2px}
+  .fee-schedule td.k{text-align:right}
+  .fee-schedule tbody td:first-child{font-size:17px}
+  .fee-schedule tbody tr:hover td{background:none}
+}

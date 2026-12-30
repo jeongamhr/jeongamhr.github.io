@@ -9,7 +9,7 @@
     <thead><tr><th scope="col">근로자 수</th><th scope="col">월 법률자문료</th></tr></thead>
     <tbody>
     {%- for f in firm.fees %}
-      <tr><td>{{ f.range }}</td><td class="k">{% if f.amount %}{% assign won = f.amount | divided_by: 1000 %}{{ won }},000원{% else %}{{ f.label }}{% endif %}</td></tr>
+      <tr><td data-label="근로자 수">{{ f.range }}</td><td class="k" data-label="월 법률자문료">{% if f.amount %}{% assign won = f.amount | divided_by: 1000 %}{{ won }},000원{% else %}{{ f.label }}{% endif %}</td></tr>
     {%- endfor %}
     </tbody>
   </table>
@@ -20,9 +20,9 @@
     <table class="outsrc-table">
       <thead><tr><th scope="col">근로자 수</th><th scope="col">추가 금액 (월)</th></tr></thead>
       <tbody>
-        <tr><td>10인 이하</td><td class="k">추가 없음</td></tr>
-        <tr><td>10인 초과 ~ 30인</td><td class="k">10인을 넘는 인원 1인당 월 1만 원</td></tr>
-        <tr><td>30인 초과</td><td class="k">30인을 넘는 인원 1인당 월 7천 원 추가</td></tr>
+        <tr><td data-label="근로자 수">10인 이하</td><td class="k" data-label="추가 금액 (월)">추가 없음</td></tr>
+        <tr><td data-label="근로자 수">10인 초과 ~ 30인</td><td class="k" data-label="추가 금액 (월)">10인을 넘는 인원 1인당 월 1만 원</td></tr>
+        <tr><td data-label="근로자 수">30인 초과</td><td class="k" data-label="추가 금액 (월)">30인을 넘는 인원 1인당 월 7천 원 추가</td></tr>
       </tbody>
     </table>
   </div>
@@ -39,8 +39,8 @@
   <table>
     <thead><tr><th scope="col">의뢰인</th><th scope="col">착수금</th><th scope="col">성공보수</th></tr></thead>
     <tbody>
-      <tr><td>사업주</td><td>300만 원부터, 사안별 결정</td><td>사안별 결정</td></tr>
-      <tr><td>근로자</td><td>200만 원부터, 사안별 결정</td><td>사안별 결정</td></tr>
+      <tr><td data-label="의뢰인">사업주</td><td class="k" data-label="착수금">300만 원부터, 사안별 결정</td><td class="k" data-label="성공보수">사안별 결정</td></tr>
+      <tr><td data-label="의뢰인">근로자</td><td class="k" data-label="착수금">200만 원부터, 사안별 결정</td><td class="k" data-label="성공보수">사안별 결정</td></tr>
     </tbody>
   </table>
 </div>
@@ -51,9 +51,9 @@
   <table>
     <thead><tr><th scope="col">사건</th><th scope="col">의뢰인</th><th scope="col">착수금</th><th scope="col">성공보수</th></tr></thead>
     <tbody>
-      <tr><td>노동청 사건</td><td>사업주</td><td>최소 100만 원~300만 원 (진정인 수에 따라 추가 보수 산정)</td><td>—</td></tr>
-      <tr><td>노동청 사건</td><td>근로자</td><td>100만 원 (다수인 경우 개별 협의)</td><td>10~30% (최하 100만 원)</td></tr>
-      <tr><td>체당금(대지급금) 사건</td><td>근로자</td><td>1인당 10만~20만 원</td><td>인원수에 따라 협의</td></tr>
+      <tr><td data-label="사건">노동청 사건</td><td data-label="의뢰인">사업주</td><td class="k" data-label="착수금">최소 100만 원~300만 원 (진정인 수에 따라 추가 보수 산정)</td><td class="k" data-label="성공보수">—</td></tr>
+      <tr><td data-label="사건">노동청 사건</td><td data-label="의뢰인">근로자</td><td class="k" data-label="착수금">100만 원 (다수인 경우 개별 협의)</td><td class="k" data-label="성공보수">10~30% (최하 100만 원)</td></tr>
+      <tr><td data-label="사건">체당금(대지급금) 사건</td><td data-label="의뢰인">근로자</td><td class="k" data-label="착수금">1인당 10만~20만 원</td><td class="k" data-label="성공보수">인원수에 따라 협의</td></tr>
     </tbody>
   </table>
 </div>
@@ -65,10 +65,10 @@
   <table>
     <thead><tr><th scope="col">근로자 수</th><th scope="col">업무보수</th></tr></thead>
     <tbody>
-      <tr><td>10인 미만</td><td>50만~100만 원</td></tr>
-      <tr><td>10~99인</td><td>100만~300만 원</td></tr>
-      <tr><td>100~299인</td><td>300만~600만 원</td></tr>
-      <tr><td>300인 이상</td><td>별도 협의</td></tr>
+      <tr><td data-label="근로자 수">10인 미만</td><td class="k" data-label="업무보수">50만~100만 원</td></tr>
+      <tr><td data-label="근로자 수">10~99인</td><td class="k" data-label="업무보수">100만~300만 원</td></tr>
+      <tr><td data-label="근로자 수">100~299인</td><td class="k" data-label="업무보수">300만~600만 원</td></tr>
+      <tr><td data-label="근로자 수">300인 이상</td><td class="k" data-label="업무보수">별도 협의</td></tr>
     </tbody>
   </table>
 </div>
@@ -79,10 +79,10 @@
   <table>
     <thead><tr><th scope="col">업무</th><th scope="col">착수금</th><th scope="col">성공보수</th></tr></thead>
     <tbody>
-      <tr><td>최초요양신청, 장해보상</td><td>100만 원</td><td>경제적 이익가액의 10~30% (최하 100만 원 이상)</td></tr>
-      <tr><td>심사청구</td><td>100만~150만 원</td><td>15~30%</td></tr>
-      <tr><td>재심사청구</td><td>150만 원부터</td><td>15~30%</td></tr>
-      <tr><td>유족보상</td><td>250만~500만 원</td><td>10~30%</td></tr>
+      <tr><td data-label="업무">최초요양신청, 장해보상</td><td class="k" data-label="착수금">100만 원</td><td class="k" data-label="성공보수">경제적 이익가액의 10~30% (최하 100만 원 이상)</td></tr>
+      <tr><td data-label="업무">심사청구</td><td class="k" data-label="착수금">100만~150만 원</td><td class="k" data-label="성공보수">15~30%</td></tr>
+      <tr><td data-label="업무">재심사청구</td><td class="k" data-label="착수금">150만 원부터</td><td class="k" data-label="성공보수">15~30%</td></tr>
+      <tr><td data-label="업무">유족보상</td><td class="k" data-label="착수금">250만~500만 원</td><td class="k" data-label="성공보수">10~30%</td></tr>
     </tbody>
   </table>
 </div>
@@ -92,7 +92,7 @@
   <table>
     <thead><tr><th scope="col">업무</th><th scope="col">착수금</th><th scope="col">성공보수</th></tr></thead>
     <tbody>
-      <tr><td>장애인 고용장려금, 고령자 등 각종 장려금·지원금, 고용유지지원금, 청년 추가고용 지원금</td><td>1인당 10만 원 (회원사 무료)</td><td>경제적 이익가액의 30% (회원사 10%)</td></tr>
+      <tr><td data-label="업무">장애인 고용장려금, 고령자 등 각종 장려금·지원금, 고용유지지원금, 청년 추가고용 지원금</td><td class="k" data-label="착수금">1인당 10만 원 (회원사 무료)</td><td class="k" data-label="성공보수">경제적 이익가액의 30% (회원사 10%)</td></tr>
     </tbody>
   </table>
 </div>
