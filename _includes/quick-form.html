@@ -1,0 +1,43 @@
+{%- comment -%}
+  간편 상담 신청서 — 첫 상담에 꼭 필요한 항목만 받는다(홈 화면·신청서 선택 화면).
+  자세한 내용은 상담 과정에서 확인하거나 상세 신청서(근로자용·사업주용)로 받는다.
+{%- endcomment -%}
+{%- assign firm = site.data.firm -%}
+<form class="cform qform" data-consult-form method="post" action="{{ firm.form_endpoint }}" accept-charset="UTF-8" novalidate>
+  <input type="hidden" name="form_type" value="quick">
+  <div class="f-row">
+    <span class="f-label">신청하시는 분 <b class="req">*</b></span>
+    <div class="f-opts">
+      <label class="opt"><input type="radio" name="kind" value="사업주·인사담당자" required> 사업주·인사담당자</label>
+      <label class="opt"><input type="radio" name="kind" value="근로자" required> 근로자</label>
+    </div>
+  </div>
+  <div class="f-grid">
+    <div class="f-row"><label for="q-name">성명 <b class="req">*</b></label><input type="text" id="q-name" name="name" autocomplete="name" maxlength="30" required></div>
+    <div class="f-row"><label for="q-phone">연락처 <b class="req">*</b></label><input type="tel" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" required></div>
+    <div class="f-row" data-company-row><label for="q-company">회사명 (사업주인 경우)</label><input type="text" id="q-company" name="company" autocomplete="organization" maxlength="60"></div>
+    <div class="f-row"><label for="q-region">사업장 지역 <b class="req">*</b></label>
+      <select id="q-region" name="region" required>
+        <option value="">선택해 주십시오</option>
+        <option>부산</option><option>김해</option><option>양산</option><option>그 외 경남</option><option>그 외 지역</option>
+      </select></div>
+    <div class="f-row"><label for="q-topic">상담 분야 <b class="req">*</b></label>
+      <select id="q-topic" name="topic" required>
+        <option value="">선택해 주십시오</option>
+        <option>노무자문·인사제도</option><option>급여·4대보험 아웃소싱</option><option>근로시간·임금</option>
+        <option>임금·퇴직금 체불</option><option>해고·징계·노동위원회</option><option>직장 내 괴롭힘·성희롱</option>
+        <option>산업재해·중대재해</option><option>노동청 진정·근로감독</option><option>기타</option>
+      </select></div>
+    <div class="f-row"><label for="q-source">어떻게 알고 오셨나요?</label>
+      {% include source-select.html id="q-source" %}</div>
+  </div>
+  <div class="f-row"><label for="q-message">상담 내용 <b class="req">*</b></label>
+    <textarea id="q-message" name="message" rows="5" maxlength="1000" required placeholder="상황을 간단히 적어 주십시오. 자세한 내용은 통화로 여쭙겠습니다."></textarea>
+    <p class="f-help">주민등록번호, 질병명 등 민감한 정보는 적지 마십시오. <span class="f-count" data-count-for="q-message" data-max="1000">0 / 1,000자</span></p></div>
+
+  {% include consent.html compact=true
+     required="신청하시는 분 구분, 성명, 연락처, 사업장 지역, 상담 분야, 상담 내용"
+     optional="회사명, 유입 경로" %}
+
+  {% include form-tail.html %}
+</form>

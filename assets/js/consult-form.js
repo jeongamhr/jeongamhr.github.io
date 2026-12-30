@@ -19,7 +19,39 @@
   var FALLBACK = '전화(<a href="tel:0515585522">051-558-5522</a>)나 ' +
     '<a href="https://pf.kakao.com/_EDKxoG" target="_blank" rel="noopener">카카오톡</a>으로 연락해 주십시오.';
 
+  // 업무 분야 미리 선택: /consult/apply/?e=사업주 분야&w=근로자 분야&t=간편 분야&ind=업종
+  var q = new URLSearchParams(location.search);
+  function pick(form, name, value) {
+    if (!value) return;
+    Array.prototype.forEach.call(form.querySelectorAll('[name="' + name + '"]'), function (el) {
+      if (el.tagName === "SELECT") {
+        Array.prototype.forEach.call(el.options, function (o) { if (o.value === value || o.text === value) el.value = o.value; });
+      } else if (el.value === value) {
+        el.checked = true;
+      }
+    });
+  }
+  // 선택 화면의 상세 신청서 링크에도 같은 값을 넘긴다
+  if (location.search) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="/consult/apply/worker/"], a[href="/consult/apply/employer/"]'), function (a) {
+      a.setAttribute("href", a.getAttribute("href") + location.search);
+    });
+  }
+
   Array.prototype.forEach.call(forms, function (form) {
+    var type = form.querySelector('input[name="form_type"]').value;
+    if (type === "employer") { pick(form, "topics", q.get("e")); pick(form, "industry", q.get("ind")); }
+    if (type === "worker") { pick(form, "topics", q.get("w")); }
+    if (type === "quick") { pick(form, "topic", q.get("t")); }
+
+    // 간편 신청서: 근로자를 고르면 회사명 칸을 숨긴다
+    var companyRow = form.querySelector("[data-company-row]");
+    if (companyRow) {
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="kind"]'), function (r) {
+        r.addEventListener("change", function () { companyRow.hidden = (r.checked && r.value === "근로자"); });
+      });
+    }
+
     var started = form.querySelector('input[name="started_at"]');
     if (started) started.value = String(Date.now());
 
@@ -27,8 +59,9 @@
     Array.prototype.forEach.call(form.querySelectorAll("[data-count-for]"), function (c) {
       var ta = document.getElementById(c.getAttribute("data-count-for"));
       if (!ta) return;
+      var max = Number(c.getAttribute("data-max") || 1500);
       var update = function () {
-        c.textContent = ta.value.length.toLocaleString("ko-KR") + " / 1,500자";
+        c.textContent = ta.value.length.toLocaleString("ko-KR") + " / " + max.toLocaleString("ko-KR") + "자";
       };
       ta.addEventListener("input", update);
       update();
@@ -77,9 +110,10 @@
         body: new URLSearchParams(new FormData(form))
       }).then(function () {
         form.reset();
+        if (companyRow) companyRow.hidden = false;
         if (started) started.value = String(Date.now());
         status(form, "ok", "<b>상담 신청서가 접수되었습니다.</b> 담당 노무사가 확인한 뒤 선택하신 방법으로 연락드리겠습니다. 급한 사안은 " + FALLBACK);
-        if (window.gtag) window.gtag("event", "consult_form_submit", { form_type: form.form_type.value });
+        if (window.gtag) window.gtag("event", "generate_lead", { form_type: type });
       }).catch(function () {
         status(form, "err", "전송하지 못했습니다. 인터넷 연결을 확인하신 뒤 다시 제출하시거나 " + FALLBACK);
       }).then(function () {

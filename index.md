@@ -10,7 +10,7 @@ primary_keyword: 부산 노무법인
     <h1>사내 인사노무이슈 <br>노무법인 정암이 함께합니다.</h1>
     <p class="hero-lede">2006년 부산 동래에서 시작해 부산·경남 기업의 자문과 사건을 맡아 왔습니다. <br>담당 공인노무사가 상담부터 결과까지 직접 수행합니다.</p>
     <p class="hero-cta">
-      <a class="btn primary" href="/consult/">상담 안내 보기</a>
+      <a class="btn primary" href="/consult/apply/">상담 신청하기</a>
       <a class="btn line" href="{{ firm.tel_href }}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>{{ firm.tel }}</a>
     </p>
   </div>
@@ -120,6 +120,14 @@ primary_keyword: 부산 노무법인
         {%- endfor %}
       </ul>
     </div>
+    <div class="info-col" data-home-blog>
+      <div class="info-head"><h2>노동법 이야기(블로그)</h2><a href="/blog/">전체 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <ul class="board">
+        {%- for p in site.data.naver_blog.items limit:5 %}
+        <li><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a><span>{{ p.date | date: "%Y.%m.%d" }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
     <div class="info-col">
       <div class="info-head"><h2>지역·업종별 안내</h2><a href="/region/busan/">지역 안내<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       <ul class="board">
@@ -132,6 +140,22 @@ primary_keyword: 부산 노무법인
     </div>
   </div>
 </section>
+
+<section class="quick-sec" id="quick-apply">
+  <div class="wrap quick-grid">
+    <div class="quick-intro">
+      <h2>간편 상담 신청</h2>
+      <p>첫 상담에 필요한 내용만 적어 주시면 담당 노무사가 연락드립니다.</p>
+      <dl class="quick-hours">
+        <div><dt>상담 가능 시간</dt><dd>{{ firm.hours }}</dd></div>
+        <div><dt>신청서 확인</dt><dd>매일 실시간 확인</dd></div>
+      </dl>
+      <p class="quick-more">사안을 자세히 적고 싶으시면 <a href="/consult/apply/employer/">사업주 상담 신청서</a> · <a href="/consult/apply/worker/">근로자 상담 신청서</a>를 이용해 주십시오.</p>
+    </div>
+    {% include quick-form.html %}
+  </div>
+</section>
+<script src="/assets/js/consult-form.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
 
 <section class="contact-sec">
   <div class="wrap contact-grid">

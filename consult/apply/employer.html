@@ -83,9 +83,15 @@ permalink: /consult/apply/employer/
       <p class="f-help">직원의 주민등록번호, 건강·질병 정보 등 민감한 정보는 적지 마십시오. 관련 자료는 상담 중에 따로 안내해 드립니다. <span class="f-count" data-count-for="e-message">0 / 1,500자</span></p></div>
   </fieldset>
 
+  <fieldset>
+    <legend>기타</legend>
+    <div class="f-row f-half"><label for="e-source">어떻게 알고 오셨나요?</label>
+      {% include source-select.html id="e-source" %}</div>
+  </fieldset>
+
   {% include consent.html
      required="회사명, 담당자 성명, 연락처, 이메일, 회신 방법, 사업장 소재지, 업종, 근로자 수, 상담 분야, 상담 내용"
-     optional="직책, 노동조합 유무, 희망 상담 방식, 처리 기한" %}
+     optional="직책, 노동조합 유무, 희망 상담 방식, 처리 기한, 유입 경로" %}
 
   {% include form-tail.html %}
 </form>

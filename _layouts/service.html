@@ -62,7 +62,8 @@ layout: default
     <h3>{{ page.cta_title | default: "사업장 상황을 알려주시면 검토 범위를 안내해 드립니다" }}</h3>
     <p>상시근로자 수, 업종, 현재 상황을 상담 신청서나 카카오톡·전화로 알려주십시오. 월 자문료는 <a href="/consult/">상담·자문료</a>에서 확인하실 수 있습니다.</p>
     <p class="hero-cta">
-      <a class="btn primary" href="/consult/apply/"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>상담 신청서 작성</a>
+      {%- capture applyq -%}?e={{ page.apply_e | url_encode }}&amp;w={{ page.apply_w | url_encode }}&amp;t={{ page.apply_t | url_encode }}&amp;ind={{ page.apply_ind | url_encode }}{%- endcapture -%}
+      <a class="btn primary" href="/consult/apply/{{ applyq }}"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>상담 신청서 작성</a>
       <a class="btn kakao" href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 상담</a>
       <a class="btn call" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
     </p>

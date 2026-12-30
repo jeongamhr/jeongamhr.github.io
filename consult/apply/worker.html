@@ -80,9 +80,15 @@ permalink: /consult/apply/worker/
       <p class="f-help">주민등록번호, 질병명·진단 내용 등 민감한 정보는 적지 마십시오. 필요한 경우 상담 중에 따로 여쭙겠습니다. <span class="f-count" data-count-for="w-message">0 / 1,500자</span></p></div>
   </fieldset>
 
+  <fieldset>
+    <legend>기타</legend>
+    <div class="f-row f-half"><label for="w-source">어떻게 알고 오셨나요?</label>
+      {% include source-select.html id="w-source" %}</div>
+  </fieldset>
+
   {% include consent.html
      required="성명, 휴대전화, 회신 방법, 근무지 지역, 재직 상태, 상담 분야, 상담 내용"
-     optional="이메일, 연락 가능한 시간, 회사 업종, 회사 직원 수, 퇴직일, 해고·징계 통보일, 진행 중인 절차" %}
+     optional="이메일, 연락 가능한 시간, 회사 업종, 회사 직원 수, 퇴직일, 해고·징계 통보일, 진행 중인 절차, 유입 경로" %}
 
   {% include form-tail.html %}
 </form>

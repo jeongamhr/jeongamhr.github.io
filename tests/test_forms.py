@@ -11,7 +11,7 @@ STRICT = os.environ.get("STRICT") == "1"
 CHOOSER = "consult/apply/index.html"
 WORKER = "consult/apply/worker/index.html"
 EMPLOYER = "consult/apply/employer/index.html"
-FORM_PAGES = {WORKER, EMPLOYER}
+FORM_PAGES = {WORKER, EMPLOYER, CHOOSER, "index.html"}  # 상세 신청서 2종 + 간편 신청서(홈·선택 화면)
 
 # (name, 필수 여부)
 WORKER_FIELDS = [

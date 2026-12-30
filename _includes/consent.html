@@ -4,11 +4,12 @@
   개인정보 보호법 제15조 제2항(수집·이용 고지 4개 항목), 제28조의8 제1항 제1호·제2항(국외 이전 동의와 고지 항목)
 {%- endcomment -%}
 {%- assign firm = site.data.firm -%}
-<fieldset class="f-consent">
+<fieldset class="f-consent{% if include.compact %} compact{% endif %}">
   <legend>개인정보 동의</legend>
 
   <div class="consent-box" data-consent="collect">
     <h3>[필수] 개인정보 수집·이용 동의</h3>
+    {% if include.compact %}<details><summary>내용 보기</summary>{% endif %}
     <dl>
       <dt>1. 수집·이용 목적</dt>
       <dd>상담 신청 접수, 상담 회신 연락, 사건 수임 검토</dd>
@@ -19,11 +20,13 @@
       <dt>4. 동의를 거부할 권리</dt>
       <dd>동의를 거부할 수 있으며, 거부하시면 이 양식으로는 상담 신청을 하실 수 없습니다. 전화({{ firm.tel }})나 카카오톡으로는 상담하실 수 있습니다.</dd>
     </dl>
+    {% if include.compact %}</details>{% endif %}
   </div>
   <label class="chk"><input type="checkbox" name="consent_collect" value="동의" required> 위 내용을 읽고 개인정보 수집·이용에 동의합니다.</label>
 
   <div class="consent-box" data-consent="transfer">
     <h3>[필수] 개인정보 국외 이전 동의</h3>
+    {% if include.compact %}<details><summary>내용 보기</summary>{% endif %}
     <p>법인은 신청 내용을 받아 보관하기 위하여 구글의 이메일(Gmail)·스프레드시트 서비스를 사용하며, 이 서비스의 서버가 국외에 있어 아래와 같이 개인정보가 국외로 이전됩니다.</p>
     <dl>
       <dt>이전되는 항목</dt>
@@ -39,6 +42,7 @@
       <dt>거부 방법과 거부의 효과</dt>
       <dd>동의하지 않으시려면 이 칸을 선택하지 않으시면 됩니다. 이 경우 이 양식으로는 신청하실 수 없으며, 전화({{ firm.tel }})나 카카오톡으로 상담하실 수 있습니다.</dd>
     </dl>
+    {% if include.compact %}</details>{% endif %}
   </div>
   <label class="chk"><input type="checkbox" name="consent_transfer" value="동의" required> 위 내용을 읽고 개인정보 국외 이전에 동의합니다.</label>
 </fieldset>
