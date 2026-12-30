@@ -172,24 +172,3 @@ last_modified_at: '2026-12-30'
 </section>
 
 <script src="/assets/js/consult-form.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
-
-<section class="contact-sec">
-  <div class="wrap contact-grid">
-    <div class="contact-main">
-      <p class="label">상담 안내</p>
-      <a class="big-tel" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
-      <p>상시근로자 수와 업종, 지금 고민하시는 사항을 알려주시면 <br>담당 노무사가 진단 범위와 자문료를 안내해 드립니다.</p>
-      <p class="hero-cta">
-        <a class="btn primary" href="/consult/apply/"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>상담 신청서 작성</a>
-        <a class="btn line dark" href="{{ firm.kakao_url }}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 상담</a>
-        <a class="btn line dark" href="/consult/">자문료 보기</a>
-      </p>
-    </div>
-    <dl class="contact-info">
-      <div><dt>주소</dt><dd>{{ firm.address }}<br>{{ firm.address_note }}</dd></div>
-      <div><dt>팩스</dt><dd>{{ firm.fax }}</dd></div>
-      <div><dt>이메일</dt><dd>{{ firm.email }}</dd></div>
-      <div><dt>오시는 길</dt><dd><a href="/about/#오시는-길">지도·교통 안내 보기</a></dd></div>
-    </dl>
-  </div>
-</section>

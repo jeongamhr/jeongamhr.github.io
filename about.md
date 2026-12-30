@@ -32,6 +32,7 @@ last_modified_at: '2026-12-30'
   <div><dt>교통</dt><dd>부산 도시철도 4호선 {{ firm.address_note }}</dd></div>
   <div><dt>전화</dt><dd><a href="{{ firm.tel_href }}">{{ firm.tel }}</a></dd></div>
   <div><dt>팩스</dt><dd>{{ firm.fax }}</dd></div>
+  <div><dt>이메일</dt><dd><a href="mailto:{{ firm.email }}">{{ firm.email }}</a></dd></div>
 </dl>
 
 <p class="more"><a href="https://map.naver.com/p/search/%EB%85%B8%EB%AC%B4%EB%B2%95%EC%9D%B8%20%EC%A0%95%EC%95%94" target="_blank" rel="noopener">네이버 지도에서 보기 →</a></p>
