@@ -1,7 +1,7 @@
 ---
 title: '부당해고 구제신청서를 받은 회사는 어떻게 대응해야 할까?'
 description: '노동위원회에서 부당해고 구제신청서를 받은 회사가 먼저 확인할 것. 해고 서면통지, 해고 사유와 절차, 답변서 제출과 화해 검토를 짧게 정리했습니다.'
-author: lee-hyunwook
+author: kim-dongyu
 tags:
 - labor-commission
 - advisory
@@ -13,8 +13,8 @@ laws:
 - name: 근로기준법
   article: 제28조
 date: '2026-12-07'
-last_reviewed: '2026-12-07'
-law_basis_date: '2026-12-07'
+last_reviewed: '2026-12-30'
+law_basis_date: '2026-12-30'
 last_modified_at: '2026-12-30'
 cta_title: '구제신청서를 받으셨습니까?'
 cta_text: '답변서 제출 기한과 해고 통지 방법을 알려 주시면 대응 방향을 안내해 드립니다.'

@@ -1,12 +1,12 @@
 ---
 title: '노무 자문료는 얼마이고 무엇까지 포함될까?'
 description: '노무법인 정암의 월 자문료(근로자 19인 이하 100,000원, 부가세 별도)와 포함되는 업무, 별도 비용 업무를 안내합니다.'
-author: lee-hyunwook
+author: kim-dongyu
 tags:
 - advisory
 date: '2026-12-07'
 last_reviewed: '2026-12-30'
-law_basis_date: '2026-12-07'
+law_basis_date: '2026-12-30'
 last_modified_at: '2026-12-30'
 cta_title: '우리 회사는 월 자문과 단건 의뢰 중 어느 쪽이 맞을까요?'
 cta_text: '근로자 수와 지금 고민하시는 일을 알려 주시면 맞는 방식과 비용을 안내해 드립니다.'

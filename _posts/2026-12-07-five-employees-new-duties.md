@@ -13,8 +13,8 @@ laws:
 - name: 중대재해 처벌 등에 관한 법률
   article: 제3조
 date: '2026-12-07'
-last_reviewed: '2026-12-07'
-law_basis_date: '2026-12-07'
+last_reviewed: '2026-12-30'
+law_basis_date: '2026-12-30'
 last_modified_at: '2026-12-30'
 cta_title: '곧 5명이 되거나 이미 넘으셨습니까?'
 cta_text: '현재 인원과 채용 계획을 알려 주시면 먼저 고쳐야 할 서류부터 안내해 드립니다.'

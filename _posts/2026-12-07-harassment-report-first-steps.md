@@ -13,8 +13,8 @@ laws:
 - name: 근로기준법
   article: 제116조 제2항 제2호
 date: '2026-12-07'
-last_reviewed: '2026-12-07'
-law_basis_date: '2026-12-07'
+last_reviewed: '2026-12-30'
+law_basis_date: '2026-12-30'
 last_modified_at: '2026-12-30'
 cta_title: '방금 괴롭힘 신고를 접수하셨습니까?'
 cta_text: '신고 내용과 접수일을 알려 주시면 지금 해야 할 조치부터 안내해 드립니다.'

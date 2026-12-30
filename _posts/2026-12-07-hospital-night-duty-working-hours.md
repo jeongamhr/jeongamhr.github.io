@@ -1,7 +1,7 @@
 ---
 title: '병원 야간 당직은 근로시간에 들어갈까?'
 description: '병원 야간 당직이 근로시간인지는 당직 중 실제 업무와 대기 상태에 따라 다릅니다. 대법원 2021다220062 판결의 기준과 병원이 확인할 것을 정리했습니다.'
-author: lee-hyunwook
+author: kim-dongyu
 tags:
 - hospital
 - working-hours-wages

@@ -3,8 +3,8 @@ title: '직원이 10명이 되면 취업규칙을 꼭 신고해야 할까?'
 description: '상시 10명 이상이면 취업규칙을 작성해 고용노동부에 신고해야 합니다. 10명 산정 방법, 작성·변경 절차, 유의할 점을 짧게 정리했습니다.'
 author: kim-dongyu
 date: 2026-12-07
-last_reviewed: 2026-12-07
-law_basis_date: 2026-12-07
+last_reviewed: '2026-12-30'
+law_basis_date: '2026-12-30'
 tags: [work-rules, startup-sme]
 laws:
   - { name: 근로기준법, article: 제93조 }

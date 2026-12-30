@@ -15,8 +15,8 @@ cases:
   date: 2010. 5. 13.
   number: 2008다6052
 date: '2026-12-07'
-last_reviewed: '2026-12-07'
-law_basis_date: '2026-12-07'
+last_reviewed: '2026-12-30'
+law_basis_date: '2026-12-30'
 last_modified_at: '2026-12-30'
 cta_title: '우리 회사 계약서도 해당되는지 궁금하십니까?'
 cta_text: '근로계약서의 임금 조항과 평균 연장근로 시간을 알려 주시면 차액 위험을 검토해 드립니다.'

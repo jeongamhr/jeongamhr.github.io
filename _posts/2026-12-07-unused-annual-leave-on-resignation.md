@@ -1,7 +1,7 @@
 ---
 title: '퇴사자의 남은 연차, 수당으로 꼭 줘야 할까?'
 description: '연차를 쓰지 못하고 퇴사하면 남은 일수만큼 수당을 지급하여야 합니다. 1년 계약직의 연차 일수(최대 11일)와 정산할 때 확인할 것을 정리했습니다.'
-author: park-soyoung
+author: kim-dongyu
 tags:
 - advisory
 - payroll-outsourcing
@@ -18,8 +18,8 @@ cases:
   date: 2021. 10. 14.
   number: 2021다227100
 date: '2026-12-07'
-last_reviewed: '2026-12-07'
-law_basis_date: '2026-12-07'
+last_reviewed: '2026-12-30'
+law_basis_date: '2026-12-30'
 last_modified_at: '2026-12-30'
 cta_title: '퇴사자 연차 정산이 맞는지 확인이 필요하십니까?'
 cta_text: '입사일, 퇴사일, 사용한 연차 일수를 알려 주시면 남은 일수와 정산 방법을 확인해 드립니다.'
