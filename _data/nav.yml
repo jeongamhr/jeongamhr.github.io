@@ -23,8 +23,8 @@
   match: /industries/
   items:
     - { label: 병원·요양시설, url: /industries/hospital/ }
-    - { label: 제조업, url: /industries/manufacturing/ }
-    - { label: 스타트업·중소기업, url: /industries/startup-sme/ }
+    - { label: 제조·건설, url: /industries/manufacturing/ }
+    - { label: 스타트업·서비스업, url: /industries/startup-sme/ }
 - label: 지역별 안내
   url: /region/busan/
   match: /region/
