@@ -1,6 +1,6 @@
 ---
 layout: default
-description: 노무법인 정암 — 부산·김해·양산 사업장의 공인노무사. 2006년 부산 동래에 설립, 기업 노무자문, 직장 내 괴롭힘 외부조사, 노동위원회 사건, 급여·사회보험 아웃소싱을 수행합니다.
+description: 노무법인 정암 — 부산·김해·양산 사업장의 공인노무사. 2006년 부산에서 설립, 기업 노무자문, 직장 내 괴롭힘 외부조사, 노동위원회 사건, 급여·사회보험 아웃소싱을 수행합니다.
 primary_keyword: 부산 노무법인
 ---
 {%- assign firm = site.data.firm -%}
@@ -8,7 +8,7 @@ primary_keyword: 부산 노무법인
   <div class="wrap hero-inner">
     <p class="hero-kicker">부산 · 김해 · 양산 공인노무사</p>
     <h1>사내 인사노무이슈 <br>노무법인 정암이 함께합니다.</h1>
-    <p class="hero-lede">2006년 부산 동래에서 시작해 부산·경남 기업의 자문과 사건을 맡아 왔습니다. <br>담당 공인노무사가 상담부터 결과까지 직접 수행합니다.</p>
+    <p class="hero-lede">2006년 부산에서 시작해 부산·경남 기업의 자문과 사건을 맡아 왔습니다. <br>담당 공인노무사가 상담부터 결과까지 직접 수행합니다.</p>
     <p class="hero-cta">
       <a class="btn primary" href="/consult/apply/">상담 신청하기</a>
       <a class="btn line" href="{{ firm.tel_href }}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>{{ firm.tel }}</a>
