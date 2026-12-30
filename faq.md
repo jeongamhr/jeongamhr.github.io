@@ -10,7 +10,3 @@ lede: 사업주와 인사담당자가 자주 묻는 질문에 근거 조문과 �
 ---
 
 {% include faq-block.html faqs=site.data.faq %}
-
-## 질문이 더 있으십니까
-
-자문료와 상담 방법은 [상담·자문료](/consult/)에서 확인하실 수 있습니다. 근로자 개인 상담은 [개인 상담 안내](/consult/individual/)를 참고해 주십시오.
