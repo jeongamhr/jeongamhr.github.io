@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(os.environ.get("SITE_DIR", ROOT / "_site"))
 VERIFICATION_FILES = {
     "googleaf093d06029104ae.html",
+    "google8a6c7c763bc01317.html",
     "navere8ad49f73548eb2e414290c22c3a2adf.html",
 }
 

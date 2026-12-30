@@ -1,7 +1,8 @@
 from conftest import page_text, soup_of
 
-FEES = ["10인 미만", "110,000원", "10~15인", "150,000원", "16~20인", "200,000원",
-        "21~25인", "250,000원", "26~30인", "300,000원", "31인 이상", "별도 협의", "부가세 별도"]
+FEES = ["19인 이하", "100,000원", "20~29인", "150,000원", "30~49인", "200,000원",
+        "50~99인", "250,000원", "100인 이상", "별도 협의", "부가세", "노동조합", "50% 증액"]
+OLD_FEES = ["110,000원", "11만 원", "10~15인", "16~20인", "21~25인", "26~30인", "31인 이상"]
 
 
 def test_fee_table_values(site_dir):
@@ -37,3 +38,20 @@ def test_privacy_mentions_kakao_and_analytics(site_dir):
 def test_about_has_directions(site_dir):
     t = page_text(site_dir / "about/index.html")
     assert "수안역 4번 출구" in t and "2006" in t
+
+
+def test_no_old_fee_tiers_anywhere(content_pages):
+    for path, soup in content_pages:
+        t = soup.get_text(" ", strip=True)
+        for old in OLD_FEES:
+            assert old not in t, f"{path}: {old}"
+
+
+def test_services_fee_schedule(site_dir):
+    soup = soup_of(site_dir / "services/index.html")
+    sec = soup.find(id="fees")
+    assert sec is not None
+    t = sec.get_text(" ", strip=True)
+    for s in ["19인 이하", "4대보험 아웃소싱", "1인당 월 1만 원", "300만 원부터", "200만 원부터",
+              "50% 감액", "체당금", "50만~100만 원", "최초요양신청", "유족보상", "고용유지지원금"]:
+        assert s in t, s
