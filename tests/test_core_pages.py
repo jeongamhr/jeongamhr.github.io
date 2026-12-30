@@ -14,8 +14,9 @@ def test_fee_table_values(site_dir):
 
 
 def test_home_stats(site_dir):
-    t = page_text(site_dir / "index.html")
-    for s in ["2006", "290여 개소", "170여 개소", "200개 사업장"]:
+    # 숫자와 단위를 다른 크기로 표시하므로 공백을 빼고 비교한다
+    t = page_text(site_dir / "index.html").replace(" ", "")
+    for s in ["2006", "290여개소", "170여개소", "200개사업장"]:
         assert s in t, s
 
 
