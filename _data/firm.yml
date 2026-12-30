@@ -11,6 +11,8 @@ fax: 051-558-5511
 email: ja6058178812@gmail.com
 founded: "2006-09-20"
 kakao_url: https://pf.kakao.com/_EDKxoG
+# 상담 신청서 전송 주소(구글 Apps Script 웹 앱 배포 URL). 비어 있으면 양식이 전송 대신 전화·카카오톡을 안내한다
+form_endpoint: ""
 ga4_id: ""
 region: 부산·경남
 stats:

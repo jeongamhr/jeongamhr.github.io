@@ -23,7 +23,10 @@ permalink: /consult/individual/
 
 ## 연락 방법
 
+[근로자 상담 신청서](/consult/apply/worker/)에 상담 내용을 적어 제출하시면 담당 노무사가 확인한 뒤 연락드립니다. 카카오톡이나 전화로도 상담하실 수 있습니다.
+
 <p class="hero-cta">
+  <a class="btn primary" href="/consult/apply/worker/">근로자 상담 신청서</a>
   <a class="btn kakao" href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 상담</a>
   <a class="btn call" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
 </p>

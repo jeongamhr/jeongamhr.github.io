@@ -17,7 +17,7 @@ primary_keyword: 부산 노무법인
   <div class="hero-quick">
     <div class="wrap">
       <nav class="quick" data-quick aria-label="바로가기">
-        <a href="/consult/"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><b>상담 신청</b><span>상담 절차와 월 자문료</span></a>
+        <a href="/consult/apply/"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><b>온라인 상담 신청</b><span>근로자용·사업주용 신청서</span></a>
         <a href="/services/#fees"><svg class="ico" aria-hidden="true"><use href="#i-fees"/></svg><b>보수 기준</b><span>사건·컨설팅 단가 공개</span></a>
         <a href="/services/"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><b>주요업무</b><span>자문·조사·사건·아웃소싱</span></a>
         <a href="/insights/"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><b>노무 인사이트</b><span>조문과 판례로 답한 글</span></a>

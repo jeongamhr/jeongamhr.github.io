@@ -32,7 +32,7 @@ def test_home_quick_links(site_dir):
     soup = soup_of(site_dir / "index.html")
     links = [a["href"] for a in soup.select("[data-quick] a")]
     assert len(links) == 4
-    assert "/consult/" in links and "/services/#fees" in links
+    assert "/consult/apply/" in links and "/services/#fees" in links
 
 
 def test_home_service_cards_with_subtopics(site_dir):

@@ -4,7 +4,7 @@ heading: 상담·자문료
 eyebrow: Consult
 description: 노무법인 정암의 노동 법률 자문 월 자문료(근로자 19인 이하 100,000원부터, 부가세 별도)와 자문료에 포함되는 업무, 별도 비용 업무, 상담 절차를 안내합니다.
 primary_keyword: 노무사 자문료
-lede: 자문료를 미리 확인하실 수 있도록 근로자 수 구간별 월 자문료와 사건·컨설팅 보수 기준을 공개합니다. 상담은 카카오톡이나 전화로 받습니다.
+lede: 자문료를 미리 확인하실 수 있도록 근로자 수 구간별 월 자문료와 사건·컨설팅 보수 기준을 공개합니다. 상담은 홈페이지 상담 신청서, 카카오톡, 전화로 받습니다.
 permalink: /consult/
 ---
 {%- assign firm = site.data.firm -%}
@@ -34,15 +34,16 @@ permalink: /consult/
 ## 상담 절차
 
 <div class="steps">
-  <div class="step"><div class="n">STEP 1</div><b>문의</b><p>카카오톡 또는 전화로 상시근로자 수, 업종, 상담하실 내용을 알려주십시오.</p></div>
+  <div class="step"><div class="n">STEP 1</div><b>문의</b><p>상담 신청서, 카카오톡 또는 전화로 상시근로자 수, 업종, 상담하실 내용을 알려주십시오.</p></div>
   <div class="step"><div class="n">STEP 2</div><b>현황 확인</b><p>담당 노무사가 근로계약서·취업규칙·임금 구성 등 필요한 자료를 안내합니다.</p></div>
   <div class="step"><div class="n">STEP 3</div><b>제안·계약</b><p>자문 범위와 자문료를 확정하고 월 단위 자문을 시작합니다.</p></div>
 </div>
 
 <div class="cta">
-  <h3>카카오톡이나 전화로 문의해 주십시오</h3>
+  <h3>상담 신청서나 카카오톡·전화로 문의해 주십시오</h3>
   <p>상담 내용에 다른 사람의 개인정보나 건강 정보가 포함되는 경우에는 상담 중에 말씀해 주시기 바랍니다.</p>
   <p class="hero-cta">
+    <a class="btn primary" href="/consult/apply/employer/">사업주 상담 신청서</a>
     <a class="btn kakao" href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 상담</a>
     <a class="btn call" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
   </p>

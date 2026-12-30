@@ -1,0 +1,95 @@
+---
+title: 사업주 상담 신청서 — 노무자문·노동사건 온라인 상담 신청
+heading: 사업주 상담 신청서
+eyebrow: 상담 신청
+description: 부산·김해·양산 사업장의 정기 노무자문, 급여·4대보험 아웃소싱, 노동위원회 사건, 근로감독 대응, 직장 내 괴롭힘 외부조사 상담을 홈페이지에서 신청하실 수 있습니다.
+lede: 사업장 현황과 상담하실 내용을 적어 제출해 주시면 담당 노무사가 확인한 뒤 선택하신 방법으로 연락드립니다. 별표(*) 항목은 꼭 적어 주십시오.
+permalink: /consult/apply/employer/
+---
+{%- assign firm = site.data.firm -%}
+<form class="cform" data-consult-form method="post" action="{{ firm.form_endpoint }}" accept-charset="UTF-8" novalidate>
+  <input type="hidden" name="form_type" value="employer">
+
+  <fieldset>
+    <legend>회사·담당자 정보</legend>
+    <div class="f-grid">
+      <div class="f-row"><label for="e-company">회사명 <b class="req">*</b></label><input type="text" id="e-company" name="company" autocomplete="organization" maxlength="60" required></div>
+      <div class="f-row"><label for="e-name">담당자 성명 <b class="req">*</b></label><input type="text" id="e-name" name="name" autocomplete="name" maxlength="30" required></div>
+      <div class="f-row"><label for="e-title">직책</label><input type="text" id="e-title" name="title" maxlength="30" placeholder="예: 대표, 총무팀장"></div>
+      <div class="f-row"><label for="e-phone">연락처 <b class="req">*</b></label><input type="tel" id="e-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required></div>
+      <div class="f-row"><label for="e-email">이메일 <b class="req">*</b></label><input type="email" id="e-email" name="email" autocomplete="email" maxlength="80" required></div>
+    </div>
+    <div class="f-row">
+      <span class="f-label">회신 방법 <b class="req">*</b></span>
+      <div class="f-opts">
+        <label class="opt"><input type="radio" name="reply" value="전화" required> 전화</label>
+        <label class="opt"><input type="radio" name="reply" value="문자" required> 문자</label>
+        <label class="opt"><input type="radio" name="reply" value="이메일" required> 이메일</label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>사업장 정보</legend>
+    <div class="f-grid">
+      <div class="f-row"><label for="e-location">사업장 소재지 <b class="req">*</b></label><input type="text" id="e-location" name="location" maxlength="60" placeholder="예: 부산 강서구" required></div>
+      <div class="f-row"><label for="e-industry">업종 <b class="req">*</b></label>
+        <select id="e-industry" name="industry" required>
+          <option value="">선택해 주십시오</option>
+          <option>병원·요양시설</option><option>제조</option><option>건설</option><option>유통·서비스</option><option>IT·스타트업</option><option>기타</option>
+        </select></div>
+      <div class="f-row"><label for="e-size">근로자 수 <b class="req">*</b></label>
+        <select id="e-size" name="size" required>
+          <option value="">선택해 주십시오</option>
+          <option>19인 이하</option><option>20~29인</option><option>30~49인</option><option>50~99인</option><option>100인 이상</option>
+        </select></div>
+    </div>
+    <div class="f-row">
+      <span class="f-label">노동조합</span>
+      <div class="f-opts">
+        <label class="opt"><input type="radio" name="union" value="있음"> 있음</label>
+        <label class="opt"><input type="radio" name="union" value="없음"> 없음</label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>상담 내용</legend>
+    <div class="f-row" data-required-group="topics">
+      <span class="f-label">상담 분야 <b class="req">*</b> <small>여러 개 선택할 수 있습니다</small></span>
+      <div class="f-opts">
+        <label class="opt"><input type="checkbox" name="topics" value="정기 노무자문"> 정기 노무자문</label>
+        <label class="opt"><input type="checkbox" name="topics" value="급여·4대보험 아웃소싱"> 급여·4대보험 아웃소싱</label>
+        <label class="opt"><input type="checkbox" name="topics" value="노동위원회 사건"> 노동위원회 사건</label>
+        <label class="opt"><input type="checkbox" name="topics" value="노동청 진정·근로감독"> 노동청 진정·근로감독</label>
+        <label class="opt"><input type="checkbox" name="topics" value="직장 내 괴롭힘 외부조사"> 직장 내 괴롭힘 외부조사</label>
+        <label class="opt"><input type="checkbox" name="topics" value="취업규칙·인사제도"> 취업규칙·인사제도</label>
+        <label class="opt"><input type="checkbox" name="topics" value="근로시간·임금체계"> 근로시간·임금체계</label>
+        <label class="opt"><input type="checkbox" name="topics" value="산재·중대재해"> 산재·중대재해</label>
+        <label class="opt"><input type="checkbox" name="topics" value="정부지원금"> 정부지원금</label>
+        <label class="opt"><input type="checkbox" name="topics" value="기타"> 기타</label>
+      </div>
+    </div>
+    <div class="f-grid">
+      <div class="f-row"><label for="e-method">희망 상담 방식</label>
+        <select id="e-method" name="method">
+          <option value="">선택해 주십시오</option>
+          <option>전화</option><option>사업장 방문</option><option>사무소 내방</option><option>화상</option>
+        </select></div>
+      <div class="f-row"><label for="e-deadline">처리 기한 (출석일·제출 기한 등)</label><input type="date" id="e-deadline" name="deadline"></div>
+    </div>
+    <div class="f-row"><label for="e-message">상담 내용 <b class="req">*</b></label>
+      <textarea id="e-message" name="message" rows="9" maxlength="1500" required placeholder="상담하실 사안의 경과와 회사에서 검토하고 계신 방향을 적어 주십시오."></textarea>
+      <p class="f-help">직원의 주민등록번호, 건강·질병 정보 등 민감한 정보는 적지 마십시오. 관련 자료는 상담 중에 따로 안내해 드립니다. <span class="f-count" data-count-for="e-message">0 / 1,500자</span></p></div>
+  </fieldset>
+
+  {% include consent.html
+     required="회사명, 담당자 성명, 연락처, 이메일, 회신 방법, 사업장 소재지, 업종, 근로자 수, 상담 분야, 상담 내용"
+     optional="직책, 노동조합 유무, 희망 상담 방식, 처리 기한" %}
+
+  {% include form-tail.html %}
+</form>
+
+<p class="f-alt">근로자 개인이 상담하시는 경우에는 <a href="/consult/apply/worker/">근로자 상담 신청서</a>를 이용해 주십시오. 자문료는 <a href="/consult/">상담·자문료</a>에서 미리 확인하실 수 있습니다.</p>
+
+<script src="/assets/js/consult-form.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

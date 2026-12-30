@@ -1,0 +1,122 @@
+/**
+ * 노무법인 정암 홈페이지 상담 신청서 수신기 (Google Apps Script 웹 앱)
+ *
+ * 설치
+ *  1. 법인 구글 계정으로 새 구글 스프레드시트를 만들고 [확장 프로그램 → Apps Script]를 연다.
+ *  2. 이 파일 내용을 Code.gs에 붙여 넣고 저장한다.
+ *  3. [배포 → 새 배포 → 유형: 웹 앱]
+ *       실행 사용자: 나(법인 계정) / 액세스 권한: 모든 사용자
+ *  4. 권한 승인 후 나오는 웹 앱 URL(https://script.google.com/macros/s/…/exec)을
+ *     _data/firm.yml 의 form_endpoint 에 넣는다.
+ *
+ * 하는 일
+ *  - 스팸 방지 칸(website)이 채워졌거나 작성 시간이 3초 미만이면 버린다.
+ *  - 시트(근로자·사업주 탭)에 한 줄 기록하고, 법인 메일로 신청 내용을 보낸다.
+ *  - 신청인의 이메일이 있으면 회신 주소(Reply-To)로 지정한다. 신청인에게 자동 메일은 보내지 않는다.
+ */
+
+var TO = "ja6058178812@gmail.com";
+var MAX_LEN = 1500;
+
+var LABELS = {
+  worker: [
+    ["name", "성명"], ["phone", "휴대전화"], ["email", "이메일"], ["reply", "회신 방법"],
+    ["contact_time", "연락 가능한 시간"], ["region", "근무지 지역"], ["industry", "회사 업종"],
+    ["size", "회사 직원 수"], ["status", "재직 상태"], ["retire_date", "퇴직일"],
+    ["topics", "상담 분야"], ["notice_date", "해고·징계 통보일"], ["procedure", "진행 중인 절차"],
+    ["message", "상담 내용"]
+  ],
+  employer: [
+    ["company", "회사명"], ["name", "담당자 성명"], ["title", "직책"], ["phone", "연락처"],
+    ["email", "이메일"], ["reply", "회신 방법"], ["location", "사업장 소재지"], ["industry", "업종"],
+    ["size", "근로자 수"], ["union", "노동조합"], ["topics", "상담 분야"], ["method", "희망 상담 방식"],
+    ["deadline", "처리 기한"], ["message", "상담 내용"]
+  ]
+};
+var REQUIRED = {
+  worker: ["name", "phone", "reply", "region", "status", "topics", "message"],
+  employer: ["company", "name", "phone", "email", "reply", "location", "industry", "size", "topics", "message"]
+};
+
+function doPost(e) {
+  var p = e.parameter || {};
+  var ps = e.parameters || {};
+  var kind = p.form_type === "employer" ? "employer" : (p.form_type === "worker" ? "worker" : "");
+  if (!kind) return reply_("invalid");
+
+  // 스팸 방지
+  if (p.website) return reply_("ok");
+  var started = Number(p.started_at || 0);
+  if (started && Date.now() - started < 3000) return reply_("ok");
+
+  if (p.consent_collect !== "동의" || p.consent_transfer !== "동의") return reply_("invalid");
+
+  var v = {};
+  LABELS[kind].forEach(function (pair) {
+    var key = pair[0];
+    var val = key === "topics" ? (ps.topics || []).join(", ") : (p[key] || "");
+    v[key] = String(val).slice(0, key === "message" ? MAX_LEN : 200).trim();
+  });
+  for (var i = 0; i < REQUIRED[kind].length; i++) {
+    if (!v[REQUIRED[kind][i]]) return reply_("invalid");
+  }
+
+  var now = new Date();
+  var stamp = Utilities.formatDate(now, "Asia/Seoul", "yyyy-MM-dd HH:mm");
+  var title = kind === "worker" ? "근로자" : "사업주";
+
+  // 1) 시트 기록 — 메일이 실패해도 접수 기록은 남긴다
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName(title) || ss.insertSheet(title);
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(["접수 일시"].concat(LABELS[kind].map(function (x) { return x[1]; }))
+        .concat(["수집·이용 동의", "국외 이전 동의", "신청 페이지"]));
+      sh.setFrozenRows(1);
+    }
+    sh.appendRow([stamp].concat(LABELS[kind].map(function (x) { return safeCell_(v[x[0]]); }))
+      .concat(["동의", "동의", p.page || ""]));
+  } finally {
+    lock.releaseLock();
+  }
+
+  // 2) 법인 메일 발송
+  var who = kind === "worker" ? v.name : v.company + " " + v.name;
+  var subject = "[홈페이지 상담 신청·" + title + "] " + who + " — " + v.topics;
+  var rows = LABELS[kind].map(function (x) {
+    var val = esc_(v[x[0]] || "-").replace(/\n/g, "<br>");
+    return "<tr><th style=\"text-align:left;vertical-align:top;background:#f2f4f7;padding:8px 12px;border:1px solid #dde3e2;white-space:nowrap\">" +
+      x[1] + "</th><td style=\"padding:8px 12px;border:1px solid #dde3e2\">" + val + "</td></tr>";
+  }).join("");
+  var html = "<div style=\"font-family:'Malgun Gothic',sans-serif;font-size:14px;line-height:1.7\">" +
+    "<p><b>홈페이지 " + title + " 상담 신청서</b>가 접수되었습니다. (" + stamp + ")</p>" +
+    "<table style=\"border-collapse:collapse;max-width:720px\">" + rows + "</table>" +
+    "<p style=\"color:#7c878c;font-size:12px\">개인정보 수집·이용 및 국외 이전 동의 완료. 보유 기간: 상담 종료 후 1년.</p></div>";
+  var plain = LABELS[kind].map(function (x) { return x[1] + ": " + (v[x[0]] || "-"); }).join("\n");
+  var opt = { htmlBody: html, name: "노무법인 정암 홈페이지" };
+  if (v.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) opt.replyTo = v.email;
+  MailApp.sendEmail(TO, subject, plain, opt);
+
+  return reply_("ok");
+}
+
+function doGet() {
+  return ContentService.createTextOutput("노무법인 정암 상담 신청서 수신기");
+}
+
+function reply_(status) {
+  return ContentService.createTextOutput(JSON.stringify({ status: status }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function esc_(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// 시트에서 수식으로 실행되지 않도록 = + - @ 로 시작하는 값 앞에 ' 를 붙인다
+function safeCell_(s) {
+  s = String(s || "");
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}

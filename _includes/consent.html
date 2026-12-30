@@ -1,0 +1,44 @@
+{%- comment -%}
+  상담 신청서 하단 동의 묶음.
+  include.required / include.optional : 수집 항목(쉼표로 구분한 문구)
+  개인정보 보호법 제15조 제2항(수집·이용 고지 4개 항목), 제28조의8 제1항 제1호·제2항(국외 이전 동의와 고지 항목)
+{%- endcomment -%}
+{%- assign firm = site.data.firm -%}
+<fieldset class="f-consent">
+  <legend>개인정보 동의</legend>
+
+  <div class="consent-box" data-consent="collect">
+    <h3>[필수] 개인정보 수집·이용 동의</h3>
+    <dl>
+      <dt>1. 수집·이용 목적</dt>
+      <dd>상담 신청 접수, 상담 회신 연락, 사건 수임 검토</dd>
+      <dt>2. 수집 항목</dt>
+      <dd>(필수) {{ include.required }}<br>(선택) {{ include.optional }}</dd>
+      <dt>3. 보유·이용 기간</dt>
+      <dd>상담 종료 후 1년. 수임 계약을 체결하면 계약 종료 후 관계 법령에서 정한 기간</dd>
+      <dt>4. 동의를 거부할 권리</dt>
+      <dd>동의를 거부할 수 있으며, 거부하시면 이 양식으로는 상담 신청을 하실 수 없습니다. 전화({{ firm.tel }})나 카카오톡으로는 상담하실 수 있습니다.</dd>
+    </dl>
+  </div>
+  <label class="chk req"><input type="checkbox" name="consent_collect" value="동의" required> 위 내용을 읽고 개인정보 수집·이용에 동의합니다.</label>
+
+  <div class="consent-box" data-consent="transfer">
+    <h3>[필수] 개인정보 국외 이전 동의</h3>
+    <p>법인은 신청 내용을 받아 보관하기 위하여 구글의 이메일(Gmail)·스프레드시트 서비스를 사용하며, 이 서비스의 서버가 국외에 있어 아래와 같이 개인정보가 국외로 이전됩니다.</p>
+    <dl>
+      <dt>이전되는 항목</dt>
+      <dd>이 양식에 입력하신 항목 전부</dd>
+      <dt>이전되는 국가</dt>
+      <dd>미국 등 Google LLC가 데이터센터를 운영하는 국가</dd>
+      <dt>이전 일시와 이전 방법</dt>
+      <dd>제출 버튼을 누르는 때에 정보통신망을 통하여 전송</dd>
+      <dt>이전받는 자</dt>
+      <dd>Google LLC (개인정보 관련 문의: googlekrsupport@google.com)</dd>
+      <dt>이전받는 자의 이용 목적과 보유 기간</dt>
+      <dd>신청 내용 수신·보관 서비스 제공. 법인의 보유 기간(상담 종료 후 1년)이 끝나 법인이 삭제할 때까지</dd>
+      <dt>거부 방법과 거부의 효과</dt>
+      <dd>동의하지 않으시려면 이 칸을 선택하지 않으시면 됩니다. 이 경우 이 양식으로는 신청하실 수 없으며, 전화({{ firm.tel }})나 카카오톡으로 상담하실 수 있습니다.</dd>
+    </dl>
+  </div>
+  <label class="chk req"><input type="checkbox" name="consent_transfer" value="동의" required> 위 내용을 읽고 개인정보 국외 이전에 동의합니다.</label>
+</fieldset>

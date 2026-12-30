@@ -1,0 +1,13 @@
+{%- comment -%} 스팸 방지 칸, 제출 버튼, 전송 결과 안내 {%- endcomment -%}
+{%- assign firm = site.data.firm -%}
+<div class="hp" aria-hidden="true">
+  <label for="f-website">이 칸은 비워 두십시오</label>
+  <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+</div>
+<input type="hidden" name="started_at" value="">
+<input type="hidden" name="page" value="{{ page.url }}">
+<div class="f-submit">
+  <button class="btn primary" type="submit">상담 신청서 제출하기</button>
+  <p class="f-note">제출하신 내용은 법인 대표 메일({{ firm.email }})로 전달됩니다. 영업일 기준 1~2일 안에 선택하신 방법으로 연락드립니다. 급한 사안은 전화({{ firm.tel }})로 연락해 주십시오.</p>
+</div>
+<div class="f-status" data-form-status role="status" aria-live="polite" hidden></div>
