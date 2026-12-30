@@ -37,6 +37,10 @@ def changed_urls(paths, base=BASE):
         elif p.split("/")[0] in COLLECTIONS and p.endswith(".md"):
             coll, name = p.split("/", 1)
             path = f"/{COLLECTIONS[coll]}/{Path(name).stem}/"
+        elif (m := re.fullmatch(r"region/([a-z-]+)\.md", p)):
+            path = f"/region/{m.group(1)}/"
+        elif "/" not in p and p.endswith(".html") and not p.startswith(("google", "naver", "404")):
+            path = f"/{p}"
         elif p.startswith("_data/"):
             path = "/"
         if path and base + path not in out:

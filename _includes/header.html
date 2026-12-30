@@ -5,16 +5,30 @@
   <div class="wrap">
     <a class="brand" href="/">{{ firm.name }}<span>{{ firm.name_en }}</span></a>
     <nav class="main" aria-label="주 메뉴">
-      <a href="/about/"{% if here contains '/about/' %} aria-current="page"{% endif %}>법인소개</a>
-      <a href="/services/"{% if here contains '/services/' %} aria-current="page"{% endif %}>업무분야</a>
-      <a href="/industries/"{% if here contains '/industries/' %} aria-current="page"{% endif %}>업종별 자문</a>
-      <a href="/people/"{% if here contains '/people/' %} aria-current="page"{% endif %}>구성원</a>
-      <a href="/insights/"{% if here contains '/insights/' %} aria-current="page"{% endif %}>인사이트</a>
-      <a href="/consult/"{% if here contains '/consult/' %} aria-current="page"{% endif %}>상담·자문료</a>
+      {%- for g in site.data.nav %}
+      <div class="nav-group">
+        <a class="top" href="{{ g.url }}"{% if here contains g.match %} aria-current="page"{% endif %}>{{ g.label }}</a>
+        <div class="sub">
+          {%- for i in g.items %}
+          <a href="{{ i.url }}"{% if i.external %} target="_blank" rel="noopener"{% endif %}>{{ i.label }}</a>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- endfor %}
     </nav>
     <div class="actions">
       <a class="btn kakao" href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡 상담</a>
       <a class="btn call" href="{{ firm.tel_href }}">{{ firm.tel }}</a>
     </div>
+    <details class="mmenu">
+      <summary aria-label="전체 메뉴 열기">메뉴</summary>
+      <div class="mmenu-body">
+        {%- for g in site.data.nav %}
+        <div class="mgroup"><b>{{ g.label }}</b>
+          {%- for i in g.items %}<a href="{{ i.url }}"{% if i.external %} target="_blank" rel="noopener"{% endif %}>{{ i.label }}</a>{% endfor %}
+        </div>
+        {%- endfor %}
+      </div>
+    </details>
   </div>
 </div>

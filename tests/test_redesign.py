@@ -7,8 +7,8 @@ from conftest import page_text, soup_of
 HERO_PHOTO = "photo-1704544993415-9c6b80c359ed"
 REGIONS = {
     "busan": ("부산 노무사", ["부산지방고용노동청", "부산동부지청", "부산북부지청", "부산지방노동위원회"]),
-    "gimhae": ("김해 노무사", ["양산지청", "경상남도지방노동위원회", "김해시"]),
-    "yangsan": ("양산 노무사", ["양산지청", "경상남도지방노동위원회", "양산시"]),
+    "gimhae": ("김해 노무사", ["양산지청", "경남지방노동위원회", "김해시"]),
+    "yangsan": ("양산 노무사", ["양산지청", "경남지방노동위원회", "양산시"]),
 }
 SERVICES = ["advisory", "harassment-investigation", "labor-commission", "work-rules",
             "working-hours-wages", "payroll-outsourcing", "industrial-accident"]

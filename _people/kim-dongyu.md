@@ -4,6 +4,8 @@ title: 김동유 부대표 공인노무사 — 직장 내 괴롭힘 외부조사
 description: 노무법인 정암 김동유 부대표 공인노무사. 2017년 자격 취득. 병원·요양시설과 스타트업·중소기업의 근로시간·임금체계, 취업규칙, 직장 내 괴롭힘 외부조사(50여 건).
 name: 김동유
 role: 부대표 공인노무사
+photo: /assets/img/people/kim-dongyu.jpg
+photo_alt: 김동유 부대표 공인노무사
 order: 2
 qualified_year: '2017'
 blog: https://blog.naver.com/kimmusa92

@@ -1,0 +1,49 @@
+# 상단 펼침 메뉴와 하단 안내의 단일 원본
+- label: 법인소개
+  url: /about/
+  match: /about/
+  items:
+    - { label: 인사말·연혁, url: /about/ }
+    - { label: 구성원, url: /people/ }
+    - { label: 오시는 길, url: /about/#오시는-길 }
+- label: 주요업무
+  url: /services/
+  match: /services/
+  items:
+    - { label: 기업 노무자문, url: /services/advisory/ }
+    - { label: 직장 내 괴롭힘 외부조사, url: /services/harassment-investigation/ }
+    - { label: 노동위원회 사건 대리, url: /services/labor-commission/ }
+    - { label: 취업규칙·인사제도, url: /services/work-rules/ }
+    - { label: 근로시간·임금체계, url: /services/working-hours-wages/ }
+    - { label: 급여·사회보험 아웃소싱, url: /services/payroll-outsourcing/ }
+    - { label: 산재·중대재해 대응, url: /services/industrial-accident/ }
+    - { label: 보수 기준, url: /services/#fees }
+- label: 업종별 자문
+  url: /industries/
+  match: /industries/
+  items:
+    - { label: 병원·요양시설, url: /industries/hospital/ }
+    - { label: 제조업, url: /industries/manufacturing/ }
+    - { label: 스타트업·중소기업, url: /industries/startup-sme/ }
+- label: 지역별 안내
+  url: /region/busan/
+  match: /region/
+  items:
+    - { label: 부산 노무사, url: /region/busan/ }
+    - { label: 김해 노무사, url: /region/gimhae/ }
+    - { label: 양산 노무사, url: /region/yangsan/ }
+    - { label: 부산 동래 노무사, url: /dongnae-labor-attorney.html }
+    - { label: 노무사 선택 가이드, url: /busan-labor-attorney-guide.html }
+- label: 정보센터
+  url: /insights/
+  match: /insights/
+  items:
+    - { label: 노무 인사이트, url: /insights/ }
+    - { label: 자주 묻는 질문, url: /faq/ }
+- label: 상담신청
+  url: /consult/
+  match: /consult/
+  items:
+    - { label: 상담·자문료, url: /consult/ }
+    - { label: 근로자 개인 상담, url: /consult/individual/ }
+    - { label: 카카오톡 상담, url: "https://pf.kakao.com/_EDKxoG", external: true }

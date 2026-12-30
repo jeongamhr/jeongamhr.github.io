@@ -12,7 +12,7 @@ redirect_from:
 {%- assign ppl = site.people | sort: "order" %}
 {%- for p in ppl %}
   <div class="person">
-    <span class="badge{% if forloop.index > 1 %} alt{% endif %}">{{ p.role }}</span>
+    {%- if p.photo %}<img class="thumb" src="{{ p.photo }}" alt="{{ p.photo_alt }}" width="120" height="160" loading="lazy">{% else %}<span class="badge{% if forloop.index > 1 %} alt{% endif %}">{{ p.role }}</span>{% endif %}
     <div>
       <h3><a href="{{ p.url }}">{{ p.name }}</a> <small>{{ p.role }}</small></h3>
       <p>{{ p.intro }}</p>

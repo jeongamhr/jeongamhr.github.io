@@ -3,10 +3,13 @@ layout: default
 ---
 {%- assign firm = site.data.firm -%}
 <div class="wrap">
-  <header class="phead">
-    <div class="eyebrow">{{ firm.name }} · {{ page.role }}</div>
-    <h1>{{ page.name }} <small class="role">{{ page.role }}</small></h1>
-    {% if page.intro %}<p class="lede">{{ page.intro }}</p>{% endif %}
+  <header class="phead person-head">
+    {%- if page.photo %}<img class="portrait" src="{{ page.photo }}" alt="{{ page.photo_alt }}" width="300" height="400">{% endif %}
+    <div>
+      <div class="eyebrow">{{ firm.name }} · {{ page.role }}</div>
+      <h1>{{ page.name }} <small class="role">{{ page.role }}</small></h1>
+      {% if page.intro %}<p class="lede">{{ page.intro }}</p>{% endif %}
+    </div>
   </header>
 </div>
 
