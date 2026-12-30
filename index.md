@@ -87,6 +87,21 @@ primary_keyword: 부산 노무법인
   </div>
 </section>
 
+<section class="quick-sec" id="quick-apply">
+  <div class="wrap quick-grid">
+    <div class="quick-intro">
+      <h2>간편 상담 신청</h2>
+      <p>첫 상담에 필요한 내용만 적어 주시면 담당 노무사가 연락드립니다.</p>
+      <dl class="quick-hours">
+        <div><dt>상담 가능 시간</dt><dd>{{ firm.hours }}</dd></div>
+        <div><dt>신청서 확인</dt><dd>매일 실시간 확인</dd></div>
+      </dl>
+      <p class="quick-more">사안을 자세히 적고 싶으시면 <a href="/consult/apply/employer/">사업주 상담 신청서</a> · <a href="/consult/apply/worker/">근로자 상담 신청서</a>를 이용해 주십시오.</p>
+    </div>
+    {% include quick-form.html %}
+  </div>
+</section>
+
 <section class="aud-sec" data-audience>
   <div class="wrap">
     <div class="sec-head">
@@ -127,34 +142,9 @@ primary_keyword: 부산 노무법인
         {%- endfor %}
       </ul>
     </div>
-    <div class="info-col">
-      <div class="info-head"><h2>지역·업종별 안내</h2><a href="/region/busan/">지역 안내<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-      <ul class="board">
-        <li><a href="/region/busan/">부산 노무사 — 16개 구·군 관할 안내</a><span>부산</span></li>
-        <li><a href="/region/gimhae/">김해 노무사 — 양산지청·경남지방노동위원회</a><span>김해</span></li>
-        <li><a href="/region/yangsan/">양산 노무사 — 양산지청·경남지방노동위원회</a><span>양산</span></li>
-        <li><a href="/industries/hospital/">병원·요양시설 노무자문</a><span>업종</span></li>
-        <li><a href="/industries/manufacturing/">제조업 노무자문</a><span>업종</span></li>
-        <li><a href="/industries/construction/">건설업 노무자문</a><span>업종</span></li>
-      </ul>
-    </div>
   </div>
 </section>
 
-<section class="quick-sec" id="quick-apply">
-  <div class="wrap quick-grid">
-    <div class="quick-intro">
-      <h2>간편 상담 신청</h2>
-      <p>첫 상담에 필요한 내용만 적어 주시면 담당 노무사가 연락드립니다.</p>
-      <dl class="quick-hours">
-        <div><dt>상담 가능 시간</dt><dd>{{ firm.hours }}</dd></div>
-        <div><dt>신청서 확인</dt><dd>매일 실시간 확인</dd></div>
-      </dl>
-      <p class="quick-more">사안을 자세히 적고 싶으시면 <a href="/consult/apply/employer/">사업주 상담 신청서</a> · <a href="/consult/apply/worker/">근로자 상담 신청서</a>를 이용해 주십시오.</p>
-    </div>
-    {% include quick-form.html %}
-  </div>
-</section>
 <script src="/assets/js/consult-form.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
 
 <section class="contact-sec">
