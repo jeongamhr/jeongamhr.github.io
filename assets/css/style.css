@@ -582,11 +582,12 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 
 /* 홈 첫 화면: 왼쪽 소개, 오른쪽 기업·근로자 두 갈래(사진 위 반투명 판) */
 .hero-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;align-items:center;padding:40px 24px 48px}
-.doors{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.28)}
-.door{padding:22px 4px 22px;border-bottom:1px solid rgba(255,255,255,.28);color:#fff}
-.door-label{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--sand)}
+.doors{display:grid;gap:0;padding:6px 26px;background:rgba(12,19,29,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:6px;border-top:3px solid var(--sand)}
+.door{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.22);color:#fff}
+.door:last-child{border-bottom:0}
+.door-label{font-size:16.5px;font-weight:800;letter-spacing:.02em;color:#e8d3a6}
 .door h2{font-size:24px;font-weight:800;margin-top:6px;color:#fff}
-.door-text{margin-top:6px;font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.78)}
+.door-text{margin-top:6px;font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.88)}
 .door-links{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
 .door-links a{font-size:15px;font-weight:600;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:1px}
 .door-links a:hover{border-bottom-color:#fff}
@@ -607,6 +608,7 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 @media (max-width:900px){
   .hero-split{grid-template-columns:minmax(0,1fr);gap:14px;padding:24px 20px 24px}
   .door{padding:16px 0}
+  .doors{padding:4px 18px}
   .door-text{display:none}
   .door h2{font-size:21px}
   .finder{gap:10px}

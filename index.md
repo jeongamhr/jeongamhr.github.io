@@ -27,7 +27,7 @@ last_modified_at: '2026-12-30'
         <div class="door-cta"><a class="btn primary" href="/consult/apply/employer/">기업 상담 신청</a><a class="door-link" href="/consult/">자문료 보기</a></div>
       </div>
       <div class="door emp">
-        <p class="door-label">근로자 · 직장인</p>
+        <p class="door-label">근로자</p>
         <h2>근로자 개인 사건</h2>
         <p class="door-text">임금·퇴직금 체불 진정, 부당해고 구제신청, 산재 신청과 불승인 심사청구를 대리하고 직장 내 괴롭힘 대응을 상담합니다.</p>
         <ul class="door-links">
