@@ -3,7 +3,7 @@ import json
 LEGACY = [("services.html", "/services/"), ("people.html", "/people/"),
           ("kim-dongyu.html", "/people/kim-dongyu/"), ("faq.html", "/faq/")]
 BOTS = ["GPTBot", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "Yeti", "Google-Extended", "Googlebot", "Bingbot"]
-VERIFY = ["googleaf093d06029104ae.html", "BingSiteAuth.xml", "navere8ad49f73548eb2e414290c22c3a2adf.html"]
+VERIFY = ["googleaf093d06029104ae.html", "BingSiteAuth.xml", "navere8ad49f73548eb2e414290c22c3a2adf.html", "naver2b95ae6f4a08ee7799d58e67cc3eedf2.html"]
 
 
 def test_legacy_urls_redirect(site_dir):

@@ -11,6 +11,7 @@ VERIFICATION_FILES = {
     "googleaf093d06029104ae.html",
     "google8a6c7c763bc01317.html",
     "navere8ad49f73548eb2e414290c22c3a2adf.html",
+    "naver2b95ae6f4a08ee7799d58e67cc3eedf2.html",
 }
 
 
