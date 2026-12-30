@@ -33,7 +33,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-of
 .topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
 .topbar .wrap{display:flex;align-items:center;height:84px;position:relative}
 .brand{display:flex;align-items:center}
-.brand img{display:block;height:50px;width:auto}
+.brand img{display:block;height:58px;width:auto}
 nav.main{display:flex;margin-left:auto;height:100%}
 .nav-group{position:relative;height:100%;display:flex;align-items:center}
 nav.main a.top{display:flex;align-items:center;height:100%;padding:0 22px;font-size:17px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}
@@ -381,12 +381,9 @@ footer.site .meta{margin-top:10px;font-size:13px;color:#8e9cb0;display:flex;gap:
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* 로고 엠블럼 워터마크 */
-.statband::after{content:"";position:absolute;right:-40px;top:50%;width:360px;height:406px;transform:translateY(-50%);background:url('/assets/img/brand/emblem-white.svg') center/contain no-repeat;opacity:.07;pointer-events:none}
+.statband::after{content:"";position:absolute;right:-40px;top:50%;width:360px;height:406px;transform:translateY(-50%);background:url('/assets/img/brand/emblem-white.svg') center/contain no-repeat;opacity:.045;pointer-events:none}
 .statband .wrap{position:relative;z-index:1}
 .phead:not(.person-head){overflow:hidden}
 .phead:not(.person-head)::after{content:"";position:absolute;right:max(24px,calc(50vw - 600px));bottom:-28px;width:190px;height:214px;background:url('/assets/img/brand/emblem-white.svg') center/contain no-repeat;opacity:.09;pointer-events:none}
 .phead > *{position:relative;z-index:1}
-.contact-sec{position:relative;overflow:hidden}
-.contact-sec::after{content:"";position:absolute;left:-60px;bottom:-70px;width:300px;height:338px;background:url('/assets/img/brand/emblem.svg') center/contain no-repeat;opacity:.05;pointer-events:none}
-.contact-sec .wrap{position:relative;z-index:1}
 @media (max-width:760px){.statband::after{width:220px;height:248px;right:-50px}.phead:not(.person-head)::after{width:120px;height:135px;right:12px}}
