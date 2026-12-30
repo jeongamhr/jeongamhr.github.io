@@ -27,11 +27,15 @@ def test_home_hero_photo_and_credit(site_dir):
     assert "Unsplash" in page_text(site_dir / "index.html")
 
 
-def test_home_quick_links(site_dir):
+def test_home_doors_and_finder(site_dir):
+    # 첫 화면: 기업·근로자 두 갈래와 상담 찾기
     soup = soup_of(site_dir / "index.html")
-    links = [a["href"] for a in soup.select("[data-quick] a")]
-    assert len(links) == 4
-    assert "/consult/apply/" in links and "/services/#fees" in links
+    doors = soup.select("[data-hero] [data-audience] .door")
+    assert len(doors) == 2
+    hrefs = [a["href"] for a in soup.select("[data-hero] [data-audience] a")]
+    assert "/consult/apply/employer/" in hrefs and "/consult/apply/worker/" in hrefs and "/consult/" in hrefs
+    f = soup.select_one("[data-finder]")
+    assert f and len(f.select("[data-who]")) == 2 and len(f.select("[data-t]")) >= 10
 
 
 def test_home_service_cards_with_subtopics(site_dir):

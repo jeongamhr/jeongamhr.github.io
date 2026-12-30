@@ -42,13 +42,14 @@
     var type = form.querySelector('input[name="form_type"]').value;
     if (type === "employer") { pick(form, "topics", q.get("e")); pick(form, "industry", q.get("ind")); }
     if (type === "worker") { pick(form, "topics", q.get("w")); }
-    if (type === "quick") { pick(form, "topic", q.get("t")); }
+    if (type === "quick") { pick(form, "topic", q.get("t")); pick(form, "kind", q.get("k")); }
 
     // 간편 신청서: 근로자를 고르면 회사명 칸을 숨긴다
     var companyRow = form.querySelector("[data-company-row]");
     if (companyRow) {
       Array.prototype.forEach.call(form.querySelectorAll('input[name="kind"]'), function (r) {
         r.addEventListener("change", function () { companyRow.hidden = (r.checked && r.value === "근로자"); });
+        if (r.checked && r.value === "근로자") companyRow.hidden = true;
       });
     }
 

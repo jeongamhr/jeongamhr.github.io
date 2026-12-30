@@ -3,7 +3,7 @@
   자세한 내용은 상담 과정에서 확인하거나 상세 신청서(근로자용·사업주용)로 받는다.
 {%- endcomment -%}
 {%- assign firm = site.data.firm -%}
-<form class="cform qform" data-consult-form method="post" action="{{ firm.form_endpoint }}" accept-charset="UTF-8" novalidate>
+<form class="cform qform" id="quick-form" data-consult-form method="post" action="{{ firm.form_endpoint }}" accept-charset="UTF-8" novalidate>
   <input type="hidden" name="form_type" value="quick">
   <div class="f-row">
     <span class="f-label">신청하시는 분 <b class="req">*</b></span>

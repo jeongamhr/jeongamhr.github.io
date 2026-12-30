@@ -579,3 +579,45 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 /* 업종별 자문 카드: 한 줄에 3개씩 */
 .ind-cards > .svc-card{grid-column:span 4}
 @media (max-width:900px){.ind-cards > .svc-card{grid-column:auto}}
+
+/* 홈 첫 화면: 왼쪽 소개, 오른쪽 기업·근로자 두 갈래 */
+.hero-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding:96px 24px 96px}
+.doors{display:grid;gap:16px}
+.door{background:rgba(255,255,255,.97);color:var(--ink);border-radius:14px;padding:24px 26px 22px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.door.corp{border-top:5px solid var(--accent)}
+.door.emp{border-top:5px solid var(--sand)}
+.door .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.door.emp .tag{background:#f4eee2;color:#7a6338}
+.door h2{font-size:23px;font-weight:800;margin-top:10px;color:var(--ink)}
+.door p{margin-top:6px;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips a{font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--ink);text-decoration:none;background:#fff}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+.door-cta{display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.door .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.door.emp .btn.primary{background:#7a6338;border-color:#7a6338}
+.door-link{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;color:var(--accent);text-decoration:none}
+.door-link .ico{width:16px;height:16px}
+/* 내게 맞는 상담 찾기 */
+.finder-sec{background:var(--bg-2);padding:56px 0}
+.finder{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 34px}
+.finder-head h2{font-size:24px;font-weight:800}
+.finder-head p{margin-top:6px;color:var(--ink-2)}
+.finder-step{margin-top:20px;display:grid;grid-template-columns:auto auto 1fr;gap:10px 12px;align-items:start}
+.step-no{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:14px}
+.step-q{font-weight:700;padding-top:3px;min-width:120px}
+.finder-opts{display:flex;flex-wrap:wrap;gap:8px}
+.finder-step [data-for]{grid-column:3}
+.finder-opts button{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border:1px solid #c9d1d6;border-radius:24px;background:#fff;color:var(--ink);cursor:pointer}
+.finder-opts button:hover{border-color:var(--accent)}
+.finder-opts button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.finder-result{margin-top:22px;padding:18px 20px;border-radius:10px;background:var(--accent-soft)}
+.finder-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.finder .btn.line{color:var(--accent);border-color:var(--accent)}
+@media (max-width:900px){
+  .hero-split{grid-template-columns:minmax(0,1fr);gap:28px;padding:64px 20px 40px}
+  .door{padding:20px 18px}
+  .finder{padding:22px 18px}
+  .finder-step{grid-template-columns:auto 1fr}
+  .finder-step .finder-opts,.finder-step [data-for]{grid-column:1 / -1}
+}
