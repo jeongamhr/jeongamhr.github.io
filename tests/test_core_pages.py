@@ -1,7 +1,7 @@
 from conftest import page_text, soup_of
 
-# 보수 금액은 홈페이지에 표시하지 않는다(2026-12-31). 대면 미팅 후 결정한다는 안내만 둔다
-FEE_AMOUNTS = ["100,000원", "150,000원", "200,000원", "250,000원", "110,000원", "19인 이하 월", "19인 이하 10만", "10~15인",
+# 자문료·사건 보수 금액은 표시하지 않는다(2026-12-31). 단순 상담 비용(30분 기준)만 예외로 표시한다
+FEE_AMOUNTS = ["월 100,000원", "150,000원", "200,000원", "250,000원", "110,000원", "19인 이하 월", "19인 이하 10만", "10~15인",
                "1인당 월", "착수금", "성공보수", "30~50% 감액", "300만 원부터", "부가세 별도"]
 
 
@@ -9,6 +9,13 @@ def test_fee_guidance_without_amounts(site_dir):
     t = page_text(site_dir / "consult/index.html")
     for s in ["대면 미팅", "사업장 상황", "업무 난이도", "최종 결정", "급여", "사건 대리", "외부조사", "컨설팅"]:
         assert s in t, s
+
+
+def test_simple_consult_fee(site_dir):
+    soup = soup_of(site_dir / "consult/index.html")
+    t = soup.select_one("[data-simple-consult]").get_text(" ", strip=True)
+    for x in ["단순 상담 안내", "근로자", "50,000", "사업주", "100,000", "30분 기준", "부가세 포함"]:
+        assert x in t, x
 
 
 def test_home_stats(site_dir):
