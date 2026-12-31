@@ -58,7 +58,8 @@ last_modified_at: '2026-12-31'
 - 교대제 운영과 연장근로 등 [근로시간 관리](/services/working-hours-wages/) 컨설팅 의뢰
 - 외국인 근로자 근로계약과 숙소비·식비 공제 관련 자문
 - 물류 업종 단시간·일용 근로자의 주휴수당·연차휴가, 근로내용 확인신고 관련 자문
-- [산업재해 발생에 따른 산재 신청 및 중대재해](/services/industrial-accident/) 대응
+- [산업재해 발생에 따른 산재 신청](/services/industrial-accident/) 또는 사업주의 산재 발생 시 대응 자문
+- 중대재해처벌법상 안전보건관리체계 구축 의뢰
 
 업종별 쟁점은 [제조업](/industries/manufacturing/)·[건설업](/industries/construction/) 업종 자문에 정리했습니다.
 
