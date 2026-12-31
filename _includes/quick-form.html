@@ -33,7 +33,7 @@
   </div>
   <div class="f-row"><label for="q-message">상담 내용 <b class="req">*</b></label>
     <textarea id="q-message" name="message" rows="5" maxlength="1000" required placeholder="상황을 간단히 적어 주십시오. 자세한 내용은 통화로 여쭙겠습니다."></textarea>
-    <p class="f-help">주민등록번호, 질병명 등 민감한 정보는 적지 마십시오. <span class="f-count" data-count-for="q-message" data-max="1000">0 / 1,000자</span></p></div>
+    <p class="f-help"><span style="color:#c81e1e;font-weight:700">주민등록번호, 질병명 등 민감한 정보는 기재 X</span> <span class="f-count" data-count-for="q-message" data-max="1000">0 / 1,000자</span></p></div>
 
   {% include consent.html compact=true
      required="신청하시는 분 구분, 성명, 연락처, 사업장 지역, 상담 분야, 상담 내용"

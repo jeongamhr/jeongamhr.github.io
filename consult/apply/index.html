@@ -3,17 +3,17 @@ title: 온라인 상담 신청 — 근로자용·사업주용 상담 신청서
 heading: 온라인 상담 신청
 eyebrow: 상담 신청
 description: 노무법인 정암 홈페이지에서 근로자 상담 신청서 또는 사업주 상담 신청서를 작성해 상담을 신청하실 수 있습니다. 카카오톡·전화 상담도 함께 운영합니다.
-lede: 간편 신청서로 바로 신청하시거나, 사안을 자세히 적으실 수 있는 상세 신청서를 선택해 주십시오.
+lede: 간편 신청서 또는 상세 신청서를 선택하여 작성
 permalink: /consult/apply/
-last_modified_at: '2026-12-30'
+last_modified_at: '2026-12-31'
 ---
 {%- assign firm = site.data.firm -%}
 <h2>간편 상담 신청</h2>
-<p>첫 상담에 필요한 내용만 받습니다. 상담 가능 시간은 {{ firm.hours }}이며, 신청서는 매일 실시간으로 확인합니다.</p>
+<p>신청서는 매일 실시간으로 확인합니다.</p>
 {% include quick-form.html %}
 
 <h2>상세 신청서</h2>
-<p>사안의 경과를 자세히 적어 주시면 첫 상담이 더 빨라집니다.</p>
+<p>사안의 경과를 자세히 적어 주시면 상담 간 도움이 될 수 있습니다.</p>
 <div class="aud apply-choose">
   <a class="aud-card corp" href="/consult/apply/employer/">
     <span class="tag">기업 고객</span>
@@ -29,6 +29,6 @@ last_modified_at: '2026-12-30'
   </a>
 </div>
 
-<p class="f-alt">신청서 대신 <a href="{{ firm.kakao_url }}" target="_blank" rel="noopener">카카오톡</a>이나 전화({{ firm.tel }})로도 상담하실 수 있습니다. 홈페이지 신청서에서 처리하는 개인정보는 <a href="/privacy/">개인정보 처리방침</a>에서 확인하실 수 있습니다.</p>
+<p class="f-alt">홈페이지 신청서에서 처리하는 개인정보는 <a href="/privacy/">개인정보 처리방침</a>에서 확인하실 수 있습니다.</p>
 
 <script src="/assets/js/consult-form.js?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
