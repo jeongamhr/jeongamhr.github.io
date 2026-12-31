@@ -4,7 +4,6 @@ heading: 부산 노무사
 eyebrow: 지역별 안내 · 부산광역시
 description: 부산 사업장의 노동청 진정·근로감독은 사업장 소재지에 따라 부산지방고용노동청·부산동부지청·부산북부지청이, 부당해고 구제신청은 부산지방노동위원회가 담당합니다. 노무법인 정암은 부산 동래구에 있습니다.
 primary_keyword: 부산 노무사
-lede: 노무법인 정암은 부산 동래구 명륜로 69(수안역 4번 출구)에 있으며, 부산 16개 구·군 사업장의 자문과 사건을 방문 상담으로 수행합니다.
 permalink: /region/busan/
 redirect_from:
 - /dongnae-labor-attorney.html
@@ -26,33 +25,48 @@ last_modified_at: '2026-12-31'
 
 ## 부산 16개 구·군의 관할 기관
 
-<div class="jur" data-jurisdiction>
-  <div class="jur-card">
-    <p class="jur-label">노동청 (진정·근로감독)</p>
-    <p class="jur-office">부산지방고용노동청</p>
-    <ul class="jur-areas"><li>중구</li><li>동구</li><li>서구</li><li>영도구</li><li>남구</li><li>부산진구</li><li>연제구</li><li>사하구</li></ul>
+<div class="jur-ui" data-jurisdiction>
+  <div class="jur-find">
+    <label for="jur-sel"><svg aria-hidden="true"><use href="#i-pin"/></svg>사업장 소재지로 찾기</label>
+    <select id="jur-sel"><option value="">구·군 선택</option><option value="부산북부지청">강서구</option><option value="부산동부지청">금정구</option><option value="부산동부지청">기장군</option><option value="부산지방고용노동청">남구</option><option value="부산지방고용노동청">동구</option><option value="부산동부지청">동래구</option><option value="부산지방고용노동청">부산진구</option><option value="부산북부지청">북구</option><option value="부산북부지청">사상구</option><option value="부산지방고용노동청">사하구</option><option value="부산지방고용노동청">서구</option><option value="부산동부지청">수영구</option><option value="부산지방고용노동청">연제구</option><option value="부산지방고용노동청">영도구</option><option value="부산지방고용노동청">중구</option><option value="부산동부지청">해운대구</option></select>
+    <p class="jur-result" aria-live="polite">구·군을 선택하시면 담당 노동청을 표시합니다.</p>
   </div>
-  <div class="jur-card">
-    <p class="jur-label">노동청 (진정·근로감독)</p>
-    <p class="jur-office">부산동부지청</p>
-    <ul class="jur-areas"><li>동래구</li><li>금정구</li><li>수영구</li><li>해운대구</li><li>기장군</li></ul>
+  <div class="jur-grid">
+    <div class="jur-box" data-office="부산지방고용노동청">
+      <div class="jur-head"><span class="jur-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><p class="jur-kind">노동청 (진정·근로감독)</p><p class="jur-name">부산지방고용노동청</p></div><span class="jur-cnt">8개 구</span></div>
+      <ul class="jur-list"><li>중구</li><li>동구</li><li>서구</li><li>영도구</li><li>남구</li><li>부산진구</li><li>연제구</li><li>사하구</li></ul>
+    </div>
+    <div class="jur-box" data-office="부산동부지청">
+      <div class="jur-head"><span class="jur-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><p class="jur-kind">노동청 (진정·근로감독)</p><p class="jur-name">부산동부지청</p></div><span class="jur-cnt">4개 구 · 1개 군</span></div>
+      <ul class="jur-list"><li>동래구</li><li>금정구</li><li>수영구</li><li>해운대구</li><li>기장군</li></ul>
+    </div>
+    <div class="jur-box" data-office="부산북부지청">
+      <div class="jur-head"><span class="jur-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><p class="jur-kind">노동청 (진정·근로감독)</p><p class="jur-name">부산북부지청</p></div><span class="jur-cnt">3개 구</span></div>
+      <ul class="jur-list"><li>북구</li><li>사상구</li><li>강서구</li></ul>
+    </div>
   </div>
-  <div class="jur-card">
-    <p class="jur-label">노동청 (진정·근로감독)</p>
-    <p class="jur-office">부산북부지청</p>
-    <ul class="jur-areas"><li>북구</li><li>사상구</li><li>강서구</li></ul>
-  </div>
+  <div class="jur-lrc"><span class="jur-ico"><svg aria-hidden="true"><use href="#i-labor-commission"/></svg></span><p><b>부당해고 등 구제신청</b>은 부산 16개 구·군 모두 <b>부산지방노동위원회</b>가 담당합니다.</p></div>
 </div>
-<p class="jur-note"><b>부당해고 등 구제신청</b>은 부산 16개 구·군 모두 <b>부산지방노동위원회</b>가 담당합니다.</p>
+<script>
+(function(){
+  var r=document.querySelector('[data-jurisdiction]'),s=r.querySelector('select'),out=r.querySelector('.jur-result');
+  s.addEventListener('change',function(){
+    var g=s.value?s.options[s.selectedIndex].text:'';
+    r.querySelectorAll('.jur-box').forEach(function(b){b.classList.toggle('on',!!g&&b.getAttribute('data-office')===s.value)});
+    r.querySelectorAll('.jur-list li').forEach(function(l){l.classList.toggle('on',l.textContent===g)});
+    out.textContent=g?g+' 사업장은 '+s.value+'이 담당합니다.':'구·군을 선택하시면 담당 노동청을 표시합니다.';
+  });
+})();
+</script>
 
 노동청 관할은 고용노동부 관할관서 안내를, 노동위원회 관할은 노동위원회법 시행령 별표 1을 기준으로 적었습니다. 직제 개편으로 관할이 바뀔 수 있습니다.
 
-## 부산 사업장에서 자주 맡기는 업무
+## 부산에서 빈번한 의뢰 사례
 
-- **노동청 진정·근로감독 대응**: 퇴직 근로자의 임금·퇴직금은 지급 사유가 발생한 날부터 14일 이내에 지급해야 합니다(근로기준법 제36조, 근로자퇴직급여 보장법 제9조).
-- **해고·징계와 [노동위원회 사건](/services/labor-commission/)**: 해고는 사유와 시기를 서면으로 통지해야 효력이 있습니다(근로기준법 제27조).
-- **[직장 내 괴롭힘 외부조사](/services/harassment-investigation/)**: 신고를 접수하면 지체 없이 객관적으로 조사해야 합니다(근로기준법 제76조의3).
-- **[취업규칙](/services/work-rules/)과 노사협의회**: 상시 10명 이상은 취업규칙 신고, 30명 이상은 노사협의회 설치 대상입니다.
+- 노동청 진정 사건 또는 근로감독 대응
+- 해고·징계에 대한 [노동위원회 사건](/services/labor-commission/)
+- [직장 내 괴롭힘 또는 성희롱 발생에 따른 외부조사](/services/harassment-investigation/) 의뢰
+- [취업규칙](/services/work-rules/)과 노사협의회 등 제반 규정 컨설팅 의뢰
 
 업종별 쟁점은 [병원·요양시설](/industries/hospital/), [요식업](/industries/restaurant/), [제조업](/industries/manufacturing/), [건설업](/industries/construction/), [IT·서비스업](/industries/it-service/), [미용업](/industries/beauty/)에 정리했습니다.
 
@@ -68,5 +82,3 @@ last_modified_at: '2026-12-31'
   <div><dt>전화</dt><dd><a href="{{ firm.tel_href }}">{{ firm.tel }}</a></dd></div>
   <div><dt>카카오톡</dt><dd><a href="{{ firm.kakao_url }}" target="_blank" rel="noopener">채널 상담</a></dd></div>
 </dl>
-
-부산 사업장 방문 상담은 카카오톡이나 전화로 일정을 정해 진행합니다. (작성 2026. 12. 30.)
