@@ -17,7 +17,6 @@
     - { label: 근로시간·임금체계, url: /services/working-hours-wages/ }
     - { label: 급여·사회보험 아웃소싱, url: /services/payroll-outsourcing/ }
     - { label: 산재·중대재해 대응, url: /services/industrial-accident/ }
-    - { label: 보수 기준, url: /services/#fees }
 - label: 업종별 자문
   url: /industries/
   match: /industries/

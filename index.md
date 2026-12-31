@@ -24,7 +24,7 @@ last_modified_at: '2026-12-30'
         <ul class="door-links">
           <li><a href="/services/advisory/">노무자문</a></li><li><a href="/services/harassment-investigation/">괴롭힘 외부조사</a></li><li><a href="/services/labor-commission/">노동위원회 사건</a></li><li><a href="/services/payroll-outsourcing/">급여·4대보험</a></li>
         </ul>
-        <div class="door-cta"><a class="btn primary" href="/consult/apply/employer/">기업 상담 신청</a><a class="door-link" href="/consult/">자문료 보기</a></div>
+        <div class="door-cta"><a class="btn primary" href="/consult/apply/employer/">기업 상담 신청</a><a class="door-link" href="/consult/">자문 안내 보기</a></div>
       </div>
       <div class="door emp">
         <p class="door-label">근로자</p>
@@ -93,11 +93,6 @@ last_modified_at: '2026-12-30'
         <ul>{% for t in s.subtopics %}<li>{{ t }}</li>{% endfor %}</ul>
       </a>
       {%- endfor %}
-      <a class="svc svc-fee" href="/services/#fees">
-        <span class="svc-ico"><svg aria-hidden="true"><use href="#i-fees"/></svg></span>
-        <h3>보수 기준 공개</h3>
-        <ul><li>월 자문료 19인 이하 10만 원부터</li><li>노동위원회·임금체불·산재 사건</li><li>컨설팅·지원금 업무</li></ul>
-      </a>
     </div>
   </div>
 </section>

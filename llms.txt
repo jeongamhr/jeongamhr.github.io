@@ -16,7 +16,7 @@ sitemap: false
 - 전화: {{ firm.tel }} / 상담 가능 시간: {{ firm.hours }}
 - 온라인 상담 신청: {{ site.url }}/consult/apply/
 - 카카오톡 채널: {{ firm.kakao_url }}
-- 월 자문료({{ firm.fees_note }}): {% for f in firm.fees %}{{ f.range }} {% if f.amount %}{{ f.amount }}원{% else %}{{ f.label }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+- 자문료·사건 보수: 월 자문료와 사건 보수는 대면 미팅에서 사업장 상황과 업무 난이도 등을 확인한 뒤 최종 결정합니다.
 
 ## 공인노무사
 {% assign ppl = site.people | sort: "order" %}{% for p in ppl %}
@@ -40,7 +40,6 @@ sitemap: false
 - [{{ p.title }}]({{ site.url }}{{ p.url }}): {{ p.description }}{% endfor %}
 
 ## 기타
-- [보수 기준]({{ site.url }}/services/#fees): 사건·컨설팅 보수
 - [상담·자문료]({{ site.url }}/consult/)
 - [자주 묻는 질문]({{ site.url }}/faq/)
 - [김동유 노무사 블로그](https://blog.naver.com/kimmusa92)

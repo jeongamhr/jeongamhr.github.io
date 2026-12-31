@@ -37,16 +37,3 @@ stats:
     unit: 개 사업장
     label: 현장클리닉 노무 컨설팅
     note: 2008년 ~ 현재
-fees_note: 월 정액, 부가세 별도
-fees:
-  - range: 19인 이하
-    amount: 100000
-  - range: 20~29인
-    amount: 150000
-  - range: 30~49인
-    amount: 200000
-  - range: 50~99인
-    amount: 250000
-  - range: 100인 이상
-    amount: null
-    label: 별도 협의

@@ -38,7 +38,7 @@ apply_ind: 건설
 apply_e: 급여·4대보험 아웃소싱
 apply_t: 급여·4대보험 아웃소싱
 tag: construction
-cta_title: 현장 수와 일용직 인원을 알려주시면 관리 범위와 비용을 안내해 드립니다
+cta_title: 현장 수와 일용직 인원을 알려주시면 관리 범위를 안내해 드립니다
 date: '2026-12-30'
 last_modified_at: '2026-12-30'
 ---

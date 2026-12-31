@@ -1,15 +1,13 @@
 from conftest import page_text, soup_of
 
-FEES = ["19인 이하", "100,000원", "20~29인", "150,000원", "30~49인", "200,000원",
-        "50~99인", "250,000원", "100인 이상", "별도 협의", "부가세"]
-OLD_FEES = ["110,000원", "11만 원", "10~15인", "16~20인", "21~25인", "26~30인", "31인 이상"]
+# 보수 금액은 홈페이지에 표시하지 않는다(2026-12-31). 대면 미팅 후 결정한다는 안내만 둔다
+FEE_AMOUNTS = ["100,000원", "150,000원", "200,000원", "250,000원", "110,000원", "19인 이하 월", "19인 이하 10만", "10~15인",
+               "1인당 월", "착수금", "성공보수", "30~50% 감액", "300만 원부터", "부가세 별도"]
 
 
-def test_fee_table_values(site_dir):
+def test_fee_guidance_without_amounts(site_dir):
     t = page_text(site_dir / "consult/index.html")
-    for s in FEES:
-        assert s in t, s
-    for s in ["급여", "사건 대리", "외부조사", "컨설팅"]:
+    for s in ["대면 미팅", "사업장 상황", "업무 난이도", "최종 결정", "급여", "사건 대리", "외부조사", "컨설팅"]:
         assert s in t, s
 
 
@@ -45,30 +43,13 @@ def test_about_has_directions(site_dir):
     assert "수안역 4번 출구" in t and "2006" in t
 
 
-def test_no_old_fee_tiers_anywhere(content_pages):
+def test_no_fee_amounts_anywhere(site_dir, content_pages):
     for path, soup in content_pages:
-        t = soup.get_text(" ", strip=True)
-        for old in OLD_FEES:
-            assert old not in t, f"{path}: {old}"
-
-
-def test_services_fee_schedule(site_dir):
-    soup = soup_of(site_dir / "services/index.html")
-    sec = soup.find(id="fees")
-    assert sec is not None
-    t = sec.get_text(" ", strip=True)
-    for s in ["19인 이하", "4대보험 아웃소싱", "1인당 월 1만 원", "300만 원부터", "200만 원부터",
-              "30~50% 감액", "유연근무제 설계", "체당금", "50만~100만 원", "최초요양신청", "유족보상", "고용유지지원금"]:
-        assert s in t, s
-
-
-def test_fee_schedule_layout_requests(site_dir):
-    soup = soup_of(site_dir / "services/index.html")
-    t = soup.get_text(" ", strip=True)
-    assert "상시근로자 수에 따라 달라지는 의무" not in t
-    assert "50% 증액" not in t and "노동조합이 있는 사업장" not in t
-    h2 = soup.find(id="fees").find("h2")
-    assert h2.find("small") and "10% VAT 별도" in h2.get_text()
-    assert "사전 미팅 간 금액을 안내해 드립니다" in t
-    rows = soup.select("[data-outsourcing-fee] tbody tr")
-    assert len(rows) == 3 and "법률자문료 + 27만 원" in t
+        html = str(soup)  # 본문, 메타 설명, 구조화 데이터 모두 확인
+        for x in FEE_AMOUNTS:
+            assert x not in html, f"{path}: {x}"
+        assert "보수 기준" not in html and "#fees" not in html, path
+    for f in ["llms.txt", "feed.xml", "rss.xml"]:
+        t = (site_dir / f).read_text(encoding="utf-8")
+        for x in FEE_AMOUNTS:
+            assert x not in t, f"{f}: {x}"

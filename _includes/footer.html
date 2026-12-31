@@ -5,7 +5,7 @@
       <dl class="guide-rows">
         <div><dt>업무별 안내</dt><dd>
           {%- assign svcs = site.services | sort: "order" %}
-          {%- for s in svcs %}<a href="{{ s.url }}">{{ s.heading }}</a>{% endfor %}<a href="/services/#fees">보수 기준</a>
+          {%- for s in svcs %}<a href="{{ s.url }}">{{ s.heading }}</a>{% endfor %}
         </dd></div>
         <div><dt>지역별 안내</dt><dd>
           <a href="/region/busan/">부산 노무사</a><a href="/region/gimhae-yangsan/">김해·양산 노무사</a><a href="/busan-labor-attorney-guide.html">노무사 선택 가이드</a>
@@ -51,7 +51,7 @@
   <a class="qb-tel" href="{{ firm.tel_href }}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전화 상담</a>
   <a href="{{ firm.kakao_url }}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡</a>
   <a href="/consult/apply/"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>상담 신청</a>
-  <a href="/consult/"><svg class="ico" aria-hidden="true"><use href="#i-fees"/></svg>자문료</a>
+  <a href="/consult/"><svg class="ico" aria-hidden="true"><use href="#i-fees"/></svg>자문 안내</a>
   <a href="/about/#오시는-길"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>오시는 길</a>
   <a href="#main"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>TOP</a>
 </aside>
