@@ -493,18 +493,6 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 .newslist p.pt{background:var(--bg-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0}
 .newslist p.pt b{color:var(--accent);margin-right:6px}
 
-/* 부산 관할 기관 카드 */
-.jur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
-.jur-card{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--r);padding:20px 22px;background:#fff}
-.prose .jur-card p{margin:0}
-.jur-label{font-size:13.5px;font-weight:700;color:var(--muted)}
-.jur-office{font-size:20px;font-weight:800;color:var(--accent);margin-top:4px!important}
-.prose .jur-areas{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.prose .jur-areas li{margin:0;padding:6px 12px;border-radius:20px;background:var(--accent-soft);color:var(--ink);font-size:15.5px;font-weight:600;line-height:1.4}
-.prose .jur-areas li::before{content:none}
-.jur-addr{font-size:14.5px;color:var(--muted);margin-top:12px!important}
-.jur-note{margin-top:16px;padding:14px 18px;background:var(--bg-2);border-radius:8px;font-size:16px}
-@media (max-width:900px){.jur{grid-template-columns:minmax(0,1fr)}.jur-office{font-size:21px}}
 
 /* 근로자 신청서 상단 안내 */
 .apply-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 14px;max-width:860px}
@@ -584,7 +572,7 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 .info-sec{padding:64px 0}
 .contact-sec{padding:56px 0}
 
-/* 부산 관할 기관: 전체 폭 카드, 구·군 선택 */
+/* 지역별 관할 기관: 전체 폭 카드, 구·군 선택 */
 .prose > .jur-ui{max-width:none;margin-top:20px}
 .prose .jur-ui p{margin:0}
 .jur-find{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:18px 24px;border-radius:var(--r);background:var(--accent-soft)}
@@ -606,6 +594,7 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 .prose .jur-list li{margin:0;padding:10px 4px;border-radius:8px;background:var(--bg-3);text-align:center;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--ink);white-space:nowrap}
 .prose .jur-list li::before{content:none}
 .prose .jur-list li.on{background:var(--accent);color:#fff}
+.prose .jur-place{padding:0 22px 20px;font-size:15px;color:var(--ink-2)}
 .jur-lrc{display:flex;align-items:center;gap:14px;margin-top:20px;padding:16px 22px;border:1px solid var(--line);border-left:4px solid var(--sand);border-radius:var(--r);background:var(--bg-2)}
 .jur-lrc .jur-ico{background:var(--accent)}
 .prose .jur-lrc p{font-size:16.5px}

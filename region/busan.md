@@ -28,7 +28,7 @@ last_modified_at: '2026-12-31'
 <div class="jur-ui" data-jurisdiction>
   <div class="jur-find">
     <label for="jur-sel"><svg aria-hidden="true"><use href="#i-pin"/></svg>사업장 소재지로 찾기</label>
-    <select id="jur-sel"><option value="">구·군 선택</option><option value="부산북부지청">강서구</option><option value="부산동부지청">금정구</option><option value="부산동부지청">기장군</option><option value="부산지방고용노동청">남구</option><option value="부산지방고용노동청">동구</option><option value="부산동부지청">동래구</option><option value="부산지방고용노동청">부산진구</option><option value="부산북부지청">북구</option><option value="부산북부지청">사상구</option><option value="부산지방고용노동청">사하구</option><option value="부산지방고용노동청">서구</option><option value="부산동부지청">수영구</option><option value="부산지방고용노동청">연제구</option><option value="부산지방고용노동청">영도구</option><option value="부산지방고용노동청">중구</option><option value="부산동부지청">해운대구</option></select>
+    <select id="jur-sel"><option value="">구·군 선택</option><option data-r="강서구 사업장은 부산북부지청이 담당합니다.">강서구</option><option data-r="금정구 사업장은 부산동부지청이 담당합니다.">금정구</option><option data-r="기장군 사업장은 부산동부지청이 담당합니다.">기장군</option><option data-r="남구 사업장은 부산지방고용노동청이 담당합니다.">남구</option><option data-r="동구 사업장은 부산지방고용노동청이 담당합니다.">동구</option><option data-r="동래구 사업장은 부산동부지청이 담당합니다.">동래구</option><option data-r="부산진구 사업장은 부산지방고용노동청이 담당합니다.">부산진구</option><option data-r="북구 사업장은 부산북부지청이 담당합니다.">북구</option><option data-r="사상구 사업장은 부산북부지청이 담당합니다.">사상구</option><option data-r="사하구 사업장은 부산지방고용노동청이 담당합니다.">사하구</option><option data-r="서구 사업장은 부산지방고용노동청이 담당합니다.">서구</option><option data-r="수영구 사업장은 부산동부지청이 담당합니다.">수영구</option><option data-r="연제구 사업장은 부산지방고용노동청이 담당합니다.">연제구</option><option data-r="영도구 사업장은 부산지방고용노동청이 담당합니다.">영도구</option><option data-r="중구 사업장은 부산지방고용노동청이 담당합니다.">중구</option><option data-r="해운대구 사업장은 부산동부지청이 담당합니다.">해운대구</option></select>
     <p class="jur-result" aria-live="polite">구·군을 선택하시면 담당 노동청을 표시합니다.</p>
   </div>
   <div class="jur-grid">
@@ -47,19 +47,7 @@ last_modified_at: '2026-12-31'
   </div>
   <div class="jur-lrc"><span class="jur-ico"><svg aria-hidden="true"><use href="#i-labor-commission"/></svg></span><p><b>부당해고 등 구제신청</b>은 부산 16개 구·군 모두 <b>부산지방노동위원회</b>가 담당합니다.</p></div>
 </div>
-<script>
-(function(){
-  var r=document.querySelector('[data-jurisdiction]'),s=r.querySelector('select'),out=r.querySelector('.jur-result');
-  s.addEventListener('change',function(){
-    var g=s.value?s.options[s.selectedIndex].text:'';
-    r.querySelectorAll('.jur-box').forEach(function(b){b.classList.toggle('on',!!g&&b.getAttribute('data-office')===s.value)});
-    r.querySelectorAll('.jur-list li').forEach(function(l){l.classList.toggle('on',l.textContent===g)});
-    out.textContent=g?g+' 사업장은 '+s.value+'이 담당합니다.':'구·군을 선택하시면 담당 노동청을 표시합니다.';
-  });
-})();
-</script>
-
-노동청 관할은 고용노동부 관할관서 안내를, 노동위원회 관할은 노동위원회법 시행령 별표 1을 기준으로 적었습니다. 직제 개편으로 관할이 바뀔 수 있습니다.
+{% include jur-script.html %}
 
 ## 부산에서 빈번한 의뢰 사례
 

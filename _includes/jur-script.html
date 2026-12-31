@@ -1,0 +1,14 @@
+<script>
+(function(){
+  var r=document.querySelector('[data-jurisdiction]'),s=r.querySelector('select'),out=r.querySelector('.jur-result'),first=out.textContent;
+  s.addEventListener('change',function(){
+    var o=s.options[s.selectedIndex],g=s.selectedIndex?o.text:'';
+    r.querySelectorAll('.jur-box').forEach(function(b){
+      var hit=false;
+      b.querySelectorAll('.jur-list li').forEach(function(l){var m=l.textContent===g;l.classList.toggle('on',m);hit=hit||m});
+      b.classList.toggle('on',hit);
+    });
+    out.textContent=g?o.getAttribute('data-r'):first;
+  });
+})();
+</script>
