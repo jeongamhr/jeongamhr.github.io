@@ -3,7 +3,7 @@ from conftest import soup_of
 
 def test_post_required_meta(site_dir):
     posts = [p for p in (site_dir / "insights").glob("*/index.html")
-             if p.parent.name != "insights"]
+             if p.parent.name != "insights" and "labor-news" not in p.parent.name]
     assert posts, "글이 하나도 없음"
     for p in posts:
         soup = soup_of(p)

@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- assign empty_news = false -%}
-{%- if page.url == "/news/" and site.data.news_briefing.items.size == 0 %}{% assign empty_news = true %}{% endif %}
-{% if page.noindex or empty_news %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">{% endif %}
+{% if page.noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">{% endif %}
 {%- comment -%} jekyll-seo-tag의 자동 JSON-LD는 업무 페이지를 블로그 글로, 발행처를 글쓴이로 표시하므로 빼고 jsonld-page.html을 쓴다 {%- endcomment -%}
 {%- capture seo_out -%}{% seo %}{%- endcapture -%}
 {%- assign seo_a = seo_out | split: '<script type="application/ld+json">' -%}

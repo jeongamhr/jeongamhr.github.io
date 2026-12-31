@@ -25,6 +25,8 @@ def test_footer_nap_exact(content_pages, firm):
 
 def test_no_forbidden_phrases(site_pages):
     for path, soup in site_pages:
+        if "labor-news" in path:  # 언론 기사 제목·요약은 광고 문구가 아님
+            continue
         text = soup.get_text(" ") + " ".join(
             m.get("content", "") for m in soup.find_all("meta"))
         # 법령 이름(근로자퇴직급여 보장법 등)은 광고 표현이 아니므로 뺀다

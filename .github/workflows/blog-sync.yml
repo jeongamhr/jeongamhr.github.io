@@ -32,19 +32,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet -- _data/naver_blog.json _data/news_briefing.json; then echo "no change"; exit 0; fi
+          git add -A _data/naver_blog.json _posts
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git config user.name "github-actions"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp _data/naver_blog.json /tmp/naver_blog.json; cp _data/news_briefing.json /tmp/news_briefing.json
-          git add _data/naver_blog.json _data/news_briefing.json
-          git commit -q -m "sync: 블로그 새 글·노동 뉴스 브리핑 갱신"
+          git commit -q -m "sync: 블로그 새 글·금주 노동 뉴스 갱신"
           git push -q origin HEAD:main
-          # 작업 브랜치(v2)에도 같은 데이터를 넣어 다음 공개 때 목록이 되돌아가지 않게 한다
+          # 작업 브랜치(v2)에도 같은 내용을 넣어 다음 공개 때 목록이 되돌아가지 않게 한다
+          SHA=$(git rev-parse HEAD)
           git fetch -q origin v2 && git checkout -q -B v2 origin/v2
-          cp /tmp/naver_blog.json _data/naver_blog.json; cp /tmp/news_briefing.json _data/news_briefing.json
-          if ! git diff --quiet -- _data/naver_blog.json _data/news_briefing.json; then
-            git add _data/naver_blog.json _data/news_briefing.json
-            git commit -q -m "sync: 블로그 새 글·노동 뉴스 브리핑 갱신"
+          git rm -q --ignore-unmatch '_posts/*-labor-news-*.md'
+          git checkout -q "$SHA" -- _data/naver_blog.json
+          for f in $(git ls-tree -r --name-only "$SHA" _posts | grep labor-news || true); do git checkout -q "$SHA" -- "$f"; done
+          if ! git diff --cached --quiet; then
+            git commit -q -m "sync: 블로그 새 글·금주 노동 뉴스 갱신"
             git push -q origin v2 || echo "v2 push skipped"
           fi
           # GITHUB_TOKEN 으로 한 push 는 Pages 빌드를 시작하지 않으므로 직접 요청한다

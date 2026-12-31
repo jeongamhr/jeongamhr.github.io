@@ -39,7 +39,6 @@
   match: /insights/
   items:
     - { label: 노무 인사이트, url: /insights/ }
-    - { label: 노동 뉴스 브리핑, url: /news/ }
     - { label: 김동유 노무사의 노동법 이야기(블로그), url: /blog/ }
     - { label: 자주 묻는 질문, url: /faq/ }
 - label: 상담신청
