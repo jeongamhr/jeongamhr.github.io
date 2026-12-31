@@ -52,7 +52,7 @@ layout: default
   "headline": {{ page.title | jsonify }},
   "description": {{ page.description | jsonify }},
   "datePublished": "{{ page.date | date_to_xmlschema }}",
-  "dateModified": "{{ page.last_modified_at | default: page.last_reviewed | date: '%Y-%m-%d' }}",
+  "dateModified": "{{ page.last_modified_at | default: page.last_reviewed | date: '%Y-%m-%dT00:00:00+09:00' }}",
   "inLanguage": "ko-KR",
   "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
   "author": {% if author %}{ "@type": "Person", "@id": "{{ site.url }}{{ author.url }}#person", "name": {{ author.name | jsonify }}, "url": "{{ site.url }}{{ author.url }}" }{% else %}{ "@type": "Organization", "name": {{ firm.name | jsonify }} }{% endif %},

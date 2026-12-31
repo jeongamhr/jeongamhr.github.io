@@ -31,7 +31,7 @@
       "name": {{ page.title | default: site.data.firm.name | jsonify }},
       "description": {{ page.description | default: site.description | jsonify }},
       "inLanguage": "ko-KR"{% if page.last_modified_at %},
-      "dateModified": "{{ page.last_modified_at | date: '%Y-%m-%d' }}"{% endif %}{% if page.collection == 'people' %},
+      "dateModified": "{{ page.last_modified_at | date: '%Y-%m-%dT00:00:00+09:00' }}"{% endif %}{% if page.collection == 'people' %},
       "mainEntity": { "@id": "{{ abs }}#person" }{% elsif page.collection == 'services' %},
       "mainEntity": { "@id": "{{ abs }}#service" }{% else %},
       "about": { "@id": "{{ site.url }}/#organization" }{% endif %},

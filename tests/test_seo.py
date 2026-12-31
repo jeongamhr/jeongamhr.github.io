@@ -53,3 +53,15 @@ def test_jsonld_is_valid_json(site_pages):
 def test_indexnow_key_file(site_dir):
     keys = [p for p in site_dir.glob("*.txt") if p.name != "robots.txt"]
     assert any(p.read_text().strip() == p.stem and len(p.stem) == 32 for p in keys)
+
+
+def test_jsonld_dates_have_time_and_zone(content_pages):
+    """구글은 구조화된 데이터의 날짜에 시각과 시간대까지 요구한다(Search Console 2026-12-31 알림)."""
+    import re
+    found = 0
+    for path, soup in content_pages:
+        for s in soup.find_all("script", type="application/ld+json"):
+            for v in re.findall(r'"date(?:Modified|Published)":\s*"([^"]*)"', s.string or ""):
+                assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\+09:00|Z)", v), (path, v)
+                found += 1
+    assert found
