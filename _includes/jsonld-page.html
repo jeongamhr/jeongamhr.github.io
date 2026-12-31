@@ -7,7 +7,7 @@
   {%- when "industries" -%}{%- assign parent = "업종별 자문" -%}
   {%- when "people" -%}{%- assign parent = "구성원" -%}
   {%- when "insights" -%}{%- assign parent = "노무 인사이트" -%}
-  {%- when "consult" -%}{%- assign parent = "상담·자문료" -%}
+  {%- when "consult" -%}{%- assign parent = "상담" -%}
 {%- endcase -%}
 {%- assign root = "/" | append: seg[1] | append: "/" -%}
 {%- if page.url == root -%}{%- assign parent = "" -%}{%- endif -%}

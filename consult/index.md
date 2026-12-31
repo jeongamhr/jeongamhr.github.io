@@ -13,9 +13,13 @@ last_modified_at: '2026-12-31'
 <section class="cs" data-simple-consult>
 <div class="cs-head"><span class="cs-ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><div><h2>단순 상담 안내</h2></div></div>
 <div class="cs-price">
-  <div class="cs-fee"><span class="who">근로자</span><p class="won"><b>50,000</b>원</p><p class="unit">30분 기준 · 부가세 포함</p><a href="/consult/apply/worker/">근로자 상담 신청<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-  <div class="cs-fee corp"><span class="who">사업주</span><p class="won"><b>100,000</b>원</p><p class="unit">30분 기준 · 부가세 포함</p><a href="/consult/apply/employer/">사업주 상담 신청<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="cs-fee"><span class="who">근로자</span><p class="won"><b>50,000</b>원</p><p class="unit">방문 상담 30분 기준 · 부가세 포함</p><a href="/consult/apply/worker/">근로자 상담 신청<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="cs-fee corp"><span class="who">사업주</span><p class="won"><b>100,000</b>원</p><p class="unit">방문 상담 30분 기준 · 부가세 포함</p><a href="/consult/apply/employer/">사업주 상담 신청<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 </div>
+<ul class="cs-check cs-cost">
+  <li>신청서 작성만으로는 비용이 발생하지 않으며, 방문하여 단순 상담을 받으시는 경우에만 위 비용이 발생합니다.</li>
+  <li>월 자문이나 사건 의뢰를 위한 대면 미팅은 별도 비용이 발생하지 않습니다.</li>
+</ul>
 </section>
 
 <section class="cs">

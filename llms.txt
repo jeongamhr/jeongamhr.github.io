@@ -40,7 +40,7 @@ sitemap: false
 - [{{ p.title }}]({{ site.url }}{{ p.url }}): {{ p.description }}{% endfor %}
 
 ## 기타
-- [상담·자문료]({{ site.url }}/consult/)
+- [상담]({{ site.url }}/consult/)
 - [자주 묻는 질문]({{ site.url }}/faq/)
 - [김동유 노무사 블로그](https://blog.naver.com/kimmusa92)
 

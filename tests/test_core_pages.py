@@ -16,6 +16,9 @@ def test_simple_consult_fee(site_dir):
     t = soup.select_one("[data-simple-consult]").get_text(" ", strip=True)
     for x in ["단순 상담 안내", "근로자", "50,000", "사업주", "100,000", "30분 기준", "부가세 포함"]:
         assert x in t, x
+    assert "신청서 작성만으로는 비용이 발생하지 않으며" in t and "대면 미팅은 별도 비용이 발생하지 않습니다" in t
+    for f in ["index.html", "consult/apply/index.html", "consult/apply/worker/index.html", "consult/apply/employer/index.html"]:
+        assert soup_of(site_dir / f).select_one("[data-cost-note]"), f
 
 
 def test_home_stats(site_dir):

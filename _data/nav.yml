@@ -46,5 +46,5 @@
   match: /consult/
   items:
     - { label: 온라인 상담 신청, url: /consult/apply/ }
-    - { label: 상담·자문료, url: /consult/ }
+    - { label: 상담, url: /consult/ }
     - { label: 카카오톡 상담, url: "https://pf.kakao.com/_EDKxoG", external: true }

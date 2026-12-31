@@ -642,3 +642,5 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 .prose > .cs-cta{margin-top:44px}
 @media (max-width:900px){.cs-grid{grid-template-columns:minmax(0,1fr)}.prose .cs-check{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.cs-price{grid-template-columns:minmax(0,1fr);gap:14px}.cs-fee{padding:24px 22px}.cs-head{align-items:flex-start;gap:12px}.cs-head > .cs-ico{width:42px;height:42px}}
+.f-cost{margin:16px 0 0;padding:14px 18px;border:1px solid var(--accent-line);border-radius:8px;background:var(--accent-soft);font-size:15px;line-height:1.7;color:var(--ink-2)}
+.f-cost b{color:var(--accent)}
