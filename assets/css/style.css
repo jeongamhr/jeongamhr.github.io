@@ -603,7 +603,8 @@ dl.pmeta dd{margin:0;color:var(--ink-2)}
 
 /* 상담 페이지: 목차별 카드 UI */
 .prose > .cs,.prose > .cs-cta{max-width:none}
-.prose > .cs + .cs{margin-top:60px}
+.prose > .cs{padding:0;border:0}
+.prose > .cs + .cs{margin-top:56px}
 .cs-ico{flex:0 0 auto;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
 .cs-ico svg{width:24px;height:24px}
 .cs-head{display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:2px solid var(--accent)}
