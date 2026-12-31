@@ -3,7 +3,6 @@ title: 인사이트 — 사업주가 묻는 노무 질문과 답
 heading: 인사이트
 eyebrow: Insights
 description: 사업주와 인사담당자가 실제로 묻는 노무 질문에 핵심만 짧게 답합니다. 근거 조문과 판례, 작성 노무사, 기준 법령일을 함께 표시합니다.
-lede: 사업주가 실제로 묻는 질문에 핵심만 짧게 답합니다. 모든 글에 작성 노무사, 근거 조문, 기준 법령일을 표시합니다.
 permalink: /insights/
 last_modified_at: '2026-12-31'
 ---
