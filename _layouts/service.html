@@ -20,6 +20,9 @@ layout: default
 
   {%- if page.steps %}
   <h2>진행 절차</h2>
+  {%- if page.duration %}
+  <p data-duration><b>소요 기간</b> : {{ page.duration }}</p>
+  {%- endif %}
   <ol class="proc">{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}</ol>
   {%- endif %}
 
