@@ -2,7 +2,7 @@ name: check
 
 on:
   push:
-    branches: [v2, main]
+    branches: [v2, main, ci-insights]
 
 permissions:
   contents: write
