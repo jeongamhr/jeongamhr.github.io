@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-hidden="true">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f8"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient></defs>
+<rect width="320" height="160" fill="url(#bg)"/>
+<circle cx="268" cy="28" r="46" fill="#ffffff" opacity=".55"/><circle cx="40" cy="146" r="34" fill="#ffffff" opacity=".45"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="84" y="28" width="104" height="116" rx="8" fill="#ffffff" stroke="#c5cedb" stroke-width="2"/>
+<text x="98" y="52" font-family="sans-serif" font-size="13" font-weight="700" fill="#273950">임금명세서</text>
+<g stroke="#c5cedb" stroke-width="4"><line x1="98" y1="68" x2="134" y2="68"/><line x1="98" y1="82" x2="128" y2="82"/><line x1="98" y1="96" x2="138" y2="96"/></g>
+<g stroke="#273950" stroke-width="4"><line x1="150" y1="68" x2="174" y2="68"/><line x1="156" y1="82" x2="174" y2="82"/><line x1="152" y1="96" x2="174" y2="96"/></g>
+<line x1="98" y1="114" x2="174" y2="114" stroke="#273950" stroke-width="2"/><line x1="140" y1="128" x2="174" y2="128" stroke="#c9b48f" stroke-width="6"/>
+<rect x="198" y="58" width="60" height="84" rx="8" fill="#273950"/><rect x="206" y="66" width="44" height="18" rx="3" fill="#dfe6ef"/>
+<g fill="#5b7090"><rect x="206" y="92" width="12" height="10" rx="2"/><rect x="222" y="92" width="12" height="10" rx="2"/><rect x="238" y="92" width="12" height="10" rx="2"/><rect x="206" y="108" width="12" height="10" rx="2"/><rect x="222" y="108" width="12" height="10" rx="2"/><rect x="238" y="108" width="12" height="10" rx="2"/><rect x="206" y="124" width="12" height="10" rx="2"/><rect x="222" y="124" width="12" height="10" rx="2"/><rect x="238" y="124" width="12" height="10" rx="2"/></g>
+<circle cx="64" cy="116" r="16" fill="#c9b48f"/><circle cx="64" cy="116" r="10" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="52" cy="92" r="12" fill="#c9b48f" opacity=".75"/></g></svg>

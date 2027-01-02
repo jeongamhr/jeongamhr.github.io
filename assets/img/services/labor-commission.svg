@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-hidden="true">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f4f8"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient></defs>
+<rect width="320" height="160" fill="url(#bg)"/>
+<circle cx="268" cy="28" r="46" fill="#ffffff" opacity=".55"/><circle cx="40" cy="146" r="34" fill="#ffffff" opacity=".45"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<line x1="160" y1="30" x2="160" y2="120" stroke="#273950" stroke-width="7"/>
+<rect x="132" y="118" width="56" height="10" rx="4" fill="#273950"/>
+<line x1="104" y1="46" x2="216" y2="46" stroke="#273950" stroke-width="6"/><circle cx="160" cy="38" r="8" fill="#c9b48f"/>
+<line x1="112" y1="46" x2="96" y2="86" stroke="#273950" stroke-width="2.5"/><line x1="112" y1="46" x2="128" y2="86" stroke="#273950" stroke-width="2.5"/>
+<path d="M90 86h44a22 12 0 0 1-44 0z" fill="#c9b48f"/>
+<line x1="208" y1="46" x2="192" y2="86" stroke="#273950" stroke-width="2.5"/><line x1="208" y1="46" x2="224" y2="86" stroke="#273950" stroke-width="2.5"/>
+<path d="M186 86h44a22 12 0 0 1-44 0z" fill="#c9b48f"/>
+<rect x="44" y="132" width="232" height="10" rx="5" fill="#c5cedb"/>
+<rect x="250" y="70" width="40" height="50" rx="6" fill="#ffffff" stroke="#c5cedb" stroke-width="2"/><line x1="258" y1="84" x2="282" y2="84" stroke="#c5cedb" stroke-width="4"/><line x1="258" y1="96" x2="276" y2="96" stroke="#c5cedb" stroke-width="4"/></g></svg>
