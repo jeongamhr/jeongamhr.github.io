@@ -34,6 +34,11 @@ layout: default
       <ul class="tl">{% for c in page.education %}<li><span class="y">{{ c.year }}</span><span class="t">{{ c.text }}</span></li>{% endfor %}</ul>
     </div>
     {%- endif %}
+    {%- if page.awards %}
+    <div class="pf-row"><h3>수상</h3>
+      <ul class="tl">{% for c in page.awards %}<li><span class="y">{{ c.year }}</span><span class="t">{{ c.text }}</span></li>{% endfor %}</ul>
+    </div>
+    {%- endif %}
     {%- if page.career %}
     <div class="pf-row"><h3>경력</h3>
       <ul class="tl">{% for c in page.career %}<li><span class="y">{{ c.year }}</span><span class="t">{{ c.text }}</span></li>{% endfor %}</ul>
@@ -98,7 +103,8 @@ layout: default
   "jobTitle": {{ page.role | jsonify }},
   "url": "{{ site.url }}{{ page.url }}",
   "description": {{ page.description | jsonify }},
-  "image": "{{ site.url }}{{ page.photo }}",{% if page.education %}
+  "image": "{{ site.url }}{{ page.photo }}",{% if page.awards %}
+  "award": [{% for a in page.awards %}{{ a.year | append: "년 " | append: a.text | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],{% endif %}{% if page.education %}
   "alumniOf": [{% for e in page.education %}{ "@type": "CollegeOrUniversity", "name": {{ e.text | split: " " | first | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],{% endif %}
   "worksFor": { "@id": "{{ site.url }}/#organization" },
   "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "공인노무사"{% if page.qualified_year %}, "dateCreated": {{ page.qualified_year | jsonify }}{% endif %} }{% if page.specialties %},

@@ -67,3 +67,21 @@ def test_home_team_cards_show_qualification_year(site_dir):
     t = soup_of(site_dir / "index.html").select_one("[data-team]").get_text(" ", strip=True)
     for y in ["2005년", "2017년", "2025년"]:
         assert y in t, y
+
+
+AWARDS = {
+    "lee-hyunwook": ("2026", "중소벤처기업부장관 표창"),
+    "kim-dongyu": ("2023", "고용노동부장관 표창"),
+}
+
+
+def test_profile_awards_row(site_dir):
+    import json
+    for slug, (year, award) in AWARDS.items():
+        soup = soup_of(site_dir / f"people/{slug}/index.html")
+        rows = {r.h3.get_text(strip=True): r.get_text(" ", strip=True) for r in soup.select(".pf-row")}
+        assert "수상" in rows, slug
+        assert year in rows["수상"] and award in rows["수상"], slug
+        person = next(json.loads(s.string) for s in soup.find_all("script", type="application/ld+json")
+                      if '"Person"' in s.string and '"worksFor"' in s.string)
+        assert any(award in a for a in person.get("award", [])), slug
