@@ -6,7 +6,7 @@ description: 노무법인 정암의 단순 상담 비용, 노동 법률 자문�
 primary_keyword: 노무사 자문료
 lede: 월 자문료와 사건 보수는 대면 미팅에서 사업장 상황과 업무 난이도 등을 확인한 뒤 최종 결정
 permalink: /consult/
-last_modified_at: '2026-12-31'
+last_modified_at: '2027-01-02'
 ---
 {%- assign firm = site.data.firm -%}
 
@@ -47,7 +47,7 @@ last_modified_at: '2026-12-31'
 <div class="cs-head"><span class="cs-ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span><div><h2>별도 비용 발생 업무</h2><p>아래 업무는 월 자문료와 별도이며, 비용은 사안을 확인한 뒤 당사자 합의를 통해 정합니다.</p></div></div>
 <div class="cs-grid line">
   <div class="cs-card"><span class="cs-ico"><svg aria-hidden="true"><use href="#i-labor-commission"/></svg></span><h3>사건 대리</h3><p>노동위원회 구제신청 사건, 노동청 진정·감독 대응, 산재 신청 대리</p></div>
-  <div class="cs-card"><span class="cs-ico"><svg aria-hidden="true"><use href="#i-harassment-investigation"/></svg></span><h3>외부조사</h3><p>직장 내 괴롭힘·성희롱 사건 외부조사와 결과보고서 작성</p></div>
+  <div class="cs-card"><span class="cs-ico"><svg aria-hidden="true"><use href="#i-harassment-investigation"/></svg></span><h3>외부조사</h3><p>직장 내 괴롭힘·성희롱 사건 외부조사와 결과보고서 작성(비용은 조사 인원, 신고 건수, 출장 지역에 따라 결정)</p></div>
   <div class="cs-card"><span class="cs-ico"><svg aria-hidden="true"><use href="#i-work-rules"/></svg></span><h3>컨설팅</h3><p>취업규칙 제·개정, 임금체계·근로시간 제도 개편, 인사제도 설계 등</p></div>
 </div>
 <p class="cs-benefit">※ <b>자문 고객사의 경우 사건 대리·외부조사·컨설팅 비용 통상 30~50% 할인 혜택 제공</b></p>
